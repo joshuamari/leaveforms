@@ -1,0 +1,201 @@
+$(document).ready(function () {
+
+  // let list = document.querySelectorAll('.navigation li');
+
+  // function activeLink() {
+  //     list.forEach((item) =>
+  //     item.classList.remove('hovered'));
+  //     this.classList.add('hovered');
+  // }
+  // list.forEach((item) =>
+  // item.addEventListener('mouseover',activeLink));
+
+
+
+  //menu toggle
+  // let toggle = document.querySelector('.toggle');
+  // let navigation = document.querySelector('.navigation');
+  // let main = document.querySelector('.main');
+
+  // toggle.onclick = function(){
+  //     navigation.classList.toggle('active');
+  //     main.classList.toggle('active');
+  // }
+
+
+  //////////izzaprank button///////////////
+
+  // $(function() {
+  //     $(".floating-btn").on({
+  //       mouseover: function() {
+  //         $(this).css({
+  //           left: (Math.random() * 973) + "px",
+  //           top: (Math.random() * 675) + "px",
+  //         });
+  //       }
+  //     });
+  //   });
+
+
+
+
+  $.ajax({
+    url: "Includes/checkLogin.php", success: function (data) { //ajax to check if user is logged in
+      empDetails = $.parseJSON(data);
+
+      if (empDetails.length < 1) {
+        window.location.href = rootFolder + '/welcome'; //if result is 0, redirect to log in page
+      }
+      else {
+        // console.log(empDetails);
+        // console.log("logged in: employee#"+empDetails['empNum']);//if result is not 0, store employee number in global variable
+        // console.log("logged in : firstname"+empDetails['empFName']+" "+empDetails['empSName']);
+        $('#eid').val(empDetails['empNum']);
+        $('#ename').val(empDetails['empFName'] + " " + empDetails['empSName']);
+        $('.hello-user').text(empDetails['empFName']);
+       
+        adminCheck();
+
+      }
+    }
+  })
+
+
+  $('.sidebar').toggleClass('close');
+
+  if ($(window).width() < 426) {
+
+    if ($('.sidebar').hasClass('.close')) {
+      $('.menu-two').hide();
+
+    }
+    else {
+      $('.menu-two').show();
+
+    }
+  }
+  else {
+    $('.menu-two').hide();
+
+  }
+});
+
+
+
+
+let arrow = document.querySelectorAll(".arrow");
+
+for (var i = 0; i < arrow.length; i++) {
+  arrow[i].addEventListener("click", (e) => {
+    let arrowParent = e.target.parentElement.parentElement;//selecting main parent of arrow
+    arrowParent.classList.toggle("showMenu");
+
+  });
+}
+let ey = document.querySelectorAll(".ey");
+
+for (var i = 0; i < ey.length; i++) {
+  ey[i].addEventListener("click", (e) => {
+    let aey = e.target.parentElement.parentElement.parentElement;//selecting main parent of arrow
+    aey.classList.toggle("showMenu");
+
+  });
+}
+
+
+
+
+let sidebar = document.querySelector(".sidebar");
+let sidebarBtn = document.querySelector(".menu-one");
+let sidebarBtn2 = document.querySelector('.menu-two');
+// console.log(sidebarBtn);
+sidebarBtn.addEventListener("click", () => {
+  $('.sidebar').toggleClass('close');
+});
+sidebarBtn2.addEventListener("click", () => {
+  $('.sidebar').addClass('close');
+});
+
+
+
+
+// $(document).on('click','.bx-menu',function(){
+//   $('.sidebar').toggleClass('close');
+//   console.log('click')
+// });
+// $('.bx-menu').click(function(){
+//   $('.sidebar').toggleClass('close');
+//   console.log('click')
+// });
+$(document).on('click','#leaveform', function () {
+  $('#home-content').load('leaveForm.html');
+})
+$(document).on('click','#dashboard', function () {
+  $('#home-content').load('dashboard.html');
+})
+$(document).on('click','#idreq', function () {
+  $('#home-content').load('id-request.html');
+})
+$(document).on('click','#idrep', function () {
+  $('#home-content').load('id-reprint.html');
+})
+$(document).on('click','#it-others', function () {
+  $('#home-content').load('it-others.html');
+})
+$(document).on('click','#it-reqwfh', function () {
+  $('#home-content').load('wfh-request.html');
+})
+$(document).on('click','#it-hs-wc', function () {
+  $('#home-content').load('hdset-wbcam.html');
+})
+$(document).on('click', '#it-training', function () {
+  $('#home-content').load('trainingSetup.html');
+})
+
+$(document).on('click', '#member-leave', function () {
+  $('#home-content').load('memberLeave.html');
+})
+
+
+function checkNotif() {
+  var top = '2';
+  var eNum = empDetails['empNum'];
+  $.post('ajax/countDashboard.php', {
+    top: top,
+    eNum: eNum,
+  }, function (data) {
+
+    if ((data)!=null) {
+      $('#notif-dashboard').html(data);
+      $('#leave-menu').append(`<span class="position-absolute  translate-middle p-1
+          bg-warning border border-light rounded-circle badge-leave"></span>`);
+    }
+
+  });
+}
+
+//eto po
+//title: Clean JS by Felix Edwin C. Petate
+//purpose: For better coding experience
+//
+
+var adGroup=[];
+function adminCheck() {
+  // var process = '0';
+  var admin ='';
+  var empId = empDetails['empNum'];
+
+
+  $.post('ajax/adminCheck.php', {
+    empId: empId,
+  }, function (data) {
+    
+    adGroup=$.parseJSON(data);
+    if(adGroup.length<1){
+      $('#dashboard').hide();
+    }
+    else{
+      checkNotif();
+    }
+  });  
+}

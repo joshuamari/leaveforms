@@ -1,0 +1,37 @@
+<?php
+    require_once '../Includes/formsdb.php';
+
+
+    $selectedEmp =  $_REQUEST['selectedEmp'];
+    $eid =  $_REQUEST['eid'];
+    $selLeave =  $_REQUEST['selLeave'];
+    $selDay =  $_REQUEST['selDay'];
+    $duration =  $_REQUEST['duration'];
+    $sDate =  $_REQUEST['sDate'];
+    $eDate =  $_REQUEST['eDate'];
+    $reason =  $_REQUEST['reason'];
+    $selSvId = null;
+    if(isset($_REQUEST['selSvId'])){
+         $selSvId =  $_REQUEST['selSvId'];
+    }
+
+    $todate =  date('Y-m-d');
+    $adGroup = 'null';
+
+
+    if ($selDay == 'wday'){
+        $selDay = 0;
+    }
+    if ($selDay == 'hday'){
+        $selDay = 1;
+    }
+    
+
+
+    $insertQuery="INSERT INTO leave_info (l_ename, l_eid, l_file, l_type,  l_dtype, l_duration, l_sdate, l_edate, l_reason,  l_filedBy)
+    VALUES (:ename, :eid, :todate, :selLeave, :selDay, :duration, :sDate, :eDate , :reason, :selSvId)";
+    $insertStmt=$conn->prepare($insertQuery);
+    $insertStmt->execute([':ename'=>$selectedEmp,':eid'=>$eid, ':todate'=>$todate, ':selLeave'=>$selLeave, ':selDay'=>$selDay, ':duration'=>$duration,
+     ':sDate'=>$sDate, ':eDate'=>$eDate, ':reason'=>$reason,  ':selSvId'=>$selSvId ]);
+
+     echo 'kahitani';

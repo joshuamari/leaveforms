@@ -1,0 +1,22 @@
+body{
+    width: 100%;
+    height: 100vh;
+}
+
+.formm{
+
+    height: 100vh;
+
+}
+.formmm{
+    width: 75%;
+    height: 80%;
+}
+
+.top{
+
+    height: fit-content;
+}
+.bot{
+    height: 60%;
+}

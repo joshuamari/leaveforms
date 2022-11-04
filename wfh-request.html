@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Request for WFH</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/w3-kawasaki.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
+    <link rel="stylesheet" href="css/neoBootstrap.css">
+    <link rel="stylesheet" href="css/bootstrap5.css">
+    <link rel="stylesheet" href="css/wfh-request.css">
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.inview.min.js"></script>
+    <script src="js/neoBootstrap.js"></script>
+    <!--#region BUSTER CALL  -->
+    <script>
+        $.ajax({
+            url: "ajax/getVersion.php", success: function (result) {
+                var script = document.createElement("script");
+                script.src = "js/wfh-request.js?version=" + result;
+                $('head').append(script);
+                console.log('version: ' + result);
+            }
+        });
+    </script>
+    <!--#endregion -->
+</head>
+
+<body>
+    <!----------------modal------------->
+
+    <div class="modal fade" id="appliedModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="previewLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">ID Card Replacement</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="justify-content-center text-center">
+                            <a href="https://www.freeiconspng.com/img/46508" title="Image from freeiconspng.com"><img
+                                    src="https://www.freeiconspng.com/uploads/download-smile-face-png-clipart-6.png"
+                                    width="100" /></a>
+                        </div>
+
+                        <div class="justify-content-center text-center">
+                            <p class="fs-3">WFH Request Applied <span class="txt">Successfully</span></p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!----------------modal end-->
+
+    <div class="home-content-wfhreq position-relative ">
+
+        <div class="breadcrumbar text-start p-2 ">
+            <h5 class="page-title pt-3">Request for Work from Home</h5>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" style="color: #009688; font-weight: 500;
+                    text-decoration: none; cursor:pointer;">Home</a></li>
+                <li class="breadcrumb-item active">IT Forms</li>
+                <li class="breadcrumb-item active" aria-current="page">Request for Work from Home</li>
+            </ol>
+
+        </div>
+
+
+        <div class=" position-relative row mx-3  aligns-items-center justify-content-center  ">
+
+            <div class="right col-lg-8 col-md-12 col-xs-12  mb-3">
+
+                <div class="right-wrapper  shadow mb-4">
+                    <div class=" right-title ">
+                        <div class="text-center  text-uppercase letter-spacing ">
+                            <h2 class="p-4">WORK FROM HOME Request Form</h2>
+                        </div>
+                    </div>
+                    <div class="content row mx-4 py-4">
+
+
+                        <div class="col-lg-6 col-sm-12 col-md-8 mb-3">
+                            <div class="col-12 ">
+                                <label class="form-label col-auto">Date</label>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" id="d-today" disabled>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-12 col-md-4 mb-3">
+                            <div class="col-12 ">
+                                <label class="form-label col-auto">Group</label>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" id="grp" disabled>
+                            </div>
+                        </div>
+
+                        <div class="col-md-9 col-12  ">
+                            <label for="empname" class="form-label">Employee Name</label>
+                            <input class="form-control " id="ename" placeholder="Employee Full Name" disabled></input>
+                        </div>
+
+
+                        <div class="col-md-3 col-12">
+                            <label for="empnum" class="form-label">Emp No.</label>
+                            <input class="form-control text-uppercase" id="eid" disabled></input>
+                        </div>
+
+
+                        <div class="col-md-5 col-12 mt-3">
+                            <div class="needs-validation form-group">
+                                <label for="name" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate" required />
+                            </div>
+                        </div>
+                        <div class="col-md-5 col-12 mt-3 ">
+                            <div class="needs-validation form-group">
+                                <label for="name" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="endDate" required />
+
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-12 mt-3">
+                            <label for="" class="form-label">Days</label>
+                            <input type="text" class="form-control" id="duration" placeholder="0" disabled>
+                        </div>
+
+
+                        <span class="col-5 mt-1 alert-danger text-danger" id="p1" role="alert"></span>
+                        <span class="col-5 mt-1  alert-danger text-danger" id="p2" role="alert"></span>
+
+                        <div class="col-12 mt-5">
+                            <h4>WFH Conditions</h4>
+                            <small style="color: #757575;">WFH is available if employee have more than 3 points.</small>
+                            <div class="col-12 mt-1  alert-danger text-danger" id="p3" role="alert"></div>
+
+
+                            <div class="col-12 ">
+
+                                <div class="col-12 mt-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="1" name="points"
+                                        id="points">
+                                        <label class="form-check-label" >
+                                            Do you have individual Room?<span style="color: #757575; font-size: smaller;">
+                                                to concentrate to the work, separating from family members</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="2" name="points"
+                                        id="points1">
+                                        <label class="form-check-label" >
+                                            Do you have own Wifi?<span style="color: #757575; font-size: smaller;">
+                                                mobile access is not included</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="3" name="points"
+                                        id="points2">
+                                        <label class="form-check-label" >
+                                            Do you have own Printer?<span style="color: #757575; font-size: smaller;">
+                                                if
+                                                necessary</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="4" name="points"
+                                        id="points3">
+                                        <label class="form-check-label" >
+                                            Elderly people (over aged 65) with illness
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="5" name="points"
+                                        id="points4">
+                                        <label class="form-check-label" >
+                                            Family member need a physical support often (once two hour)
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="6" name="points"
+                                        id="points5">
+                                        <label class="form-check-label" >
+                                            Employee is sick but WFH is possible
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="7" name="points"
+                                        id="points6">
+                                        <label class="form-check-label" >
+                                            Baby need of breastfeeding
+                                        </label>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <h4>Reasons of WFH</h4>
+                            <div class="form-check ps-5">
+                                <input class="form-check-input def" type="radio" name="yes" value="1" checked>
+                                <label class="form-check-label" for="yes">
+                                    Positive result of Swab/Antigen test
+                                </label>
+                            </div>
+                            <div class="form-check ps-5">
+                                <input class="form-check-input notdef" type="radio" name="yes" value="2">
+                                <label class="form-check-label" for="yes">
+                                    Others
+                                </label>
+                                <textarea class="form-control" id="other1" rows="3"></textarea>
+                                <span class="col-12 mt-1  alert-danger text-danger" id="p4" role="alert"></span>
+                            </div>
+                            
+                        </div>
+
+                        <div class="col-12 mt-4 ">
+                            <h4>Conditions of returning WFO</h4>
+                            <div class="form-check ps-5">
+                                <input class="form-check-input def1" type="radio" name="option" id="condition"
+                                    value="1" checked>
+                                <label class="form-check-label" for="condition">
+                                    Negative result of Swab/Antigen test following LGU's instruction
+                                </label>
+                            </div>
+                            <div class="form-check ps-5">
+                                <input class="form-check-input notdef1" type="radio" name="option" id="condition" value="2">
+                                <label class="form-check-label" for="condition">
+                                    Others
+                                </label>
+                                <textarea class="form-control" id="others1" rows="3"></textarea>
+                                <span class="col-12 mt-1  alert-danger text-danger" id="p5" role="alert"></span>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <div class="col-xl-6 col-md-6 col-sm-12 mt-4  col-12 mb-sm-3 mb-xl-2 mb-sm-2 mb-md-3 my-lg-2">
+                            <button type="submit" class="mt-2 mt-md-4 mb-3 btn-prev apply text-uppercase"
+                                id="btn-apply">Apply
+                            </button>
+                        </div>
+                        <div
+                            class="col-xl-6 col-md-6 col-sm-12 mt-md-4 mt-1  col-12 mb-sm-3 mb-xl-2 mb-sm-2 mb-md-3 my-lg-2">
+                            <button type="clear"
+                                class="mt-0 mt-md-4 mb-3 btn-clr  clear btn btn-secondary text-uppercase"
+                                id="btn-clear">Clear</button>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+    </div>
+
+
+</body>
+
+</html>

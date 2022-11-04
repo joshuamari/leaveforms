@@ -1,0 +1,283 @@
+
+
+$(document).ready(function () {
+
+
+
+    $.ajax({
+        url: "Includes/checkLogin.php", success: function (data) { //ajax to check if user is logged in
+            empDetails = $.parseJSON(data);
+
+            if (empDetails.length < 1) {
+                window.location.href = rootFolder + '/welcome'; //if result is 0, redirect to log in page
+            }
+            else {
+                console.log(empDetails);
+                console.log("logged in: employee#" + empDetails['empRole']);
+                console.log("logged in: employee#" + empDetails['empNum']);//if result is not 0, store employee number in global variable
+                console.log("logged in : firstname" + empDetails['empFName'] + " " + empDetails['empSName']);
+                $('#eid').val(empDetails['empNum']);
+                $('#ename').val(empDetails['empFName'] + " " + empDetails['empSName']);
+
+                getData();
+                leaveToday();
+                countDashboard();
+                adminCheck();
+               
+            }
+        }
+    })
+
+})
+var isloaded = isloaded || "test";
+if(isloaded!="load"){
+    
+
+    $(document).on('click', '.view-btn', function () {
+    var empRole = empDetails['empRole'];
+    var empId = empDetails['empNum'];
+    var id = $(this).attr('data-sid');
+
+    $.post('ajax/view.php', {
+        
+        empId: empId,
+        sid: id,
+    }, function (data) {
+
+        $('.modal-body-view').html(data);
+        getData();
+        leaveToday();
+        countDashboard();
+
+    });
+    });
+
+var idGlobal;
+var stat;
+$(document).on('click', '.accept-btn', function () {
+    stat = '1';
+
+    idGlobal = $(this).attr('data-sid');
+});
+
+$(document).on('click', '.accept-confirm', function () {
+    var empId = empDetails['empNum'];
+    var empRole = empDetails['empRole'];
+    var val=`${stat}_${empId}`; 
+    
+    $.post('ajax/status.php', {
+        
+        val: val,
+        sid: idGlobal,
+    }, function (data) {
+        console.log(data);
+        getData();
+        leaveToday();
+        countDashboard();
+
+        $('.btn-close').click();
+    });
+
+})
+$(document).on('click', '.reject-btn', function () {
+    stat = '0';
+    idGlobal = $(this).attr('data-sid');
+});
+$(document).on('click', '.reject-confirm', function () {
+    var empId = empDetails['empNum'];
+    var empRole = empDetails['empRole'];
+    var val=`${stat}_${empId}`; 
+    $.post('ajax/status.php', {
+        val: val,
+        sid: idGlobal,
+    }, function (data) {
+        getData();
+        leaveToday();
+        countDashboard();
+
+        $('.btn-close').click();
+    });
+});
+
+var card;
+$(document).on('click', '#c-pending' , function(){
+   
+    card = 'pending';
+
+    getData();
+  
+
+});
+$(document).on('click', '#c-accepted' , function(){
+
+    card = 'accepted';
+  
+    getData();
+
+   
+});
+$(document).on('click', '#c-rejected' , function(){
+
+    card = 'rejected';
+  
+    getData();
+
+
+});
+$(document).on('click', '#c-all' , function(){
+    card = 'all';
+    getData();
+});
+$(document).on('change', '#leave_select' , function(){
+    getData();
+});
+
+$(document).on('click', '#view-attachment', function(){ ////////////eto pangshow ng attachment
+   
+    $('#attachment').modal('show');
+    $('#viewImage').prop('src', this.src);
+})
+
+$(document).on('click', '#orderByDateD', function(){  
+    $(this).toggleClass('desc');
+    getData();
+    console.log('clicked');
+})
+
+$(document).on('search', '#searchbar', function(){
+    getData();
+})
+$(document).on('keyup', '#searchbar', function(){
+    getData();
+   
+})
+$(document).on('keypress', '#searchbar', function(e){ //searchbox validation
+    var key = e.keyCode;
+
+    if (!((key >= 65 && key <= 90)//uppercase letters
+        || (key >= 97 && key <= 122))//lowercase letters
+        && key != 8 && key != 32 && key != 46) { //backspace, space, period
+        e.preventDefault();
+    }
+    //one decimal only
+    if (e.which == 46) {
+        if ($(this).val().indexOf('.') != -1) {
+            return false;
+        }
+    }
+   
+})
+}
+isloaded="load";
+
+
+
+
+function getData() {
+    var process = 'left';
+    var search = $('#searchbar').val();
+    var selectLeave = $('#leave_select').val();   //////////////////pakipasok sa php for sorting
+    var eNum = empDetails['empNum'];
+    var empRole = empDetails['empRole'];
+    if ($('#orderByDateD').hasClass('desc')){
+        sort = 0; 
+    }
+    else{
+        sort = 1;
+    }
+    
+    $.post('ajax/dashboard.php', {
+        card: card,
+        process: process,
+        sort: sort,
+        eNum: eNum,
+        search: search,
+        
+    }, function (data) {
+        $('.leaveApp-body').html(data);
+
+    });
+};
+
+function leaveToday() {
+    var eNum = empDetails['empNum'];
+    var process = 'right';
+    $.post('ajax/dashboard.php', {
+        process: process,
+        eNum: eNum,
+    }, function (data) {
+        $('.leavetoday').html(data);
+
+    });
+};
+function countPending() {
+    var eNum = empDetails['empNum'];
+    var empRole = empDetails['empRole'];
+    var top = '2';
+    $.post('ajax/countDashboard.php', {
+        top: top,
+        
+        eNum: eNum,
+    }, function (data) {
+       
+        $('.card-title-pending').html(data);
+        $('#notif-dashboard').text(data);
+    });
+}
+function countAccepted() {
+    var eNum = empDetails['empNum'];
+    var empRole = empDetails['empRole'];
+    var top = '1';
+    $.post('ajax/countDashboard.php', {
+        top: top,
+        
+        eNum: eNum,
+    }, function (data) {
+        $('.card-title-accepted').html(data);
+    });
+}
+function countRejected() {
+    var eNum = empDetails['empNum'];
+    var empRole = empDetails['empRole'];
+    var top = '0';
+    $.post('ajax/countDashboard.php', {
+        top: top,
+        
+        eNum: eNum,
+    }, function (data) {
+        $('.card-title-rejected').html(data);
+    });
+}
+function countAll() {
+    var eNum = empDetails['empNum'];
+    var empRole = empDetails['empRole'];
+    var top = '3';
+    $.post('ajax/countDashboard.php', {
+        top: top,
+        
+        eNum: eNum,
+    }, function (data) {
+        $('.card-title-all').html(data);
+    });
+}
+function countDashboard() {
+    countAccepted();
+    countPending();
+    countRejected();
+    countAll();
+}
+
+function adminCheck() {
+    
+    var role = '';
+    var empId =  empDetails['empNum'];
+    var process = '1';
+  
+    $.post('ajax/adminCheck.php', {
+        process: process,
+        empId: empId,
+    }, function (data) {
+       role = data;
+       console.log(role);
+    });  
+  }

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Member Leave Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/w3-kawasaki.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
+    <link rel="stylesheet" href="css/neoBootstrap.css">
+    <link rel="stylesheet" href="css/bootstrap5.css">
+    <link rel="stylesheet" href="css/leaveForm.css">
+    <link rel="stylesheet" href="css/boxicons.css">
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+    <script src="js/jquery.js"></script>
+    <script src="js/popperjs.js"></script>
+    <script src="js/jquery.inview.min.js"></script>
+    <script src="js/neoBootstrap.js"></script>
+    <!--#region BUSTER CALL  -->
+    <script>
+        $.ajax({
+            url: "ajax/getVersion.php", success: function (result) {
+                var script = document.createElement("script");
+                script.src = "js/memberLeave.js?version=" + result;
+                $('head').append(script);
+                console.log('version: ' + result);
+            }
+        });
+    </script>
+    <!--#endregion -->
+</head>
+
+<body>
+    <!----------------------------- modal -->
+
+    <div class="modal fade" id="appliedModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="previewLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fs-3" id="appliedModalLabel">Alert</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="justify-content-center text-center">
+                            <a href="https://www.freeiconspng.com/img/46508" title="Image from freeiconspng.com"><img
+                                    src="https://www.freeiconspng.com/uploads/download-smile-face-png-clipart-6.png"
+                                    width="100" /></a>
+                        </div>
+
+                        <div class="justify-content-center text-center">
+                            <p class="fs-3">Leave Application Applied <span class="txt">Successfully</span></p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- ---------------------------modal end -->
+
+    <div class="home-content-lform position-relative ">
+
+        <div class="breadcrumbar text-start p-2 ">
+            <h5 class="page-title pt-3">Leave Form for Member</h5>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" style="color: #009688; font-weight: 500;
+                    text-decoration: none; cursor:pointer;">Home</a></li>
+                <li class="breadcrumb-item active">Leave</li>
+                <li class="breadcrumb-item active">
+                    <a id="dashboard" style="color: #009688; font-weight: 500;
+                    text-decoration: none; cursor:pointer;">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Form</li>
+            </ol>
+
+        </div>
+
+
+        <div class=" position-relative mx-3 h-100 d-flex aligns-items-center justify-content-center">
+
+
+            <div
+                class="right col-xl-5  col-md-12 col-sm-12 col-lg-12  mb-3 aligns-items-center justify-content-center  ">
+
+                <div class="right-wrapper  shadow ">
+                    <div class=" right-title ">
+                        <div class="text-center  text-uppercase letter-spacing ">
+                            <h2 class="p-4">Leave Form</h2>
+                        </div>
+                    </div>
+                    <div class="content row mt-4 pb-4 px-3">
+
+
+                        <div class="col-lg-8 col-sm-12 col-md-8 mt-3">
+                            <div class="col-12 ">
+                                <label for="Employee Name" class="form-label col-auto">Employee Name</label>
+                            </div>
+                            <div class="input-group col-12">
+                                <select class="form-select " id="selectEmp" required>
+                                    <option value="" disabled selected>Select Employee</option>
+                                    
+                                </select>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <div class="col-lg-4 col-sm-12 col-md-4 mt-3">
+                            <div class="col-12">
+                                <label for="EmployeeId" class="form-label col-auto">Employee No.</label>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" placeholder="Employee No." id="enum" disabled>
+                            </div>
+
+                        </div>
+
+                        <span class="col-12 mb-1  alert-danger text-danger" id="p9" role="alert"></span>
+
+                        <div class="col-xl-12 col-lg-12 col-sm-12 col-12 col-md-12 mt-3">
+                            <label for="selectLeave" class="form-label">Leave Type</label>
+                            <div class="input-group">
+                                <select class="form-select " id="selectLeave" required>
+                                    <option value="" disabled selected>Select Leave</option>
+                                    <option value="vleave">Vacation Leave</option>
+                                    <option value="sleave">Sick Leave</option>
+                                    <option value="eleave">Emergency Leave</option>
+
+                                    <option value="oleave" id="end">Others</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <span class="col-12 mb-1  alert-danger text-danger" id="p1" role="alert"></span>
+
+
+                        <div class="col-xl-6  col-md-6 col-sm-6 col-lg-6 mt-3">
+                            <label for="selectDay" class="form-label">Day Type</label>
+                            <select id="selectDay" class="form-select" required>
+                                <option value="" disabled selected>Select Day Type</option>
+                                <option value="wday">Whole Day</option>
+                                <option value="hday">Half Day</option>
+                            </select>
+
+                        </div>
+                        <div class="col-xl-6  col-md-6 col-sm-6 col-lg-6 mt-3">
+                            <label for="" class="form-label">Total Duration(Days)</label>
+                            <input type="text" class="form-control" id="duration" placeholder="0" disabled>
+                        </div>
+
+                        <span class="col-12  mb-1 alert-danger text-danger" id="p2" role="alert"></span>
+
+                        <div class="col-6 mt-3 startgroup">
+                            <div class="needs-validation form-group">
+                                <label for="name" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate" required />
+                            </div>
+                        </div>
+                        <div class="col-6 mt-3 " id="endgroup">
+                            <div class="needs-validation form-group">
+                                <label for="name" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="endDate" required />
+
+                            </div>
+                        </div>
+
+
+
+                        <span class="col-6 mb-1 alert-danger text-danger" id="p3" role="alert"></span>
+                        <span class="col-6 mb-1  alert-danger text-danger" id="p4" role="alert"></span>
+
+
+                        <div class="col-12 mt-3">
+                            <label for="exampleFormControlTextarea1" class="form-label">Reason</label>
+                            <textarea class="form-control" id="reason" rows="3"></textarea>
+                        </div>
+                        <span class="col-12 mb-1  alert-danger text-danger" id="p5" role="alert"></span>
+
+                        <span class="input-group mt-3 ">
+                            <input type="file" class="form-control" id="fileUpload" required>
+                            <!-- <label class="input-group-text" for="inputGroupFile02">Upload</label> -->
+                        </span>
+                        <span class="col-12 mb-1  alert-danger text-danger" id="pe" role="alert"></span>
+
+
+                        <!-- <div class="col-xl-12 col-lg-12 col-sm-12 col-12 col-md-12 mb-3">
+                            <label for="selectSv" class="form-label">Supervisor</label>
+                            <div class="col-12">
+                                <input type="text" class="form-control" placeholder="Employee Name" id="selectSv"
+                                    disabled>
+                            </div>
+                        </div>
+
+                        <span class="col-12 mb-1  alert-danger text-danger" id="p8" role="alert"></span> -->
+
+
+                        <div class="col-xl-6 col-md-6 col-sm-12 mt-md-2  col-12 mb-sm-3 mb-xl-2 mb-3 my-lg-0">
+                            <button type="submit" class="mt-2 mt-md-4 mb-3 btn-app   apply   text-uppercase"
+                                id="btn-apply">Apply
+                            </button>
+                        </div>
+                        <div class="col-xl-6 col-md-6 col-sm-12 col-12 mt-md-2 mb-sm-3 mb-xl-2 mb-3 my-lg-0 ">
+                            <button type="clear"
+                                class="mt-0 mt-md-4 mb-3 btn-clr  clear btn btn-secondary text-uppercase"
+                                id="btn-clear">Clear</button>
+                        </div>
+
+
+
+
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+
+</body>
+
+</html>

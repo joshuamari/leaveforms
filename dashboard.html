@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+ <head>
+    <title>KDT Leave Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/w3-kawasaki.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
+    <link rel="stylesheet" href="css/neoBootstrap.css">
+    <link rel="stylesheet" href="css/bootstrap5.css">
+    <link rel="stylesheet" href="css/boxicons.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.inview.min.js"></script>
+    <script src="js/neoBootstrap.js"></script> 
+    <!--#region BUSTER CALL  -->
+    <script>
+        $.ajax({
+            url: "ajax/getVersion.php", success: function (result) {
+                var script = document.createElement("script");
+                script.src = "js/dashboard.js?version=" + result;
+                $('head').append(script);
+                console.log('version: ' + result);
+            }
+        });
+    </script>
+    <!--#endregion -->
+</head>
+
+<body>
+
+    <!-- Modal -->
+    <div class="modal fade" id="viewModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Employee Leave Information</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body-view">
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="acceptModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="acceptModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="acceptModalLabel">Accept Leave</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h5>Accept leave application?</h5>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="accept-confirm btn btn-danger">Accept</button>
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="rejectModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="rejectModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="rejectModalLabel">Accept Leave</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h5>Reject leave application?</h5>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="reject-confirm btn btn-danger">Reject</button>
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attachment" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="acceptModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="##" id="viewImage" style="max-height:80vh;max-width: 80vw;">
+
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-----end modal-->
+
+    <div class="home-content-dashboard position-relative " id="home-content">
+        
+        
+
+        <div class="breadcrumbar text-start p-2 ">
+            <h5 class="page-title pt-3">Leave Dashboard</h5>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" style="    color: #009688; font-weight: 500;
+                    text-decoration: none; cursor:pointer;">Home</a></li>
+                <li class="breadcrumb-item active">Leave Form</li>
+                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            </ol>
+
+        </div>
+        <div class="top col-12 mb-3 p-0 position-relative">
+            <div class="cards text-center  px-3">
+                <div
+                    class="row position-relative row-cols-1 row-cols-md-4 row-cols-lg-4 row-cols-xl-4 row-cols-sm-2 card-wrapper g-0 g-lg-2">
+                    <div class="col-12 col-md-6 col-lg-3 pending px-2  py-4">
+                        <div class="card  h-100  mx-xxl-4 mx-xl-4 ">
+                            <div class="row g-0 " id="c-pending">
+                                <div class="col-4 i-pending">
+                                    <i class="fa fa-exclamation "></i>
+                                </div>
+                                <div class="col-8 ">
+                                    <div class="card-body ">
+                                        <h5 class="card-title-pending">0</h5>
+                                        <p class="card-text">PENDING</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3 accepted px-2  py-4 ">
+                        <div class="card  h-100 mx-xxl-4 mx-xl-4">
+                            <div class="row g-0" id="c-accepted">
+                                <div class="col-4 i-accepted">
+                                    <i class="fa fa-check"></i>
+                                </div>
+                                <div class="col-8">
+                                    <div class="card-body">
+                                        <h5 class="card-title-accepted">0</h5>
+                                        <p class="card-text">ACCEPTED</p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3 rejected px-2  py-4 ">
+                        <div class="card  h-100 mx-xxl-4 mx-xl-4">
+                            <div class="row g-0" id="c-rejected">
+                                <div class="col-4 i-rejected">
+                                    <i class="fa fa-ban"></i>
+                                </div>
+                                <div class="col-8">
+                                    <div class="card-body">
+                                        <h5 class="card-title-rejected">0</h5>
+                                        <p class="card-text">REJECTED</p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3 all px-2  py-4 ">
+                        <div class="card  h-100 mx-xxl-4 mx-xl-4">
+                            <div class="row g-0" id="c-all">
+                                <div class="col-4 i-all">
+                                    <i class='fa fa-user'></i>
+                                </div>
+                                <div class="col-8">
+                                    <div class="card-body">
+                                        <h5 class="card-title-all ">0</h5>
+                                        <p class="card-text">ALL</p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bot row py-4 mx-0 px-3 align-center justify-content-center">
+            <div class="left col-12 col-xl-9  p-0 ">
+                <div class="table-wrapper position-relative mx-lg-3 mx-0 px-3  ">
+                    <div class="left-title">
+                        <div class="row">
+                            <div class="col-sm-12 col-lg-6 my-3  d-flex justify-content-start">
+                                <h2 class="m-0">Leave Applications</h2>
+                            </div>
+                            <div class="search position-relative d-flex align-items-center rounded col-sm-12 col-lg-6 my-3">
+                                <label class="position-relative">
+                                    <input type="text" class="form-control" id="searchbar" placeholder="Search Employee">
+                                    <i class='bx bx-search'></i>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tbl-cont col-12 mb-3 rounded-0">
+                        <table class="table table-hover  text-center table-condensed">
+                            <thead class="sticky-top header">
+                                <tr>
+                                    <th>Employee Name</th>
+                                    <th>
+                                        <select id="leave_select" class="w-100 m-0">
+                                            <option value="all" selected>Leave Type</option>
+                                            <option value="vacation">Vacation Leave</option>
+                                            <option value="sick">Sick Leave</option>
+                                            <option value="emergency">Emergency Leave</option>
+                                            <option value="maternity">Maternity Leave</option>
+                                            <option value="paternity">Paternity Leave</option>
+                                        </select>
+                                    </th>
+                                    <th>Date Filed 
+                                        <i class='bx bx-sort desc' id="orderByDateD"></i>
+                                    </th>
+                                    <th>Start Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="leaveApp-body">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="right col-12 col-xl-3 p-0    ">
+                <div class="position-relative tr-wrapper d-flex mx-md-3 p-4  mt-3 mt-xl-0 bg-body"
+                    id="member-leave">
+
+
+                    <div class="col-10 d-flex align-items-center">
+                        <h3 class="m-0 px-lg-3 member-leave">Apply a leave for your Member</h3>
+                    </div>
+                    <div class="col-2 d-flex align-items-center justify-content-end">
+                        <i class='bx bx-right-arrow-circle  px-lg-5 px-xl-3'></i>
+                    </div>
+
+
+                </div>
+                <div class="position-relative br-wrapper mx-md-3 p-2 my-3  bg-body">
+                    <div class="right-title">
+
+                        <div class="col-sm-12 my-3 mx-2 flex justify-content-start">
+                            <h3 class="m-0 ">Who's on Leave Today</h3>
+                        </div>
+                    </div>
+                    <div class="right-content overflow-auto mb-3">
+                        <table class="table table-hover  text-center table-condensed">
+                            <tbody class="leavetoday">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

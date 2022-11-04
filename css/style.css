@@ -1,0 +1,271 @@
+/* body{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */
+/* .containerr{
+    position: relative;
+    
+    width: 30ch;
+    padding: 50px;
+    background: #fff;
+    align-items: center;
+    border-radius: 20px;
+} */
+
+.progress-circular{
+
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(rgb(245, 193, 6) 30deg, #ededed 0deg);
+    display:inline-flex;
+    justify-content: center;
+    align-items: center;
+  
+}
+
+
+.progress-circular::after{
+    position: absolute;
+    content: "";
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+
+.value{
+    font-size: 20px;
+    font-weight: 600;
+    color: rgb(245, 193, 6);
+    z-index: 9;
+}
+.text{
+    font-size: 25px;
+    font-weight: 600;
+    color: rgb(245, 193, 6);
+   margin: 20px 0;
+}
+.btnn{
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+}
+
+h2{
+    letter-spacing: 2px;
+}
+.label-prog{
+height: 15px;
+line-height: 15px;
+font-size: 13px;
+position:absolute;
+font-weight: bold;
+
+}
+.main{
+    height: 100%;
+}
+.formm{
+
+    max-height: 100vh;
+
+}
+.formmm{
+    width: 75%;
+    height: 90%;
+}
+
+.try{
+    
+    max-height: 60vh;
+    display: flex;
+    flex-direction: column;
+     
+}
+
+.apply{
+  
+        margin-top: 50px;
+        letter-spacing: 1px;
+        width: 100%;
+        font-weight: 600;
+}
+.clear{
+    margin-top: 50px;
+        letter-spacing: 1px;
+        width: 100%;
+        font-weight: 600;
+}
+.left{
+    max-height: 100%;
+    height: 80vh;
+}
+.right {
+    background: rgb(246, 246, 246);
+    max-height: 100%;
+    height: 80vh;
+
+}
+.bot-left{
+    height: 37vh;
+    background: rgb(246, 246, 246);
+    
+    overflow: auto;
+}
+
+.header{
+    background: rgb(245, 246, 246);
+    height: 100%;
+    padding-top: 50px;
+}
+.top-left{
+    height: 30vh;
+    background: rgb(245, 246, 246);
+    
+}
+.bottom-left{
+    height: 48vh;
+}
+
+
+@media screen and (max-width: 575px) {
+    .formmm{
+      width: 85%;
+     
+    }
+   .navi{
+     margin-top: 50px;
+   }
+    .left{
+      height: 100%;
+    
+ 
+    }
+    .top-left{
+        height: 580px;
+       
+    
+       
+    }
+    .bottom-left{
+        height: 580px;
+        overflow: hidden;
+
+    }
+    .bot-left{
+        height: 48vh; 
+    }
+    .top-txt{
+        display: none;
+    }
+   
+    .right {
+      
+      height: 1020px;
+      
+    
+
+    }
+    .progress-circular{
+
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: conic-gradient(rgb(245, 193, 6) 30deg, #ededed 0deg);
+        display:inline-flex;
+        justify-content: center;
+        align-items: center;
+      
+    }
+    
+    
+    .progress-circular::after{
+        position: absolute;
+        content: "";
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: #fff;
+    }
+   
+   
+}
+
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .formmm{
+      width: 85%;
+     
+    }
+   .navi{
+     margin-top: 50px;
+   }
+    .left{
+      height: 100%;
+    
+ 
+    }
+    .top-left{
+        height: 245px;
+       
+    
+       
+    }
+    .bottom-left{
+        height: 580px;
+        overflow: hidden;
+
+    }
+    .bot-left{
+        height: 48vh; 
+    }
+    .top-txt{
+        display: none;
+    }
+   
+    .right {
+      
+      height: 880px;
+    }
+    .progress-circular{
+
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: conic-gradient(rgb(245, 193, 6) 30deg, #ededed 0deg);
+        display:inline-flex;
+        justify-content: center;
+        align-items: center;
+      
+    }
+    
+    
+    .progress-circular::after{
+        position: absolute;
+        content: "";
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: #fff;
+    }
+   
+   
+}
+
+@media (min-width: 767px) and (max-width: 991px){
+
+    .right {  
+        height: 760px;
+      }
+}
+@media (min-width: 992px) and (max-width: 991px){
+
+    .right {  
+        height: 760px;
+      }
+}

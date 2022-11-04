@@ -1,0 +1,65 @@
+body {
+    background: #ececec;
+}
+
+.home-content-leaveSel{
+    align-items: center;
+    width: 100%;
+    height: 100%; 
+}
+.modal-header{
+    background: #009688;
+    color: #fff;
+}
+
+.home-content-leaveSel .left{
+    padding: 10px 50px 10px 50px;
+}
+.home-content-leaveSel .left-wrapper{
+        border-radius: 20px;
+    height: 500px ;
+
+    border: 8px solid #009688 ;
+    background: transparent;
+    color: #009688;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+.home-content-leaveSel .left-wrapper .content{
+    height: 500px ;
+}
+.home-content-leaveSel .left-icon{
+    font-size: 180px;
+    padding-top: 70px;
+}
+.home-content-leaveSel .left-lbl{
+    font-size: 30px;
+}
+.home-content-leaveSel .left-wrapper:hover{
+    /* background: #FDF5E6;
+    background: linear-gradient(to top, #009688 0%, #FDF5E6  100%);
+    */color: #fff; 
+     border: none; 
+}
+.home-content-leaveSel .left-wrapper::after{
+    content: '';
+    position: absolute;
+    width: 80rem;
+    height: 80rem;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.2);
+    background: #FDF5E6;
+    background: linear-gradient(to top, #009688 0%, #FDF5E6  100%);
+    border: 50%;
+    opacity: 0;
+    z-index: -1;
+    transition: all 0.5s linear;color: white;
+    border-radius: 50%;
+}
+.home-content-leaveSel .left-wrapper:hover::after{
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    
+}

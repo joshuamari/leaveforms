@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>KDT Leave Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/w3-kawasaki.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
+    <link rel="stylesheet" href="css/neoBootstrap.css">
+    <link rel="stylesheet" href="css/bootstrap5.css">
+    <link rel="stylesheet" href="css/leaveForm.css">
+    <link rel="stylesheet" href="css/boxicons.css">
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+    <script src="js/jquery.js"></script>
+    <script src="js/popperjs.js"></script>
+    <script src="js/jquery.inview.min.js"></script>
+    <script src="js/neoBootstrap.js"></script>
+    <!--#region BUSTER CALL  -->
+    <script>
+        $.ajax({
+            url: "ajax/getVersion.php", success: function (result) {
+                var script = document.createElement("script");
+                script.src = "js/leaveForm.js?version=" + result;
+                $('head').append(script);
+                console.log('version: ' + result);
+            }
+        });
+    </script>
+    <!--#endregion -->
+</head>
+
+<body>
+    <div class="home-content-lform position-relative ">
+
+        <div class="breadcrumbar text-start p-2 ">
+            <h5 class="page-title pt-3">Leave Form</h5>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" style="color: #009688; font-weight: 500;
+                    text-decoration: none; cursor:pointer;">Home</a></li>
+                <li class="breadcrumb-item active">Leave</li>
+                <li class="breadcrumb-item active" aria-current="page">Form</li>
+            </ol>
+
+        </div>
+
+
+        <div class="row position-relative mx-3 h-100">
+            <div
+                class="left position-relative col-xl-7 col-md-12 col-sm-12 col-lg-12 p-0  aligns-items-center justify-content-center ">
+                <div class="left-wrapper m-3">
+
+                    <div class="top-left col-12  px-3 py-3 shadow position-relative">
+                        <div class="mx-2 my-3 ">
+                            <h3 class="m-0">My Remaining Leave Count</h3>
+                            <!-- <div class="input-group">
+                                <select class="form-select " id="dbselLeave" required>
+                                
+                                <option value="vleave">Vacation Leave</option>
+                                <option value="sleave">Sick Leave</option>
+                                <option value="oleave">Others</option>
+                            </select>
+                            </div> -->
+
+                        </div>
+                        <div class=" pt-0 m-0">
+                            <div class="row p-3   align-items-center justify-content-center">
+
+
+                                <div class="col-sm-4 col-md-4 p-0 m-0">
+                                    <div class=" d-flex justify-content-center mb-3">
+                                        <div class=" progress-circular taken mx-auto my-lg-3">
+                                            <span class="value take "> 0</span>
+                                        </div>
+                                    </div>
+                                    <div class=" vl m-0 ">
+
+                                        <p class=" text-center  fw-bold mb-0 py-2 lbl1">VACATION LEAVE</p>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4 p-0 m-0">
+                                    <div class=" d-flex justify-content-center mb-3">
+                                        <div class=" progress-circular booked mx-auto my-lg-3">
+                                            <span class="value book" id="example"> 0</span>
+                                        </div>
+                                    </div>
+                                    <div class="sl m-0  ">
+                                        <p class=" text-center mb-0 fw-bold py-2 lbl2">SICK LEAVE</p>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4 p-0 m-0">
+
+                                    <div class=" d-flex justify-content-center mb-3">
+                                        <div class=" progress-circular remaining mx-auto my-lg-3">
+                                            <span class="value remain"> 0</span>
+                                        </div>
+                                    </div>
+                                    <div class="ol m-0 ">
+                                        <div class="input-group text-center mb-0 fw-bold  lbl3">
+                                            <select class="form-select fw-bold" id="dbselLeave" required>
+                                                <option value="" disabled selected>SELECT LEAVE</option>
+                                                <option value="eleave" id="end">EMERGENCY LEAVE</option>
+
+                                               
+                                            </select>
+                                        </div>
+                                        <!-- <p class=" text-center mx-auto fw-bold mt-2 lbl">REMAINING</p> -->
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- <div class="text">Enter #
+                </div>
+                <div class="btnn" >
+                  <input type="text" >
+                  <button >Enter</button>
+                </div> -->
+
+                    </div>
+
+                    <br>
+
+                    <div class=" ">
+
+                        <div class="bottom-left col-12 p-3 mb-3 try shadow ">
+                            <div class=" mx-2 my-3 ">
+                                <h3 class="m-0">My Booked Leaves</h3>
+                            </div>
+
+                            <div class="bot-left col-12 my-3 ">
+                                <table class="table  table-hover  text-center table-condensed">
+                                    <thead class="header sticky-top ">
+                                        <tr class="text-uppercase">
+                                            <th>
+                                                <select id="leave_select" class="w-100 m-0">
+                                                    <option value="all" selected>LEAVE TYPE</option>
+                                                    <option value="vacation">VACATION LEAVE</option>
+                                                    <option value="sick">SICK LEAVE</option>
+                                                    <option value="emergency" id="end2">EMERGENCY LEAVE</option>
+                                                    
+                                                </select>
+                                            </th>
+                                            <th>Date Filed
+                                                <i class='bx bx-sort desc' id="orderByDate"></i>
+                                            </th>
+                                            <th>Duration</th>
+                                            <th>Date From</th>
+                                            <th>Date To</th>
+                                       
+                                            <th>Reason</th>
+                                            <th>Status</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+
+            </div>
+
+
+            <div
+                class="right col-xl-5  col-md-12 col-sm-12 col-lg-12  mb-3 aligns-items-center justify-content-center  ">
+
+                <div class="right-wrapper  shadow ">
+                    <div class=" right-title ">
+                        <div class="text-center  text-uppercase letter-spacing ">
+                            <h2 class="p-4">Leave Form</h2>
+                        </div>
+                    </div>
+                    <div class="content row mt-4 pb-4 px-3">
+
+
+                        <div class="col-lg-8 col-sm-12 col-md-8 mb-3">
+                            <div class="col-12 ">
+                                <label for="Employee Name" class="form-label col-auto">Employee Name</label>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" placeholder="Employee Name" id="ename" disabled>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-sm-12 col-md-4 mb-3">
+                            <div class="col-12">
+                                <label for="EmployeeId" class="form-label col-auto">Employee No.</label>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" placeholder="Employee No." id="eid" disabled>
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-xl-12 col-lg-12 col-sm-12 col-12 col-md-12 mt-3">
+                            <label for="selectLeave" class="form-label">Leave Type</label>
+                            <div class="input-group">
+                                <select class="form-select " id="selectLeave" required>
+                                    <option value="" disabled selected>Select Leave</option>
+                                    <option value="vleave">Vacation Leave</option>
+                                    <option value="sleave">Sick Leave</option>
+                                    <option value="eleave" id="end1">Emergency Leave</option>
+                                    
+                                 
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- <div class=" col-lg-4 col-sm-4 col-md-4 col-12 mb-3">
+                            <label for="exampleInputEmail1" class="form-label">Leaves Avail</label>
+                            <input type="email" class="form-control" placeholder="0" disabled>
+                        </div> -->
+
+
+                        <span class="col-12 mt-1  alert-danger text-danger" id="p1" role="alert"></span>
+
+
+                        <div class="col-xl-6  col-md-6 col-sm-6 col-lg-6 mt-3">
+                            <label for="selectDay" class="form-label">Day Type</label>
+                            <select id="selectDay" class="form-select" required>
+                                <option value="" disabled selected>Select Day Type</option>
+                                <option value="wday">Whole Day</option>
+                                <option value="hday">Half Day</option>
+                            </select>
+
+                        </div>
+                        <div class="col-xl-6  col-md-6 col-sm-6 col-lg-6 mt-3">
+                            <label for="" class="form-label">Total Duration(Days)</label>
+                            <input type="text" class="form-control" id="duration" placeholder="0" disabled>
+                        </div>
+
+                        <span class="col-12  mt-1 alert-danger text-danger" id="p2" role="alert"></span>
+
+                        <div class="col-6 mt-3 startgroup">
+                            <div class="needs-validation form-group">
+                                <label for="name" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate" required />
+                            </div>
+                        </div>
+                        <div class="col-6 mt-3 " id="endgroup">
+                            <div class="needs-validation form-group">
+                                <label for="name" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="endDate" required />
+
+                            </div>
+                        </div>
+
+
+
+                        <span class="col-6 mt-1 alert-danger text-danger" id="p3" role="alert"></span>
+                        <span class="col-6 mt-1  alert-danger text-danger" id="p4" role="alert"></span>
+
+
+                        <!-- <div class="row mb-3">
+          
+            <label for="Employee Name" class="form-label col-auto col-12">Total Duration</label>
+          
+          <div class="row">
+            <div class="col-6">
+          <input type="text" class="form-control" placeholder="Employee Name" aria-label="First name" disabled>
+        </div>
+        <div class="col-6 ">
+        <select id="inputState" class="form-select">
+          <option value="1" selected>Whole Day</option>
+          <option value="2">Half Day</option>
+        </select>
+          </div>
+          
+
+      </div>
+        </div> -->
+
+
+                        <!-- <div class="col-6">
+        <div class="col-3">
+          <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheck" >
+          <label class="form-check-label" for="flexSwitchCheckChecked">Whole day</label>
+        </div>
+        </div> -->
+
+
+                        <div class="col-12 mt-3">
+                            <label for="exampleFormControlTextarea1" class="form-label">Reason</label>
+                            <textarea class="form-control" id="reason" rows="3"></textarea>
+                        </div>
+                        <span class="col-12 mt-1  alert-danger text-danger" id="p5" role="alert"></span>
+
+
+
+
+                        <!-- eto yunn file upload -->
+
+
+                        <span class="input-group mt-3 ">
+                            <input type="file" class="form-control" id="fileUpload" required>
+                            
+                        </span>
+                        <span class="col-12 mt-1  alert-danger text-danger" id="pe" role="alert"></span>
+
+
+                        <!--- file upload end -->
+
+                        <!-- <div class="col-xl-12 col-lg-12 col-sm-12 col-12 col-md-12 mb-3">
+                            <label for="selectSv" class="form-label">Supervisor</label>
+                            <div class="input-group">
+                                <select class="form-select " id="selectSv" required>
+                                    <option value="" disabled selected>Select Supervisor</option>
+                                    <option>SV1</option>
+                                    <option>SV2</option>
+                                    <option>SV3</option>
+                                </select>
+                            </div>
+                        </div> -->
+
+                        <!-- <span class="col-12 mt-1  alert-danger text-danger" id="p8" role="alert"></span> -->
+
+
+                        <div class="col-xl-6 col-md-6 col-sm-12 mt-md-2  col-12 mb-sm-3 mb-xl-2 mb-3 my-lg-0">
+                            <button type="submit" class="mt-2 mt-md-4 mb-3 btn-app   apply   text-uppercase"
+                                id="btn-apply">Apply
+                            </button>
+                        </div>
+                        <div class="col-xl-6 col-md-6 col-sm-12 col-12 mt-md-2 mb-sm-3 mb-xl-2 mb-3 my-lg-0 ">
+                            <button type="clear"
+                                class="mt-0 mt-md-4 mb-3 btn-clr  clear btn btn-secondary text-uppercase"
+                                id="btn-clear">Clear</button>
+                        </div>
+
+
+
+
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+
+</body>
+
+</html>
