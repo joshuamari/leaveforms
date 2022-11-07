@@ -36,6 +36,14 @@ $search = '';
 if (isset($_REQUEST['search'])) {
     $search = $_REQUEST['search'];
 }
+$leave = '';
+$leaveStmt='';
+if (isset($_REQUEST['leave'])) {
+    $leave = $_REQUEST['leave'];
+    if ($leave != 'all'){
+        $leaveStmt = 'AND l_type=:leave';
+    }
+}
 $output = "";
 $today = date('Y-m-d');
 
@@ -44,22 +52,29 @@ if($sort == 1){
     $sortdate = 'ASC';
 }
 
+
 if ($process == 'left') {
     if ($card == 'pending') {
-        $insertQuery = "SELECT * FROM leave_info WHERE l_eid<>:eid AND l_ename LIKE :search AND l_status NOT LIKE '%$eNum%' ORDER BY l_file $sortdate ";
+        $insertQuery = "SELECT * FROM leave_info WHERE l_eid<>:eid AND l_ename LIKE :search $leaveStmt AND l_status NOT LIKE '%$eNum%' ORDER BY l_file $sortdate ";
     }
     elseif ($card == 'accepted'){
-        $insertQuery = "SELECT * FROM leave_info WHERE l_eid<>:eid AND l_ename LIKE :search AND l_status LIKE '%1_$eNum%' ORDER BY l_file $sortdate ";
+        $insertQuery = "SELECT * FROM leave_info WHERE l_eid<>:eid AND l_ename LIKE :search $leaveStmt AND l_status LIKE '%1_$eNum%' ORDER BY l_file $sortdate ";
     }
     elseif ($card == 'rejected') {
-        $insertQuery = "SELECT * FROM leave_info WHERE l_eid<>:eid AND l_ename LIKE :search AND l_status LIKE '%0_$eNum%' ORDER BY l_file $sortdate ";
+        $insertQuery = "SELECT * FROM leave_info WHERE l_eid<>:eid AND l_ename LIKE :search $leaveStmt AND l_status LIKE '%0_$eNum%' ORDER BY l_file $sortdate ";
     }
     elseif ($card == 'all')  {
-        $insertQuery = "SELECT * FROM leave_info  WHERE l_eid<>:eid AND l_ename LIKE :search ORDER BY l_file $sortdate";
+        $insertQuery = "SELECT * FROM leave_info  WHERE l_eid<>:eid AND l_ename LIKE :search $leaveStmt ORDER BY l_file $sortdate";
     }
 
         $insertStmt = $conn->prepare($insertQuery);
-        $insertStmt->execute([':eid'=>$eNum,':search'=>'%'.$search.'%']);
+        if($leave=='all'){
+            $insertStmt->execute([':eid'=>$eNum,':search'=>'%'.$search.'%']);
+        }
+        else{
+            $insertStmt->execute([':eid'=>$eNum,':search'=>'%'.$search.'%', ':leave'=>$leave]);
+        }
+        
         $arr = $insertStmt->fetchAll();
         if ($insertStmt->rowCount() > 0) {
 
@@ -121,6 +136,9 @@ if ($process == 'left') {
         
         </tr>";
             }
+        }
+        else{
+            $output = "<tr class='.text-uppercase'><td colspan='12' class='p-5'><h4>No data found</h4></td></tr>";
         }
     
     

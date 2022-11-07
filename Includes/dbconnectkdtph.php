@@ -12,5 +12,10 @@ if(isset($_COOKIE["userID"]))
 $userHash=$_COOKIE["userID"];
 else
 $userHash='';
+
+
+$kdtPresidentQ="SELECT DISTINCT fldEmployeeNum FROM emp_prof WHERE fldDesig='KDTP' AND fldActive=1";
+$kdtPresidentStmt=$connkdt->query($kdtPresidentQ);
+$kdtPresident=$kdtPresidentStmt->fetchColumn();
 ?>
 

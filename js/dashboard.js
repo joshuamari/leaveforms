@@ -101,7 +101,10 @@ $(document).on('click', '.reject-confirm', function () {
 
 var card;
 $(document).on('click', '#c-pending' , function(){
-   
+    $('.pending').addClass('active');
+    $('.accepted').removeClass('active');
+    $('.rejected').removeClass('active');
+    $('.all').removeClass('active');
     card = 'pending';
 
     getData();
@@ -109,7 +112,10 @@ $(document).on('click', '#c-pending' , function(){
 
 });
 $(document).on('click', '#c-accepted' , function(){
-
+    $('.pending').removeClass('active');
+    $('.accepted').addClass('active');
+    $('.rejected').removeClass('active');
+    $('.all').removeClass('active');
     card = 'accepted';
   
     getData();
@@ -117,7 +123,10 @@ $(document).on('click', '#c-accepted' , function(){
    
 });
 $(document).on('click', '#c-rejected' , function(){
-
+    $('.pending').removeClass('active');
+    $('.accepted').removeClass('active');
+    $('.rejected').addClass('active');
+    $('.all').removeClass('active');
     card = 'rejected';
   
     getData();
@@ -125,6 +134,10 @@ $(document).on('click', '#c-rejected' , function(){
 
 });
 $(document).on('click', '#c-all' , function(){
+    $('.pending').removeClass('active');
+    $('.accepted').removeClass('active');
+    $('.rejected').removeClass('active');
+    $('.all').addClass('active');
     card = 'all';
     getData();
 });
@@ -185,8 +198,23 @@ function getData() {
     else{
         sort = 1;
     }
-    
+    if (selectLeave == 'vacation'){
+        selectLeave = 'vleave';
+    }
+    if (selectLeave == 'sick'){
+        selectLeave = 'sleave';
+    }
+    if (selectLeave == 'emergency'){
+        selectLeave = 'eleave';
+    }
+    if (selectLeave == 'maternity'){
+        selectLeave = 'mleave';
+    }
+    if (selectLeave == 'paternity'){
+        selectLeave = 'pleave';
+    }
     $.post('ajax/dashboard.php', {
+        leave: selectLeave,
         card: card,
         process: process,
         sort: sort,
@@ -266,18 +294,14 @@ function countDashboard() {
     countRejected();
     countAll();
 }
-
+var adGroup=[];
 function adminCheck() {
     
-    var role = '';
     var empId =  empDetails['empNum'];
-    var process = '1';
   
     $.post('ajax/adminCheck.php', {
-        process: process,
         empId: empId,
     }, function (data) {
-       role = data;
-       console.log(role);
+        adGroup=$.parseJSON(data);
     });  
   }

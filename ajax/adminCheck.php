@@ -8,23 +8,8 @@ if (isset($_REQUEST['process'])) {
     $process = $_REQUEST['process'];
 }
 
-if ($process == '1'){
 
-    $output='';
-
-    $insertQuery = "SELECT fldRole FROM formspic WHERE fldEmployeeNum=:empId";
-$insertStmt = $connkdt->prepare($insertQuery);
-$insertStmt->execute([':empId' => $empId]);
-
-while ($rowShow = $insertStmt->fetch()) {
-    $role = $rowShow['fldRole'];
-
-    $output .= $role;
-}
-echo $output;
-}
-else{
-    $grp = array();
+$grp = array();
 $insertQuery = "SELECT * FROM formspic WHERE fldEmployeeNum=:empId";
 $insertStmt = $connkdt->prepare($insertQuery);
 $insertStmt->execute([':empId' => $empId]);
@@ -35,8 +20,17 @@ if ($insertStmt->rowCount() > 0) {
     foreach($arrPic as $rowShow){
         $grp=unserialize($rowShow['fldGroups']);
     }
-}echo json_encode($grp);
 }
+if($empId==$kdtPresident){
+$kdtgroupsQ="SELECT * FROM kdtbu WHERE fldDepartment IS NOT NULL";
+$kdtgroupStmt=$connkdt->query($kdtgroupsQ);
+$grpArr=$kdtgroupStmt->fetchAll();
+foreach($grpArr AS $kdtbu){
+    array_push($grp,$kdtbu['fldBU']);
+}
+}
+echo json_encode($grp);
+
 
 
 
