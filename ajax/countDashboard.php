@@ -30,14 +30,17 @@ $groupsKo=array();
 $myGroups="(";
 $myGroupsQ="SELECT fldGroups FROM formspic WHERE fldEmployeeNum='$eNum'";
 $myGroupsStmt=$connkdt->query($myGroupsQ);
-$myGroupsSerial=$myGroupsStmt->fetchColumn();
-$groupsKo=unserialize($myGroupsSerial);
-
-foreach($groupsKo AS $grps){
-    $myGroups.="'".$grps."',";
+if($myGroupsStmt->rowCount()>0){
+    $myGroupsSerial=$myGroupsStmt->fetchColumn();
+    $groupsKo=unserialize($myGroupsSerial);
+        foreach($groupsKo AS $grps){
+            $myGroups.="'".$grps."',";
+        }
+    
+    $myGroups=rtrim($myGroups,',');
+    $myGroups.=")";
 }
-$myGroups=rtrim($myGroups,',');
-$myGroups.=")";
+
 $dbList="(";
 if($eNum==$kdtPresident){
     $mgaSMQ="SELECT * FROM formspic WHERE fldRole=4";

@@ -354,14 +354,11 @@ function addLeaveGender() {
 
 var adGroup = [];
 function adminCheck() {
-
-    var admin = '';
-    // var empId = empDetails['empNum'];
-    var empId = '61';
-    // var process ='2';
-
+    var empRole = empDetails['empRole'];
+    var empId = empDetails['empNum'];
     $.post('ajax/adminCheck.php', {
         empId: empId,
+        empRole: empRole,
     }, function (data) {
 
         adGroup = $.parseJSON(data);

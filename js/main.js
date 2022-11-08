@@ -1,3 +1,15 @@
+switch (document.location.hostname) //get Root Folder
+{
+    case 'kdt-ph':
+        rootFolder = '//kdt-ph/update_test/';
+        break;
+    case 'localhost':
+        rootFolder = '//localhost/';
+        break;
+    default:
+        rootFolder = '//kdt-ph/update_test/';
+        break;
+}
 $(document).ready(function () {
   // let list = document.querySelectorAll('.navigation li');
 
