@@ -62,13 +62,10 @@ $(document).on('click', '.accept-btn', function () {
 
 $(document).on('click', '.accept-confirm', function () {
     var empId = empDetails['empNum'];
-    var empRole = empDetails['empRole'];
-    var val=`${stat}_${empId}`; 
-    
     $.post('ajax/status.php', {
-        
-        val: val,
+        empId: empId,
         sid: idGlobal,
+        stat:stat,
     }, function (data) {
         console.log(data);
         getData();
@@ -85,12 +82,12 @@ $(document).on('click', '.reject-btn', function () {
 });
 $(document).on('click', '.reject-confirm', function () {
     var empId = empDetails['empNum'];
-    var empRole = empDetails['empRole'];
-    var val=`${stat}_${empId}`; 
     $.post('ajax/status.php', {
-        val: val,
+        empId: empId,
         sid: idGlobal,
+        stat:stat,
     }, function (data) {
+        console.log(data)
         getData();
         leaveToday();
         countDashboard();
@@ -258,7 +255,7 @@ function countAccepted() {
     var top = '1';
     $.post('ajax/countDashboard.php', {
         top: top,
-        
+        empRole:empRole,
         eNum: eNum,
     }, function (data) {
         $('.card-title-accepted').html(data);
@@ -270,7 +267,7 @@ function countRejected() {
     var top = '0';
     $.post('ajax/countDashboard.php', {
         top: top,
-        
+        empRole:empRole,
         eNum: eNum,
     }, function (data) {
         $('.card-title-rejected').html(data);
@@ -282,7 +279,7 @@ function countAll() {
     var top = '3';
     $.post('ajax/countDashboard.php', {
         top: top,
-        
+        empRole:empRole,
         eNum: eNum,
     }, function (data) {
         $('.card-title-all').html(data);

@@ -77,13 +77,19 @@ if(count($P1Arr)>0){
             $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P1%' AND l_id='$inpId'";
             $checkStmt=$conn->query($checkQ);
             if($checkStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:green'>$P1</span>";
+                $p1NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P1'";
+                $p1NameStmt=$connkdt->query($p1NameQ);
+                $p1Name=$p1NameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:green'>$p1Name</span>";
                 $countP1++;
             }
             $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P1%' AND l_id='$inpId'";
             $denyStmt=$conn->query($denyQ);
             if($denyStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:red'>$P1</span>";
+                $p1NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P1'";
+                $p1NameStmt=$connkdt->query($p1NameQ);
+                $p1Name=$p1NameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:red'>$p1Name</span>";
                 $countP1++;
             }
         }
@@ -99,13 +105,19 @@ if(count($P2Arr)>0){
             $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P2%' AND l_id='$inpId'";
             $checkStmt=$conn->query($checkQ);
             if($checkStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:green'>$P2</span>";
+                $p2NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P2'";
+                $p2NameStmt=$connkdt->query($p2NameQ);
+                $p2Name=$p2NameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:green'>$p2Name</span>";
                 $countP2++;
             }
             $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P2%' AND l_id='$inpId'";
             $denyStmt=$conn->query($denyQ);
             if($denyStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:red'>$P2</span>";
+                $p2NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P2'";
+                $p2NameStmt=$connkdt->query($p2NameQ);
+                $p2Name=$p2NameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:red'>$p2Name</span>";
                 $countP2++;
             }
         }
@@ -121,13 +133,19 @@ if(count($P3Arr)>0){
             $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3%' AND l_id='$inpId'";
             $checkStmt=$conn->query($checkQ);
             if($checkStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:green'>$P3</span>";
+                $p3NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P3'";
+                $p3NameStmt=$connkdt->query($p3NameQ);
+                $p3Name=$p3NameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:green'>$p3Name</span>";
                 $countP3++;
             }
             $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P3%' AND l_id='$inpId'";
             $denyStmt=$conn->query($denyQ);
             if($denyStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:red'>$P3</span>";
+                $p3NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P3'";
+                $p3NameStmt=$connkdt->query($p3NameQ);
+                $p3Name=$p3NameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:red'>$p3Name</span>";
                 $countP3++;
             }
         }
@@ -143,13 +161,19 @@ if(count($P4Arr)>0){
             $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P4%' AND l_id='$inpId'";
             $checkStmt=$conn->query($checkQ);
             if($checkStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:green'>$P4</span>";
+                $p4NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P4'";
+                $p4NameStmt=$connkdt->query($p4NameQ);
+                $p4Name=$p4NameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:green'>$p4Name</span>";
                 $countP4++;
             }
             $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P4%' AND l_id='$inpId'";
             $denyStmt=$conn->query($denyQ);
             if($denyStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:red'>$P4</span>";
+                $p4NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P4'";
+                $p4NameStmt=$connkdt->query($p4NameQ);
+                $p4Name=$p4NameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:red'>$p4Name</span>";
                 $countP4++;
             }
         }
@@ -163,12 +187,18 @@ if(!empty($P)){
             $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P%' AND l_id='$inpId'";
             $checkStmt=$conn->query($checkQ);
             if($checkStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:green'>$P</span>";
+                $pNameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P'";
+                $pNameStmt=$connkdt->query($pNameQ);
+                $pName=$pNameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:green'>$pNameQ</span>";
             }
             $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P%' AND l_id='$inpId'";
             $denyStmt=$conn->query($denyQ);
             if($denyStmt->rowCount()>0){
-                $test="<span style='font-size:12px;color:red'>$P</span>";
+                $pNameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P'";
+                $pNameStmt=$connkdt->query($pNameQ);
+                $pName=$pNameStmt->fetchColumn();
+                $test="<span style='font-size:12px;color:red'>$pName</span>";
             }
 
     $addString.="<div class ='d-flex ovrl  align-items-center justify-content-center overall-last' style='height:30px; width:".$aWidth."%;'>
