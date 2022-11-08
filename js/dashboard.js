@@ -51,7 +51,7 @@ if(isloaded!="load"){
 
     });
     });
-
+var card;
 var idGlobal;
 var stat;
 $(document).on('click', '.accept-btn', function () {
@@ -99,7 +99,7 @@ $(document).on('click', '.reject-confirm', function () {
     });
 });
 
-var card;
+
 $(document).on('click', '#c-pending' , function(){
     $('.pending').addClass('active');
     $('.accepted').removeClass('active');
@@ -108,9 +108,8 @@ $(document).on('click', '#c-pending' , function(){
     card = 'pending';
 
     getData();
-  
-
 });
+
 $(document).on('click', '#c-accepted' , function(){
     $('.pending').removeClass('active');
     $('.accepted').addClass('active');
@@ -118,10 +117,9 @@ $(document).on('click', '#c-accepted' , function(){
     $('.all').removeClass('active');
     card = 'accepted';
   
-    getData();
-
-   
+    getData();   
 });
+
 $(document).on('click', '#c-rejected' , function(){
     $('.pending').removeClass('active');
     $('.accepted').removeClass('active');
@@ -133,6 +131,7 @@ $(document).on('click', '#c-rejected' , function(){
 
 
 });
+
 $(document).on('click', '#c-all' , function(){
     $('.pending').removeClass('active');
     $('.accepted').removeClass('active');
@@ -141,12 +140,12 @@ $(document).on('click', '#c-all' , function(){
     card = 'all';
     getData();
 });
+
 $(document).on('change', '#leave_select' , function(){
     getData();
 });
 
 $(document).on('click', '#view-attachment', function(){ ////////////eto pangshow ng attachment
-   
     $('#attachment').modal('show');
     $('#viewImage').prop('src', this.src);
 })
@@ -214,6 +213,7 @@ function getData() {
         selectLeave = 'pleave';
     }
     $.post('ajax/dashboard.php', {
+        empRole:empRole,
         leave: selectLeave,
         card: card,
         process: process,
@@ -244,7 +244,7 @@ function countPending() {
     var top = '2';
     $.post('ajax/countDashboard.php', {
         top: top,
-        
+        empRole:empRole,
         eNum: eNum,
     }, function (data) {
        
