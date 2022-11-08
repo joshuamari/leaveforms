@@ -26,6 +26,7 @@ $(document).ready(function () {
   });
 });
 
+
 var isloadedLeaveConfirm = isloadedLeaveConfirm || "test";
 if (isloadedLeaveConfirm != "load") {
     $(document).on("click", ".view-btn", function () { ///////ajax dito
@@ -55,9 +56,8 @@ if (isloadedLeaveConfirm != "load") {
     });
 
     $(document).on('click', '.accept-confirm', function () { ///////////ajax dito
-        var empId = empDetails['empNum'];
-        var empRole = empDetails['empRole'];
-        var val=`${stat}_${empId}`; 
+        
+        var val='1'; 
         
         $.post('ajax/status.php', {
             

@@ -128,6 +128,9 @@ $(document).on("click", "#member-leave", function () {
 $(document).on("click", "#leave-confirmation", function () {
   $("#home-content").load("leaveConfirmation.html");
 });
+$(document).on("click", "#leavecount", function () {
+  $("#home-content").load("leaveCount.html");
+});
 
 }
 isloadedKdtForm="load";

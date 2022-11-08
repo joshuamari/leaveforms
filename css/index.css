@@ -561,6 +561,7 @@ tbody tr {
     overflow: auto;
     
 }
+
 .header{
     background: rgb(245, 246, 246);
     z-index: 1;
@@ -709,9 +710,50 @@ tbody tr {
     background: #6cc93de6;
 }
 
+.edit-btn {
+    top: 5px;
+    background: #e7b203;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+}
+
+.edit-btn:hover {
+    background: #ecb307;
+}
+
+.delete-btn {
+    top: 5px;
+    background: #e43f33;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+}
+
+.delete-btn:hover {
+    background: #c1362c;
+}
+.save-btn {
+    top: 5px;
+    background: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+}
+
+.save-btn:hover {
+    background: #45a048;
+}
+
 .view-btn,
 .accept-btn,
-.reject-btn {
+.reject-btn,
+.edit-btn,
+.delete-btn,
+.save-btn {
     min-width: 38px;
     min-height: 37px;
     max-height: 37px;
