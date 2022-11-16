@@ -14,6 +14,11 @@
     if(isset($_REQUEST['selSvId'])){
          $selSvId =  $_REQUEST['selSvId'];
     }
+    $fRawPath='';
+    if(isset($_FILES['fPath']['name'])){
+        
+        $fRawPath = $_FILES['fPath']['name'];
+    }
 
     $todate =  date('Y-m-d');
     $adGroup = 'null';
@@ -28,10 +33,19 @@
     
 
 
-    $insertQuery="INSERT INTO leave_info (l_ename, l_eid, l_file, l_type,  l_dtype, l_duration, l_sdate, l_edate, l_reason,  l_filedBy)
-    VALUES (:ename, :eid, :todate, :selLeave, :selDay, :duration, :sDate, :eDate , :reason, :selSvId)";
+    $insertQuery="INSERT INTO leave_info (l_ename, l_eid, l_file, l_type,  l_dtype, l_duration, l_sdate, l_edate, l_reason, l_attachment,  l_filedBy)
+    VALUES (:ename, :eid, :todate, :selLeave, :selDay, :duration, :sDate, :eDate , :reason, :filepath, :selSvId)";
     $insertStmt=$conn->prepare($insertQuery);
-    $insertStmt->execute([':ename'=>$selectedEmp,':eid'=>$eid, ':todate'=>$todate, ':selLeave'=>$selLeave, ':selDay'=>$selDay, ':duration'=>$duration,
-     ':sDate'=>$sDate, ':eDate'=>$eDate, ':reason'=>$reason,  ':selSvId'=>$selSvId ]);
+    $resultDoc = $insertStmt->execute([':ename'=>$selectedEmp,':eid'=>$eid, ':todate'=>$todate,
+     ':selLeave'=>$selLeave, ':selDay'=>$selDay, ':duration'=>$duration,
+     ':sDate'=>$sDate, ':eDate'=>$eDate, ':reason'=>$reason, ':filepath'=>$fRawPath, ':selSvId'=>$selSvId ]);
 
-     echo 'kahitani';
+    if($resultDoc){
+        echo "Success";
+        require "uploadAttachment.php";
+    }
+    else{
+        echo "Fail";
+    }
+
+?>

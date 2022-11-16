@@ -1,0 +1,111 @@
+<?php
+#region Require Database Connections
+require_once '../Includes/formsdb.php';
+#endregion
+#region set timezone
+date_default_timezone_set('Asia/Manila');
+#endregion
+#region initialize variables
+$eNum= '';
+if (isset($_REQUEST['eNum'])) {
+    $eNum = $_REQUEST['eNum'];
+}
+$sort= '';
+if (isset($_REQUEST['sort'])) {
+    $sort = $_REQUEST['sort'];
+}
+$sortdate = 'DESC';
+if($sort == 1){
+    $sortdate = 'ASC';
+}
+$leave = '';
+$leaveStmt='';
+if (isset($_REQUEST['leave'])) {
+    $leave = $_REQUEST['leave'];
+    if ($leave != 'all'){
+        $leaveStmt = "AND l_type='$leave'";
+    }
+}
+$search = '';
+if (isset($_REQUEST['search'])) {
+    $search = $_REQUEST['search'];
+}
+$output = '';
+#endregion
+
+#region main
+$insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt
+ AND l_status NOT LIKE '%0_%' ORDER BY l_file $sortdate ";
+$insertStmt=$conn->prepare($insertQuery);
+$insertStmt->execute([':search'=>'%'.$search.'%']);
+$arr = $insertStmt->fetchAll();
+if ($insertStmt->rowCount() > 0) {
+
+    foreach($arr as $entries) {
+    $l_id = $entries['l_id'];
+    $l_ename = $entries['l_ename'];
+    $l_type = $entries['l_type'];
+    $l_file = $entries['l_file'];
+    $l_sdate = $entries['l_sdate'];
+    $l_status = $entries['l_status'];
+
+    
+    $status = "<span class='badge bg-warning'>Pending</span>";
+            if(!empty($l_status)){
+                $arrStatus=unserialize($l_status);
+                if(in_array("0_$eNum",$arrStatus)){
+                    $status = "<span class='badge bg-danger'>Rejected</span>";
+                }
+                if(in_array("1_$eNum",$arrStatus)){
+                    $status = "<span class='badge bg-success'>Accepted</span>";
+                }
+            }
+
+
+    $disableAccept='';
+    $disableReject='';
+            
+            if(strpos($status,"Accepted")>-1){
+                $disableAccept='disabled';
+            }
+            if(strpos($status,"Rejected")>-1){
+                $disableReject='disabled';
+            }
+
+
+    if ($l_type == 'vleave') {
+        $l_type = 'Vacation Leave';
+    } elseif ($l_type == 'sleave') {
+        $l_type = 'Sick Leave';
+    } elseif ($l_type == 'eleave') {
+        $l_type = 'Emergency Leave';
+    } elseif ($l_type == 'mleave') {
+        $l_type = 'Maternity Leave';
+    } elseif ($l_type == 'pleave') {
+        $l_type = 'Paternity Leave';
+    } elseif ($l_type == 'sleave') {
+        $l_type = 'Sick Leave';
+    } elseif ($l_type == 'lwop') {
+        $l_type = 'Leave without Pay';
+    }
+
+    $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>
+    <td>" . $l_sdate . "</td><td>" . $status . "</td>
+    <td><button type='button' class='view-btn   col-3' data-bs-toggle='modal'data-bs-target='#viewModal' data-sid=" . $l_id . ">
+    <i class='fa fa-eye' data-bs-toggle='tooltip' data-bs-placement='bottom' title='View'></i></button>
+    <button type='button' class='accept-btn  col-3' data-bs-toggle='modal' data-bs-target='#acceptModal' data-sid=" . $l_id . " $disableAccept>
+    <i class='bx bxs-like' data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accept'></i>
+    </button>
+    <button type='button' class='reject-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' data-sid=" . $l_id . " $disableReject>
+    <i class='fa fa-ban' data-bs-toggle='tooltip' data-bs-placement='bottom' title='Reject'></i>
+    </button></td>
+    
+    </tr>";
+}
+}
+else{
+    $output = "<tr class='.text-uppercase'><td colspan='12' class='p-5'><h4>No data found</h4></td></tr>";
+}
+echo $output;
+#endregion
+?>

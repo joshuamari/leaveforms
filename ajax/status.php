@@ -43,4 +43,6 @@ else {
     $insertStmt=$conn->prepare($insertQuery);
     $insertStmt->execute([':val'=>$arr ]);
 }
+
+echo "Success";
 ?>

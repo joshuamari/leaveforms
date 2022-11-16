@@ -20,13 +20,21 @@ $approvers = '';
 if (isset($_REQUEST['approvers'])) {
     $approvers = $_REQUEST['approvers'];
 }
+$leave = '';
+$leaveStmt='';
+if (isset($_REQUEST['leave'])) {
+    $leave = $_REQUEST['leave'];
+    if ($leave != 'all'){
+        $leaveStmt = "AND l_type='$leave'";
+    }
+}
 $output = "";
 $sortdate = 'DESC';
 if($sort == 1){
     $sortdate = 'ASC';
 }
 
-$insertQuery = "SELECT * FROM leave_info WHERE l_eid=:eid ORDER BY l_file $sortdate";
+$insertQuery = "SELECT * FROM leave_info WHERE l_eid=:eid $leaveStmt ORDER BY l_file $sortdate";
 $insertStmt=$conn->prepare($insertQuery);
 $insertStmt->execute([':eid'=>$eid]);
 
@@ -61,6 +69,9 @@ if ($insertStmt->rowCount() > 0) {
         }
         elseif ($l_type == 'sleave'){
             $l_type = 'Sick Leave';
+        }
+        elseif ($l_type == 'lwop'){
+            $l_type = 'Leave without Pay';
         }
         $status = "<span class='badge bg-warning'>Pending</span>";
         if(!empty($l_status)){

@@ -144,6 +144,16 @@ $(document).on("click", "#leavecount", function () {
   $("#home-content").load("leaveCount.html");
 });
 
+$(document).on('click', '.submenu-link', function(){
+  if ($(window).width() < 426) {
+    if ($(".sidebar").hasClass(".close")) {
+    }
+    else {
+      $(".sidebar").toggleClass("close");
+    }
+  }
+})
+
 }
 isloadedKdtForm="load";
 
@@ -155,10 +165,12 @@ function checkNotif() {
     {
       top: top,
       eNum: eNum,
+      empRole:empDetails['empRole'],
     },
     function (data) {
-      if (data != null) {
+      if (data.trim() != 0) {
         $("#notif-dashboard").html(data);
+        
         $("#leave-menu")
           .append(`<span class="position-absolute  translate-middle p-1
           bg-warning border border-light rounded-circle badge-leave"></span>`);
@@ -174,10 +186,11 @@ function checkConfirmationNotif() { //confirmation yung super approve na!
     {
       top: top,
       eNum: eNum,
+      empRole:empDetails['empRole']
     },
     function (data) {
-      if (data != null) {
-        $("#notif-dashboard").html(data);
+      if (data.trim() != 0) {
+        $("#notif-leaveCon").html(data);
         $("#leave-menu")
           .append(`<span class="position-absolute  translate-middle p-1
           bg-warning border border-light rounded-circle badge-leave"></span>`);
@@ -196,8 +209,19 @@ function adminCheck() {
   // var process = '0';
   var admin = "";
   var empId = empDetails["empNum"];
+  var confirm = '487';
 
-  $.post(
+
+  if (empId != confirm){
+    
+    $('#leave-confirmation').hide();
+    $('#leavecount').hide();
+    
+
+  }else{
+    checkConfirmationNotif();
+  }
+$.post(
     "ajax/adminCheck.php",
     {
       empId: empId,
@@ -211,6 +235,7 @@ function adminCheck() {
       }
     }
   );
+  
 }
 
 function ifSmallScreen(){
@@ -222,5 +247,7 @@ function ifSmallScreen(){
     }
   } else {
     $(".menu-two").hide();
+
+
   }
 }

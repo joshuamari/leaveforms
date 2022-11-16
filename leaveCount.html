@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/w3-kawasaki.css">
     <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
     <link rel="stylesheet" href="css/neoBootstrap.css">
-    <link rel="stylesheet" href="css/bootstrap5.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/boxicons.css">
     <link rel="stylesheet" href="css/index.css">
     <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
@@ -97,7 +97,7 @@
 
     <!-----end modal-->
 
-    <div class="home-content-dashboard position-relative " id="home-content">
+    <div class="home-content-dashboard pb-5 position-relative " id="home-content">
         
         
 
@@ -115,7 +115,7 @@
 
         <div class="bot row py-4 mx-0 px-3 align-center justify-content-center">
             <div class="left col-12   p-0 ">
-                <div class="table-wrapper position-relative mx-lg-3 mx-0 px-3  ">
+                <div class="table-wrapper-count position-relative mx-lg-3 mx-0 px-3  ">
                     <div class="left-title">
                         <div class="row">
                             <div class="col-sm-12 col-lg-6 my-3  d-flex justify-content-start">
@@ -123,7 +123,7 @@
                             </div>
                             <div class="search position-relative d-flex align-items-center rounded col-sm-12 col-lg-6 my-3">
                                 <label class="position-relative">
-                                    <input type="text" class="form-control" id="searchbar" placeholder="Search Employee">
+                                    <input type="search" class="form-control" id="searchbar" placeholder="Search Employee">
                                     <i class='bx bx-search'></i>
                                 </label>
                             </div>
@@ -132,25 +132,12 @@
 
                     <div class="tbl-cont col-12 mb-3 rounded-0 ">
                         <table class="table table-hover  text-center table-condensed">
-                            <thead class="sticky-top header">
+                            <thead class="sticky-top header ">
                                 <tr>
                                     <th>#</th>
-                                    <!-- <th>
-                                        <select id="leave_select" class=" m-0">
-                                            <option value="all" selected>Leave Type</option>
-                                            <option value="vacation">Vacation Leave</option>
-                                            <option value="sick">Sick Leave</option>
-                                            <option value="emergency">Emergency Leave</option>
-                                            <option value="maternity">Maternity Leave</option>
-                                            <option value="paternity">Paternity Leave</option>
-                                        </select>
-                                    </th>
-                                    <th>Date Filed 
-                                        <i class='bx bx-sort desc' id="orderByDateD"></i>
-                                    </th> -->
                                     <th>Employee Name</th>
                                     <th>Employee Number
-                                        <i class='bx bx-sort desc' id="orderByDateD" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Sort"></i>
+                                        <i class='bx bx-sort desc' id="orderByEmpNum" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Sort"></i>
                                     </th>
                                     <th>Vacation Leave</th>
                                     <th>Sick Leave</th>
@@ -161,23 +148,7 @@
                                 </tr>
                             </thead>
                             <tbody class="leaveApp-body ">
-                                <td>1</td>
-                                <td>Collene Medrnao</td>
-                                <td>487</td>
-                                <td contenteditable>0</td>
-                                <td contenteditable>0</td>
-                                <td contenteditable>0</td>
-                                <td contenteditable>0</td>
-                                <td>
-                                    
-                                    <button type='button' class='edit-btn col-3' data-sid=" . $l_id . ">
-                                        <i class='bx bx-edit' data-bs-toggle='tooltip' data-bs-placement="bottom" title='edit'></i>
-                                    </button>
-                                    <button type='button' class='delete-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' data-sid=" . $l_id . ">
-                                        <i class='bx bx-trash' data-bs-toggle='tooltip' data-bs-placement="bottom" title='delete'></i>
-                                    </button>
-                                    
-                                </td>
+                               
                             </tbody>
                         </table>
                     </div>

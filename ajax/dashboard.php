@@ -100,7 +100,8 @@ if($sort == 1){
 #endregion
 #region main dashboard
 if($process=="left"){
-    $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt $statusStatement AND l_eid IN $dbList ORDER BY l_file $sortdate ";
+    $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt
+     $statusStatement AND l_eid IN $dbList ORDER BY l_file $sortdate ";
     $insertStmt=$conn->prepare($insertQuery);
     $insertStmt->execute([':search'=>'%'.$search.'%']);
     $arr = $insertStmt->fetchAll();
@@ -149,17 +150,19 @@ if($process=="left"){
                 $l_type = 'Paternity Leave';
             } elseif ($l_type == 'sleave') {
                 $l_type = 'Sick Leave';
+            } elseif ($l_type == 'lwop') {
+                $l_type = 'Leave without Pay';
             }
 
             $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>
     <td>" . $l_sdate . "</td><td>" . $status . "</td>
-    <td><button type='button' class='view-btn   col-3' data-bs-toggle='modal'data-bs-target='#viewModal' data-sid=" . $l_id . ">
-    <i class='fa fa-eye' data-toggle='tooltip' title='view'></i></button>
-    <button type='button' class='accept-btn  col-3' data-bs-toggle='modal' data-bs-target='#acceptModal' data-sid=" . $l_id . " $disableAccept>
-    <i class='bx bxs-like' data-toggle='tooltip' title='accept'></i>
+    <td><button type='button' class='view-btn   col-3' data-bs-toggle='modal'data-bs-target='#viewModal' title='View' data-sid=" . $l_id . ">
+    <i class='fa fa-eye'></i></button>
+    <button type='button' class='accept-btn  col-3' data-bs-toggle='modal' data-bs-target='#acceptModal' title='Accept' data-sid=" . $l_id . " $disableAccept>
+    <i class='bx bxs-like' ></i>
     </button>
-    <button type='button' class='reject-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' data-sid=" . $l_id . " $disableReject>
-    <i class='fa fa-ban' data-toggle='tooltip' title='reject'></i>
+    <button type='button' class='reject-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' title='Reject' data-sid=" . $l_id . " $disableReject>
+    <i class='fa fa-ban'></i>
     </button></td>
     
     </tr>";
@@ -204,7 +207,10 @@ if($process=="right"){
                     $l_type = 'Paternity Leave';
                 } elseif ($l_type == 'sleave') {
                     $l_type = 'Sick Leave';
+                } elseif ($l_type == 'lwop') {
+                    $l_type = 'Leave without Pay';
                 }
+                
                 $output .= "<tr>
                 <td class='col-1'>
                     <div class='imgBx'><img src='images/image1.jpg'></div>

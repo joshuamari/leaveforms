@@ -38,20 +38,30 @@ $(document).ready(function () { //event upon loading of whole document
                 $('#selectSv').val(empDetails['empFName'] + " " + empDetails['empSName']);
 
                 showLeave();
+                dateValidation();
                 adminCheck();
 
                
             }
-        }
+        },async:false
     })
+    getMember();
 
 
     // takenLeave();
 
 })
 
+var isloadedMemberForm = isloadedMemberForm || "test";
+if(isloadedMemberForm!="load"){
+
+var counter;
+
 $(document).on('change','#selectEmp', function(){
     var id = $('.member:selected').attr('dataid');
+
+    $('#p9').text('');
+    $('#selectEmp').removeClass(".border border-danger");
 
     $('#enum').val(id);
     addLeaveGender();
@@ -70,9 +80,9 @@ $(document).on('click', '#btn-apply', function () {
     var sDate = $('#startDate').val();
     var eDate = $('#endDate').val();
     var reason = $('#reason').val();
-    var fUp = $('#fileUpload').val();
+    var fPath = $("#fileUpload")[0].files[0];
     var selSvId = empDetails['empNum'];
-
+    var remain = $('#remaining').val();
 
 
 
@@ -95,6 +105,15 @@ $(document).on('click', '#btn-apply', function () {
         $('#selectDay').addClass(".border border-danger");
         errorCheck++;
     }
+
+    if (duration > 14){
+        $('#p8').text('Maximum leave is 14 days');
+        $('#duration').addClass(".border border-danger");
+        $('#startDate').addClass(".border border-danger");
+        $('#endDate').addClass(".border border-danger");
+        errorCheck++;
+    }
+
     if (sDate == "") {
         $('#p3').text('Please input start date');
         $('#startDate').addClass(".border border-danger");
@@ -110,40 +129,98 @@ $(document).on('click', '#btn-apply', function () {
         $('#reason').addClass(".border border-danger");
         errorCheck++;
     }
-    if (selectedLeave == 'sleave') {
-        if (fUp == "") {
-            $('#pe').text('Please attach a file');
-            $('#fileUpload').addClass(".border border-danger");
-            errorCheck++;
+    if (selectedLeave == "sleave") {
+        if (fPath == null) {
+          $("#pe").text("Please attach a file");
+          $("#fileUpload").addClass(".border border-danger");
+          errorCheck++;
         }
-    }
+      }
+      if (selectedLeave == "eleave") {
+        if (fPath == null) {
+          $("#pe").text("Please attach a file");
+          $("#fileUpload").addClass(".border border-danger");
+          errorCheck++;
+        }
+      }
+      if (selectedLeave == "mleave") {
+        if (fPath == null) {
+          $("#pe").text("Please attach a file");
+          $("#fileUpload").addClass(".border border-danger");
+          errorCheck++;
+        }
+      }
+      if (selectedLeave == "pleave") {
+        if (fPath == null) {
+          $("#pe").text("Please attach a file");
+          $("#fileUpload").addClass(".border border-danger");
+          errorCheck++;
+        }
+      }
+      if (remain == '0'){
+        $('#p1').text("You have no remaining leave, please select other type.");
+        $("#remaining").addClass(".border border-danger");
+        $("#selectLeave").addClass(".border border-danger");
+        errorCheck++;
+      }
 
-    console.log(errorCheck)
+
+      var fd = new FormData();
+      fd.append("fPath", fPath);
+      fd.append("selectedEmp", selectedEmp);
+      fd.append("eid", eid);
+      fd.append("selLeave", selectedLeave);
+      fd.append("selDay", selectedDay);
+      fd.append("duration", duration);
+      fd.append("sDate", sDate);
+      fd.append("eDate", eDate);
+      fd.append("reason", reason);
+      fd.append("selSvId", selSvId);
+    
     if (errorCheck > 0) {
         return;
     }
     else {
+        $.ajax({
+            url: "ajax/apply.php",
+            method: "POST",
+            data: fd,
+            contentType: false,
+            cache: false,
+            processData: false,
+            success: function (data) {
+                $('#appliedModal').modal('show'); 
+            },
+            error: function(){
+              alert('Error occured please try again');
+            }
+          });
 
-        $.post('ajax/apply.php', {
-            selectedEmp:selectedEmp,
-            eid: eid,
-            selLeave: selectedLeave,
-            selDay: selectedDay,
-            sDate: sDate,
-            eDate: eDate,
-            reason: reason,
-
-            selSvId: selSvId,
-
-        }, function (data) {
-            console.log(data)
-            $('#appliedModal').modal('show');
-
-        })
+        // $.post('ajax/apply.php', {
+        //     selectedEmp: selectedEmp,
+        //     eid: eid,
+        //     selLeave: selectedLeave,
+        //     selDay: selectedDay,
+        //     sDate: sDate,
+        //     eDate: eDate,
+        //     reason: reason,
+        //     duration: duration,
+        //     selSvId: selSvId,
+        //     fPath: fPath,
+        // }, function (data) {
+        //         console.log(data);
+        //         if (data == 'Success'){
+        //            $('#appliedModal').modal('show'); 
+        //         }
+        //         else{
+        //             alert('Error occured please try again');
+        //         }
+        //     }
+        // )
     }
 
-    $("#selectLeave,#selectDay,#startDate,#endDate, #reason,#duration, #selectEmp, #enum").val("");
-    $("#p1,#p2,#p3,#p4,#p5,#pe,#p8,#p9").text("");
+    $("#selectLeave,#selectDay,#startDate,#endDate, #reason,#duration, #selectEmp, #enum, #remaining").val("");
+    $("#p1,#p2,#p3,#p4,#p5,#p6,#p7,#pe,#p8,#p9").text("");
     $('#selectLeave').removeClass(".border border-danger");
     $('#selectDay').removeClass(".border border-danger");
     $('#startDate').removeClass(".border border-danger");
@@ -154,45 +231,74 @@ $(document).on('click', '#btn-apply', function () {
     $('#fileUpload').val("");
     $('#selectSv').removeClass(".border border-danger");
     $('#selectEmp').removeClass(".border border-danger");
-
+    $('#duration').removeClass(".border border-danger");
+    $("#remaining").removeClass(".border border-danger");
 
 
 });
 //Clear button
 $(document).on('click', '#btn-clear', function () {
 
-    $("#selectLeave,#selectDay,#startDate,#endDate,#reason,#duration, #selectEmp,#enum").val("");
+    $("#selectLeave,#selectDay,#startDate,#endDate,#reason,#duration, #selectEmp,#enum,#remaining").val("");
 
-    $("#p1,#p2,#p3,#p4,#p5,#pe,#p8,#p9").text("");
+    $("#p1,#p2,#p3,#p4,#p5,#p6,#p7,#pe,#p8,#p9").text("");
     $('#selectLeave').removeClass(".border border-danger");
     $('#selectDay').removeClass(".border border-danger");
     $('#startDate').removeClass(".border border-danger");
     $('#endDate').removeClass(".border border-danger");
     $('#fileUpload').hide();
+    $('#fileUpload').removeClass(".border border-danger");
     $('#fileUpload').val("");
     $('#reason').removeClass(".border border-danger");
     $('#selectSv').removeClass(".border border-danger");
     $('#selectEmp').removeClass(".border border-danger");
+    $('#duration').removeClass(".border border-danger");
+    $("#remaining").removeClass(".border border-danger");
 })
 //Leave type selection
 
-$(document).on('change', '#selectLeave', function () {
-    var selectedLeave = $('#selectLeave').val();
+  $(document).on("change", "#selectLeave", function () {
+    var selectedLeave = $("#selectLeave").val();
+    $("#selectLeave").removeClass(".border border-danger");
+    $("#remaining").removeClass(".border border-danger");
+    $("#p1").text("");
 
-
-    if (selectedLeave == 'vleave') {
-        $('#fileUpload').hide();
-    }
-    else if (selectedLeave == 'sleave', 'mleave', 'pleave') {
-        $('#fileUpload').show();
-
-    }
-})
+    if (selectedLeave == "vleave") {
+        counter = 2;
+        remainingVL();
+        $("#fileUpload").hide();
+      }if (selectedLeave == "lwop") {
+        counter = 6;
+        $('#remaining').val("-");
+        $("#fileUpload").hide();
+      }
+      if (selectedLeave == 'sleave'){
+        counter= 1;
+        remainingSL();
+        $("#fileUpload").show();
+      }if (selectedLeave == 'mleave'){
+        counter = 4;
+        remainingML();
+        $("#fileUpload").show();
+      }if (selectedLeave == 'pleave'){
+        counter = 5;
+        remainingPL();
+        $("#fileUpload").show();
+      }
+      if (selectedLeave == 'eleave'){
+        counter = 3;
+        remainingEL();
+        $("#fileUpload").show();
+      }
+      
+  });
 
 //Day Type selection
 
 $(document).on('change', '#selectDay', function () {
     var selectedDay = $('#selectDay').val();
+    $('#selectDay').removeClass(".border border-danger");
+    $('#p2').text('');
 
     if (selectedDay == 'wday') {
         $('#endgroup,#p4').show();
@@ -207,7 +313,63 @@ $(document).on('change', '#selectDay', function () {
     }
 })
 
+$(document).on('change', '#startDate', function () {
+    var newEnd = $($('#endDate').val($(this).val())).val();
+    BusinessDate();
+    $("#endDate").attr('min', newEnd);
+    $('#startDate').removeClass(".border border-danger");
+    $('#endDate').removeClass(".border border-danger");
+    $('#duration').removeClass(".border border-danger");
+    $('#p3,#p4,#p8').text('');
+})
 
+$(document).on('change', '#endDate', function () {
+    BusinessDate();
+    $('#endDate').removeClass(".border border-danger");
+    $('#duration').removeClass(".border border-danger");
+    $('#p4,#p8').text('');
+})
+
+$(document).on('keypress', '#reason', function(){
+    $('#reason').removeClass(".border border-danger");
+    $('#p5').text('');
+})
+
+//no weekends
+const picker = document.getElementById('startDate');
+const picker1 = document.getElementById('endDate');
+picker.addEventListener('input', function (e) {
+    var day = new Date(this.value).getUTCDay();
+    if ([6, 0].includes(day)) {
+        e.preventDefault();
+        this.value = '';
+        alert('Weekends not allowed');
+    }
+});
+picker1.addEventListener('input', function (e) {
+    var day = new Date(this.value).getUTCDay();
+    if ([6, 0].includes(day)) {
+        e.preventDefault();
+        this.value = '';
+        alert('Weekends not allowed');
+    }
+});
+
+var getBusinessDatesCount = (startDate, endDate) => {
+    let count = 0;
+    let curDate = +startDate;
+    while (curDate <= +endDate) {
+        const dayOfWeek = new Date(curDate).getDay();
+        const isWeekend = (dayOfWeek === 6) || (dayOfWeek === 0);
+        if (!isWeekend) {
+            count++;
+        }
+        curDate = curDate + 24 * 60 * 60 * 1000
+    }
+    return count;
+}
+}
+isloadedMemberForm="load";
 
 
 function showLeave() {
@@ -245,13 +407,13 @@ function showLeave() {
     }, function (data) {
 
         $('tbody').html(data);
-        tryLang();
+        // tryLang();
 
     });
 }
 
 //date validation
-$(document).ready(function () {
+function dateValidation() {
     var dtToday = new Date();
     var month = dtToday.getMonth() ;
     var day = dtToday.getDate();
@@ -266,39 +428,8 @@ $(document).ready(function () {
     var minDate = year + '-' + month + '-' + day;
     $("#startDate").attr('min', minDate);
 
-    $('#startDate').change(function () {
-        var newEnd = $($('#endDate').val($(this).val())).val();
-        BusinessDate();
-        $("#endDate").attr('min', newEnd);
-    })
 
-    $(document).on('change', '#endDate', function () {
-        BusinessDate();
-    })
-
-    //no weekends
-    const picker = document.getElementById('startDate');
-    const picker1 = document.getElementById('endDate');
-    picker.addEventListener('input', function (e) {
-        var day = new Date(this.value).getUTCDay();
-        if ([6, 0].includes(day)) {
-            e.preventDefault();
-            this.value = '';
-            alert('Weekends not allowed');
-        }
-    });
-    picker1.addEventListener('input', function (e) {
-        var day = new Date(this.value).getUTCDay();
-        if ([6, 0].includes(day)) {
-            e.preventDefault();
-            this.value = '';
-            alert('Weekends not allowed');
-        }
-    });
-
-
-
-})
+}
 // count business days only
 function BusinessDate() {
     var d1 = new Date($('#startDate').val());
@@ -307,32 +438,20 @@ function BusinessDate() {
 
     $('#duration').val(diff)
 }
-const getBusinessDatesCount = (startDate, endDate) => {
-    let count = 0;
-    let curDate = +startDate;
-    while (curDate <= +endDate) {
-        const dayOfWeek = new Date(curDate).getDay();
-        const isWeekend = (dayOfWeek === 6) || (dayOfWeek === 0);
-        if (!isWeekend) {
-            count++;
-        }
-        curDate = curDate + 24 * 60 * 60 * 1000
-    }
-    return count;
-}
+
 //panglagay sa table
-function tryLang() {
+// function tryLang() {
 
-    var getTRs = $('tbody').children();
-    var selectedDay = $('#selectDay').val();
+//     var getTRs = $('tbody').children();
+//     var selectedDay = $('#selectDay').val();
 
 
-    for (let x = 0; x < getTRs.length; x++) {
-        var sDate = new Date($($(getTRs[x]).children()[2]).text());
-        var eDate = new Date($($(getTRs[x]).children()[3]).text());
-        $($(getTRs[x]).children()[4]).text(getBusinessDatesCount(sDate, eDate));
-    }
-}
+//     for (let x = 0; x < getTRs.length; x++) {
+//         var sDate = new Date($($(getTRs[x]).children()[2]).text());
+//         var eDate = new Date($($(getTRs[x]).children()[3]).text());
+//         $($(getTRs[x]).children()[4]).text(getBusinessDatesCount(sDate, eDate));
+//     }
+// }
 
 
 
@@ -365,14 +484,116 @@ function adminCheck() {
         if (adGroup.length < 1) {
             $('#dashboard').hide();
         }
-        $.post('ajax/memberShow.php', {
-            adGroup: adGroup,
-            empId: empId,
-            
-        }, function (data) {
-            
-            $('#selectEmp').append(data);
+    });
+}
+function getMember(){
+    $.post('ajax/memberShow.php', {
+        empRole: empDetails['empRole'],
+        empNum: empDetails['empNum'],
+        
+    }, function (data) {
+        
+        $('#selectEmp').append(data);
 
-        });
+    });
+}
+
+function remainingVL(){
+    var empnum = empDetails['empNum'];
+    
+    $.post(
+        "ajax/countLeave.php",
+        {
+          l_eid: empnum,
+          counter: counter,
+          
+        }, function (data){
+            
+          $('#remaining').val(data);
+          if (data == 0){
+            $("#selectLeave option[value='vleave']").attr('disabled', true); 
+            $("#selectLeave option[value='vleave']").attr('title',
+             'You have no remaining leave, please select Leave w/o Pay instead');       
+        }
+    });
+}
+
+function remainingSL(){
+    var empnum = empDetails['empNum'];
+    
+    $.post(
+        "ajax/countLeave.php",
+        {
+          l_eid: empnum,
+          counter: counter,
+          
+        }, function (data){
+            
+          $('#remaining').val(data);
+          if (data == 0){
+            $("#selectLeave option[value='sleave']").attr('disabled', true); 
+            $("#selectLeave option[value='sleave']").attr('title',
+             'You have no remaining leave, please select Leave w/o Pay instead');       
+        }
+    });
+}
+
+function remainingEL(){
+    var empnum = empDetails['empNum'];
+    
+    $.post(
+        "ajax/countLeave.php",
+        {
+          l_eid: empnum,
+          counter: counter,
+          
+        }, function (data){
+            
+          $('#remaining').val(data);
+          if (data == 0){
+            $("#selectLeave option[value='eleave']").attr('disabled', true); 
+            $("#selectLeave option[value='eleave']").attr('title',
+             'You have no remaining leave, please select Leave w/o Pay instead');       
+        }
+    });
+}
+
+function remainingML(){
+    var empnum = empDetails['empNum'];
+    
+    $.post(
+        "ajax/countLeave.php",
+        {
+          l_eid: empnum,
+          counter: counter,
+          
+        }, function (data){
+            
+          $('#remaining').val(data);
+          if (data == 0){
+            $("#selectLeave option[value='mleave']").attr('disabled', true); 
+            $("#selectLeave option[value='mleave']").attr('title',
+             'You have no remaining leave, please select Leave w/o Pay instead');       
+        }
+    });
+}
+
+function remainingPL(){
+    var empnum = empDetails['empNum'];
+    
+    $.post(
+        "ajax/countLeave.php",
+        {
+          l_eid: empnum,
+          counter: counter,
+          
+        }, function (data){
+            
+          $('#remaining').val(data);
+          if (data == 0){
+            $("#selectLeave option[value='pleave']").attr('disabled', true); 
+            $("#selectLeave option[value='pleave']").attr('title',
+             'You have no remaining leave, please select Leave w/o Pay instead');       
+        }
     });
 }

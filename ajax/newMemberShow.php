@@ -4,6 +4,61 @@ require_once '../Includes/formsdb.php';
 require_once '../Includes/dbconnectkdtph.php';
 #endregion
 #region Initialize Variables
+$output='';
+$empRole='';
+if(isset($_REQUEST['empRole'])){
+    $empRole=$_REQUEST['empRole'];
+}
+$empNum='';
+if(isset($_REQUEST['empNum'])){
+    $empNum=$_REQUEST['empNum'];
+}
+$groupsKo=array();
+$myGroups="(";
+$myGroupsQ="SELECT fldGroups FROM formspic WHERE fldEmployeeNum='$empNum'";
+$myGroupsStmt=$connkdt->query($myGroupsQ);
+if($myGroupsStmt->rowCount()>0){
+    $myGroupsSerial=$myGroupsStmt->fetchColumn();
+$groupsKo=unserialize($myGroupsSerial);
+
+foreach($groupsKo AS $grps){
+    $myGroups.="'".$grps."',";
+}
+$myGroups=rtrim($myGroups,',');
+$myGroups.=")";
+}
+
+$dbList="(";
+if($empNum==$kdtPresident){
+    $mgaSMQ="SELECT * FROM formspic WHERE fldRole=4";
+    $mgaSMStmt=$connkdt->query($mgaSMQ);
+    $arrMgaSM=$mgaSMStmt->fetchAll();
+    foreach($arrMgaSM AS $mgaSM){
+        $dbList.="'".$mgaSM['fldEmployeeNum']."',";
+    }
+}
+else{
+    $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>='$empRole') AND fldGroup IN $myGroups";
+    $mgaEmpStmt=$connkdt->query($mgaEmpQ);
+    $mgaEmpArr=$mgaEmpStmt->fetchAll();
+    foreach($mgaEmpArr AS $mgaEmp){
+        $dbList.="'".$mgaEmp['fldEmployeeNum']."',";
+    }
+}
+$dbList=rtrim($dbList,",");
+$dbList.=")";
+#endregion
+#region Query Members
+$memQ = "SELECT * FROM emp_prof WHERE fldEmployeeNum IN $dbList";
+$memStmt=$connkdt->query($memQ);
+$memArr=$memStmt->fetchAll();
+foreach($memArr AS $mem){
+    $memberid=$mem['fldEmployeeNum'];
+    $gender=$mem['fldGender'];
+    $member=$mem['fldFirstname']." ".$mem['fldSurname'];
+    $output .= "<option class='member' dataid='$memberid' gender='$gender'> $member </option>";
+}
 
 #endregion
+echo $output;
 ?>

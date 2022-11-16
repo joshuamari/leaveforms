@@ -197,6 +197,8 @@ if ($insertStmt->rowCount() > 0) {
             $l_type = 'Maternity Leave';
         } if ($l_type == 'pleave') {
             $l_type = 'Paternity Leave';
+        } if ($l_type == 'lwop') {
+            $l_type = 'Leave without Pay';
         }
             $output .= "<div class='px-4 py-3'>
         <div class='row '>

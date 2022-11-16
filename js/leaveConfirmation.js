@@ -19,13 +19,19 @@ $(document).ready(function () {
         );
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
-
+        countDashboard();
         getData();
+        
       }
     },
   });
 });
 
+//tooltip initialize
+var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+  return new bootstrap.Tooltip(tooltipTriggerEl)
+})
 
 var isloadedLeaveConfirm = isloadedLeaveConfirm || "test";
 if (isloadedLeaveConfirm != "load") {
@@ -50,41 +56,43 @@ if (isloadedLeaveConfirm != "load") {
     var card;
     var idGlobal;
     var stat;
+    var id_attachment;
     $(document).on("click", ".accept-btn", function () {
-        stat = "1";
+        stat = "3";
         idGlobal = $(this).attr("data-sid");
     });
 
     $(document).on('click', '.accept-confirm', function () { ///////////ajax dito
+      var empId = empDetails['empNum'];
+
         
-        var val='1'; 
-        
-        $.post('ajax/status.php', {
-            
-            val: val,
+        $.post('ajax/confirmationAccepted.php', {
+            empId: empId,
+            stat: stat,
             sid: idGlobal,
         }, function (data) {
             console.log(data);
             getData();
-            leaveToday();
             countDashboard();
     
             $('.btn-close').click();
+            $("#closeview").click();
         });
     
     });
     
     $(document).on('click', '.reject-btn', function () {
-        stat = '0';
+        stat = '2';
         idGlobal = $(this).attr('data-sid');
     });
 
     $(document).on('click', '.reject-confirm', function () { //////////// ajax dito
         var empId = empDetails['empNum'];
-        var val=`${stat}_${empId}`;
+     
         var rejectReason = $('#rejectReason').val();
         var errorCheck = 0;
 
+        
         if (rejectReason == ''){
             $('#p5').text('Please input reason');
             $('#rejectReason').addClass(".border border-danger");
@@ -96,17 +104,43 @@ if (isloadedLeaveConfirm != "load") {
           }
         else {
 
-            $.post('ajax/status.php', {
-                reason: rejectReason,
-                val: val,
+            $.post('ajax/confirmationAccepted.php', {
+                empId: empId,
+                remarks: rejectReason,
+                stat: stat,
                 sid: idGlobal,
             }, function (data) {
+        
                 getData();
                 countDashboard();
     
                 $('.btn-close').click();
+                $("#closeview").click();
             });
         }
+    });
+
+    $(document).on("click", "#view-attachment", function () {
+      $("#attachment").modal("show");
+      $("#viewModal").modal("hide");
+  
+      var getBody = $(this).parents()[2];
+      id_attachment = $(getBody).attr("data-sid");
+  
+      $.post(
+        "ajax/viewAttachment.php",
+        {
+          sid: id_attachment,
+        },
+        function (data) {
+          $("#loaded-attachment").attr("src", data);
+        }
+      );
+    });
+  
+    $(document).on('click', '#backToview', function () {
+      $("#attachment").modal("hide");
+      $("#viewModal").modal("show");
     });
 
     $(document).on('click','#cancel',function(){
@@ -167,11 +201,6 @@ $(document).on('change', '#leave_select' , function(){
     getData();
 });
 
-$(document).on('click', '#view-attachment', function(){ ////////////eto pangshow ng attachment
-    $('#attachment').modal('show');
-    $('#viewImage').prop('src', this.src);
-});
-
 $(document).on('click', '#orderByDateD', function(){  
     $(this).toggleClass('desc');
     getData();
@@ -205,11 +234,10 @@ $(document).on('keypress', '#searchbar', function(e){ //searchbox validation
 isloadedLeaveConfirm = "load";
 
 function getData() {
-  var process = "left";
   var search = $("#searchbar").val();
   var selectLeave = $("#leave_select").val(); //////////////////pakipasok sa php for sorting
   var eNum = empDetails["empNum"];
-  var empRole = empDetails["empRole"];
+
   if ($("#orderByDateD").hasClass("desc")) {
     sort = 0;
   } else {
@@ -230,13 +258,11 @@ function getData() {
   if (selectLeave == "paternity") {
     selectLeave = "pleave";
   }
-  return;
+
   $.post(
-    "ajax/dashboard.php",
+    "ajax/leaveConfirmation.php",
     {
       leave: selectLeave,
-
-      process: process,
       sort: sort,
       eNum: eNum,
       search: search,
@@ -245,4 +271,61 @@ function getData() {
       $(".leaveApp-body").html(data);
     }
   );
+}
+
+function countPending() {
+  var eNum = empDetails['empNum'];
+  var empRole = empDetails['empRole'];
+  var top = '2';
+  $.post('ajax/countDashboard.php', {
+      top: top,
+      empRole:empRole,
+      eNum: eNum,
+  }, function (data) {
+      console.log(data);
+      $('.card-title-pending').html(data);
+      $('#notif-leaveCon').text(data);
+  });
+}
+function countAccepted() {
+  var eNum = empDetails['empNum'];
+  var empRole = empDetails['empRole'];
+  var top = '1';
+  $.post('ajax/countDashboard.php', {
+      top: top,
+      empRole:empRole,
+      eNum: eNum,
+  }, function (data) {
+      $('.card-title-accepted').html(data);
+  });
+}
+function countRejected() {
+  var eNum = empDetails['empNum'];
+  var empRole = empDetails['empRole'];
+  var top = '0';
+  $.post('ajax/countDashboard.php', {
+      top: top,
+      empRole:empRole,
+      eNum: eNum,
+  }, function (data) {
+      $('.card-title-rejected').html(data);
+  });
+}
+function countAll() {
+  var eNum = empDetails['empNum'];
+  var empRole = empDetails['empRole'];
+  var top = '3';
+  $.post('ajax/countDashboard.php', {
+      top: top,
+      empRole:empRole,
+      eNum: eNum,
+  }, function (data) {
+      $('.card-title-all').html(data);
+  });
+}
+function countDashboard() {
+  countAccepted();
+  countPending();
+  countRejected();
+  countAll();
 }

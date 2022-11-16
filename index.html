@@ -8,13 +8,14 @@
     <link rel="stylesheet" href="css/w3-kawasaki.css">
     <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
     <link rel="stylesheet" href="css/neoBootstrap.css">
-    <link rel="stylesheet" href="css/bootstrap5.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/boxicons.css">
     <link rel="stylesheet" href="css/index.css">
     <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
     <script src="js/jquery.js"></script>
     <script src="js/jquery.inview.min.js"></script>
     <script src="js/neoBootstrap.js"></script>
+    <script src="js/popper.js"></script>
     <!--#region BUSTER CALL  -->
     <script>
         $.ajax({
@@ -31,7 +32,7 @@
 
 <body>
 
-    <div class="sidebar close">
+    <div class="sidebar close fixed-top">
         <div class="d-flex justify-content-between align-items-center">
             <a class="logo-details row-cols-10" style="text-decoration:none;"href="index.html">
             <i class='bx bxs-book-open' ></i>
@@ -44,7 +45,7 @@
         </div>
         
         <ul class="nav-links">
-            <li>
+            <!-- <li>
                 <div class="iocn-link">
                     <a class="row-cols-12 ey">
                         <i class='bx bx-grid-alt col-3'></i>
@@ -59,7 +60,7 @@
                     <li><a id="#" style="cursor: pointer;">OT Form</a></li>
 
                 </ul>
-            </li>
+            </li> -->
             <li>
                 <div class="iocn-link">
                     <a class="row-cols-12 ey" id="leave-menu">
@@ -75,21 +76,21 @@
                 </div>
                 <ul class="sub-menu">
                     <li><a class="link_name">Leave</a></li>
-                    <li><a id="dashboard" style="cursor: pointer;">Dashboard 
+                    <li><a class="submenu-link" id="dashboard" style="cursor: pointer;">Dashboard 
                         <span class="badge rounded-pill bg-light text-dark ms-2" id="notif-dashboard"></span>
                     </a></li>
-                    <li><a id="leave-confirmation" style="cursor: pointer;">Leave Confirmation
+                    <li><a class="submenu-link" id="leave-confirmation" style="cursor: pointer;">Leave Confirmation
                         <span class="badge rounded-pill bg-light text-dark ms-2" id="notif-leaveCon"></span>
                     </a></li>
-                    <li><a id="leavecount" style="cursor: pointer;">Leave Count</span>
+                    <li><a class="submenu-link" id="leavecount" style="cursor: pointer;">Leave Count</span>
                     </a></li>
-                    <li><a id="leaveform" style="cursor: pointer;">Leave Form 
+                    <li><a class="submenu-link" id="leaveform" style="cursor: pointer;">Leave Form 
                         <span class="badge rounded-pill bg-light text-dark ms-2" id="notif-dashboard"></span>
                     </a></li>
 
                 </ul>
             </li>
-            <li>
+            <!-- <li>
                 <div class="iocn-link">
                     <a class="row-cols-12 ey">
                         <i class='bx bx-collection col-3'></i>
@@ -109,7 +110,7 @@
                     <li><a id="it-others" style="cursor: pointer;">IT Others</a></li>
 
                 </ul>
-            </li>
+            </li> -->
             <!-- <li>
                 <div class="iocn-link">
                     <a href="#">
@@ -189,7 +190,7 @@
         </ul>
     </div>
     <section class="home-section">
-        <div class="home-topbar">
+        <div class="home-topbar sticky-top">
             <i class='bx bx-menu position-relative menu-one mx-0 px-0'></i>
 <!-- 
             <div class="search position-relative">
@@ -215,11 +216,23 @@
         <div class="home-content position-relative px-4" id="home-content">
             <div class=" bg-warning" style="width:100%; height: 662px;">aaaa</div>
 
+        
+        
+        
         </div>
+        <footer class="align-items-center text-lg-start fixed-bottom d-flex justify-content-end px-2">
+    <!-- Copyright -->
+    <div class=" p-0 p-md-2 footer-text" >
+      © 2022 Copyright:
+      <a class="text-dark text-decoration-none">KDTSys</a>
+    </div>
+    <!-- Copyright -->
+</footer> 
 
 
-
-        </div>
+        
+       
     </section>
 
 </body>
+

@@ -62,7 +62,7 @@ $dbList=rtrim($dbList,",");
 $dbList.=")";
 #endregion
 #region Query Count
-$insertQuery = "SELECT COUNT(l_type) FROM leave_info WHERE  l_eid IN $dbList $statusStatement";
+$insertQuery = "SELECT COUNT(*) FROM leave_info WHERE  l_eid IN $dbList $statusStatement";
 $insertStmt=$conn->query($insertQuery);
 $output = $insertStmt->fetchColumn();
 #endregion
