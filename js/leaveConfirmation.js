@@ -19,7 +19,7 @@ $(document).ready(function () {
         );
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
-        countDashboard();
+        leaveConfirmCount();
         getData();
         
       }
@@ -36,7 +36,6 @@ var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
 var isloadedLeaveConfirm = isloadedLeaveConfirm || "test";
 if (isloadedLeaveConfirm != "load") {
     $(document).on("click", ".view-btn", function () { ///////ajax dito
-    var empRole = empDetails["empRole"];
     var empId = empDetails["empNum"];
     var id = $(this).attr("data-sid");
 
@@ -58,23 +57,18 @@ if (isloadedLeaveConfirm != "load") {
     var stat;
     var id_attachment;
     $(document).on("click", ".accept-btn", function () {
-        stat = "3";
         idGlobal = $(this).attr("data-sid");
     });
 
     $(document).on('click', '.accept-confirm', function () { ///////////ajax dito
       var empId = empDetails['empNum'];
-
-        
         $.post('ajax/confirmationAccepted.php', {
-            empId: empId,
-            stat: stat,
+            remarks:"1",
             sid: idGlobal,
         }, function (data) {
             console.log(data);
             getData();
-            countDashboard();
-    
+            leaveConfirmCount();
             $('.btn-close').click();
             $("#closeview").click();
         });
@@ -82,7 +76,6 @@ if (isloadedLeaveConfirm != "load") {
     });
     
     $(document).on('click', '.reject-btn', function () {
-        stat = '2';
         idGlobal = $(this).attr('data-sid');
     });
 
@@ -93,8 +86,8 @@ if (isloadedLeaveConfirm != "load") {
         var errorCheck = 0;
 
         
-        if (rejectReason == ''){
-            $('#p5').text('Please input reason');
+        if (rejectReason == '' || Number.isInteger(parseFloat(rejectReason))){
+            $('#p5').text('Please input valid reason');
             $('#rejectReason').addClass(".border border-danger");
             errorCheck++;
         }
@@ -105,14 +98,12 @@ if (isloadedLeaveConfirm != "load") {
         else {
 
             $.post('ajax/confirmationAccepted.php', {
-                empId: empId,
                 remarks: rejectReason,
-                stat: stat,
                 sid: idGlobal,
             }, function (data) {
-        
+              console.log(data)
                 getData();
-                countDashboard();
+                leaveConfirmCount();
     
                 $('.btn-close').click();
                 $("#closeview").click();
@@ -277,7 +268,7 @@ function countPending() {
   var eNum = empDetails['empNum'];
   var empRole = empDetails['empRole'];
   var top = '2';
-  $.post('ajax/countDashboard.php', {
+  $.post('ajax/leaveConfirmCount.php', {
       top: top,
       empRole:empRole,
       eNum: eNum,
@@ -291,7 +282,7 @@ function countAccepted() {
   var eNum = empDetails['empNum'];
   var empRole = empDetails['empRole'];
   var top = '1';
-  $.post('ajax/countDashboard.php', {
+  $.post('ajax/leaveConfirmCount.php', {
       top: top,
       empRole:empRole,
       eNum: eNum,
@@ -303,7 +294,7 @@ function countRejected() {
   var eNum = empDetails['empNum'];
   var empRole = empDetails['empRole'];
   var top = '0';
-  $.post('ajax/countDashboard.php', {
+  $.post('ajax/leaveConfirmCount.php', {
       top: top,
       empRole:empRole,
       eNum: eNum,
@@ -315,7 +306,7 @@ function countAll() {
   var eNum = empDetails['empNum'];
   var empRole = empDetails['empRole'];
   var top = '3';
-  $.post('ajax/countDashboard.php', {
+  $.post('ajax/leaveConfirmCount.php', {
       top: top,
       empRole:empRole,
       eNum: eNum,
@@ -323,7 +314,7 @@ function countAll() {
       $('.card-title-all').html(data);
   });
 }
-function countDashboard() {
+function leaveConfirmCount() {
   countAccepted();
   countPending();
   countRejected();

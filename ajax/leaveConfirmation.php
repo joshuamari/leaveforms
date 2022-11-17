@@ -48,15 +48,15 @@ if ($insertStmt->rowCount() > 0) {
     $l_file = $entries['l_file'];
     $l_sdate = $entries['l_sdate'];
     $l_status = $entries['l_status'];
+    $l_remarks = $entries['l_remarks'];
 
     
     $status = "<span class='badge bg-warning'>Pending</span>";
-            if(!empty($l_status)){
-                $arrStatus=unserialize($l_status);
-                if(in_array("0_$eNum",$arrStatus)){
+            if(!empty($l_remarks)){
+                if($l_remarks!="1"){
                     $status = "<span class='badge bg-danger'>Rejected</span>";
                 }
-                if(in_array("1_$eNum",$arrStatus)){
+                else{
                     $status = "<span class='badge bg-success'>Accepted</span>";
                 }
             }
@@ -73,20 +73,18 @@ if ($insertStmt->rowCount() > 0) {
             }
 
 
-    if ($l_type == 'vleave') {
+    if($l_type == 'vleave') {
         $l_type = 'Vacation Leave';
-    } elseif ($l_type == 'sleave') {
+    }if($l_type == 'sleave') {
         $l_type = 'Sick Leave';
-    } elseif ($l_type == 'eleave') {
+    }if($l_type == 'eleave') {
         $l_type = 'Emergency Leave';
-    } elseif ($l_type == 'mleave') {
+    }if($l_type == 'mleave') {
         $l_type = 'Maternity Leave';
-    } elseif ($l_type == 'pleave') {
-        $l_type = 'Paternity Leave';
-    } elseif ($l_type == 'sleave') {
+    }if($l_type == 'pleave') {
+         $l_type = 'Paternity Leave';
+    }if($l_type == 'sleave') {
         $l_type = 'Sick Leave';
-    } elseif ($l_type == 'lwop') {
-        $l_type = 'Leave without Pay';
     }
 
     $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>
