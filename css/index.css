@@ -590,6 +590,10 @@ tbody tr {
 .right-title {
     padding: 10px 20px 10px 20px;
 }
+.titlehome{
+    padding: 10px 25px 10px 25px;
+    white-space: nowrap;
+}
 
 .br-wrapper,
 .tr-wrapper,
