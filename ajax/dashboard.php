@@ -138,20 +138,23 @@ if($process=="left"){
 
             
 
-            if ($l_type == 'vleave') {
+            if($l_type == 'vleave') {
                 $l_type = 'Vacation Leave';
-            } elseif ($l_type == 'sleave') {
+            }
+            if($l_type == 'sleave') {
                 $l_type = 'Sick Leave';
-            } elseif ($l_type == 'eleave') {
+            }
+            if($l_type == 'eleave') {
                 $l_type = 'Emergency Leave';
-            } elseif ($l_type == 'mleave') {
-                $l_type = 'Maternity Leave';
-            } elseif ($l_type == 'pleave') {
+            }
+            if($l_type == 'mleave') {
+               $l_type = 'Maternity Leave';
+            }
+            if($l_type == 'pleave') {
                 $l_type = 'Paternity Leave';
-            } elseif ($l_type == 'sleave') {
+            }
+            if($l_type == 'sleave') {
                 $l_type = 'Sick Leave';
-            } elseif ($l_type == 'lwop') {
-                $l_type = 'Leave without Pay';
             }
 
             $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>
@@ -197,18 +200,21 @@ if($process=="right"){
                 $l_type = $leav['l_type'];
                 if ($l_type == 'vleave') {
                     $l_type = 'Vacation Leave';
-                } elseif ($l_type == 'sleave') {
+                }
+                if($l_type == 'sleave') {
                     $l_type = 'Sick Leave';
-                } elseif ($l_type == 'eleave') {
+                }
+                if($l_type == 'eleave') {
                     $l_type = 'Emergency Leave';
-                } elseif ($l_type == 'mleave') {
+                }
+                if($l_type == 'mleave') {
                     $l_type = 'Maternity Leave';
-                } elseif ($l_type == 'pleave') {
+                }
+                if($l_type == 'pleave') {
                     $l_type = 'Paternity Leave';
-                } elseif ($l_type == 'sleave') {
+                }
+                if($l_type == 'sleave') {
                     $l_type = 'Sick Leave';
-                } elseif ($l_type == 'lwop') {
-                    $l_type = 'Leave without Pay';
                 }
                 
                 $output .= "<tr>
