@@ -46,7 +46,6 @@ $(document).ready(function () {
         
         getApprover();
         showLeave();
-        leaveValidation();
         dateValidation();
         addLeaveGender();
         
@@ -233,8 +232,6 @@ if (isloadedLeaveForm != "load") {
 
     if (selectedLeave == "vleave") {
       $("#fileUpload").hide();
-    }if (selectedLeave == "lwop") {
-      $("#fileUpload").hide();
     }
     if (selectedLeave == 'sleave'){
       $("#fileUpload").show();
@@ -415,9 +412,6 @@ function showLeave() {
       break;
     case "pleave":
       selectLeave = "pleave";
-      break;
-      case "lwop":
-      selectLeave = "lwop";
       break;
   }
 
@@ -920,218 +914,4 @@ function getApprover() {
   );
 }
 
-
-function tryEL(){
-
-  var empnum = empDetails["empNum"];
-  var counter = 3;
-  var leavewop = 'lwop';
-  $.post(
-    "ajax/countLeave.php",
-    {
-      l_eid: empnum,
-      counter: counter,
-      approvers: approvers,
-    }, function (data){
-      if (data == 0){
-        $("#selectLeave option[value='eleave']").attr('disabled', true); 
-        $("#selectLeave option[value='eleave']").attr('title',
-         'You have no remaining leave, please select Leave w/o Pay instead');       
-        
-        if ($('#selectLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-            $("#selectLeave").append(`<option value="lwop">Leave without Pay</option>`);
-            
-        }
-
-        if ($('#dbselLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#dbselLeave").append(`<option value="lwop">LEAVE WITHOUT</option>`);
-        }
-
-        if ($('#leave_select').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#leave_select").append(`<option value="lwop">Leave without Pay</option>`);
-        }
-        
-      }
-  });
-}
-function tryVL(){
-  
-  var empnum = empDetails["empNum"];
-  var leavewop = 'lwop';
-  var counter = 2;
-  $.post(
-    "ajax/countLeave.php",
-    {
-      l_eid: empnum,
-      counter: counter,
-      approvers: approvers,
-    }, function (data){
-      if (data == 0){
-        $("#selectLeave option[value='vleave']").attr('disabled', true);
-        $("#selectLeave option[value='vleave']").attr('title',
-         'You have no remaining leave, please select Leave w/o Pay instead');       
-        if ($('#selectLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#selectLeave").append(`<option value="lwop">Leave without Pay</option>`);
-          
-        }
-      
-        if ($('#dbselLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#dbselLeave").append(`<option value="lwop">LEAVE WITHOUT PAY</option>`);
-        }
-
-        if ($('#leave_select').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#leave_select").append(`<option value="lwop">Leave without Pay</option>`);
-        }
-    }
-  });
-}
-
-function trySL(){
-  
-  var empnum = empDetails["empNum"];
-  var leavewop = 'lwop';
-  var counter = 1;
-  $.post(
-    "ajax/countLeave.php",
-    {
-      l_eid: empnum,
-      counter: counter,
-      approvers: approvers,
-    }, function (data){
-      if (data == 0){
-        $("#selectLeave option[value='sleave']").attr('disabled', true);
-        $("#selectLeave option[value='sleave']").attr('title',
-         'You have no remaining leave, please select Leave w/o Pay instead');       
-        if ($('#selectLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#selectLeave").append(`<option value="lwop">Leave without Pay</option>`);
-          
-        }
-      
-        if ($('#dbselLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#dbselLeave").append(`<option value="lwop">LEAVE WITHOUT PAY</option>`);
-        }
-
-        if ($('#leave_select').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#leave_select").append(`<option value="lwop">Leave without Pay</option>`);
-        }
-    }
-  });
-}
-
-function tryML(){
-  
-  var empnum = empDetails["empNum"];
-  var leavewop = 'lwop';
-  var counter = 4;
-  $.post(
-    "ajax/countLeave.php",
-    {
-      l_eid: empnum,
-      counter: counter,
-      approvers: approvers,
-    }, function (data){
-      if (data == 0){
-        $("#selectLeave option[value='mleave']").attr('disabled', true);
-        $("#selectLeave option[value='mleave']").attr('title',
-         'You have no remaining leave, please select Leave w/o Pay instead');       
-        if ($('#selectLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#selectLeave").append(`<option value="lwop">Leave without Pay</option>`);
-          
-        }
-      
-        if ($('#dbselLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#dbselLeave").append(`<option value="lwop">LEAVE WITHOUT PAY</option>`);
-        }
-
-        if ($('#leave_select').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#leave_select").append(`<option value="lwop">Leave without Pay</option>`);
-        }
-    }
-  });
-}
-
-function tryPL(){
-  
-  var empnum = empDetails["empNum"];
-  var leavewop = 'lwop';
-  var counter = 5;
-  $.post(
-    "ajax/countLeave.php",
-    {
-      l_eid: empnum,
-      counter: counter,
-      approvers: approvers,
-    }, function (data){
-      if (data == 0){
-        $("#selectLeave option[value='pleave']").attr('disabled', true);
-        $("#selectLeave option[value='pleave']").attr('title', 
-        'You have no remaining leave, please select Leave w/o Pay instead');       
-        if ($('#selectLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#selectLeave").append(`<option value="lwop">Leave without Pay</option>`);
-          
-        }
-      
-        if ($('#dbselLeave').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#dbselLeave").append(`<option value="lwop">LEAVE WITHOUT PAY</option>`);
-        }
-
-        if ($('#leave_select').find('option[value=' + leavewop + ']').length){
-          return;
-        }
-        else{
-          $("#leave_select").append(`<option value="lwop">Leave without Pay</option>`);
-        }
-    }
-  });
-}
-
-function leaveValidation(){
-  tryVL();
-  tryEL();
-  trySL();
-  tryML();
-  tryPL();
-}
 

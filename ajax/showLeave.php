@@ -70,9 +70,6 @@ if ($insertStmt->rowCount() > 0) {
         elseif ($l_type == 'sleave'){
             $l_type = 'Sick Leave';
         }
-        elseif ($l_type == 'lwop'){
-            $l_type = 'Leave without Pay';
-        }
         $status = "<span class='badge bg-warning'>Pending</span>";
         if(!empty($l_status)){
             if(strpos($l_status,"1_$approvers")){

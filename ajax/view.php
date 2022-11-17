@@ -252,10 +252,6 @@
                 $l_type = 'Vacation Leave';
                 $sickDiv='';
             }
-            if($l_type == 'lwop'){
-                $l_type = 'Leave without Pay';
-                $sickDiv='';
-            }
              if($l_type == 'sleave') {
                 $l_type = 'Sick Leave';
             } if($l_type == 'eleave') {
