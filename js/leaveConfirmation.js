@@ -257,6 +257,7 @@ function getData() {
       sort: sort,
       eNum: eNum,
       search: search,
+      card: card
     },
     function (data) {
       $(".leaveApp-body").html(data);

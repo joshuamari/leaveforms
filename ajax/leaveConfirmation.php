@@ -6,6 +6,22 @@ require_once '../Includes/formsdb.php';
 date_default_timezone_set('Asia/Manila');
 #endregion
 #region initialize variables
+$card = 'all';
+if (isset($_REQUEST['card'])) {
+    $card = $_REQUEST['card'];
+}
+$statusStatement='';
+switch ($card){
+    case "pending":
+        $statusStatement=" AND l_remarks IS NULL"; 
+        break;
+    case "accepted":
+        $statusStatement=" AND l_remarks=1"; 
+        break;
+    case "rejected":
+        $statusStatement=" AND l_remarks<>1"; 
+        break;
+}
 $eNum= '';
 if (isset($_REQUEST['eNum'])) {
     $eNum = $_REQUEST['eNum'];
@@ -34,8 +50,10 @@ $output = '';
 #endregion
 
 #region main
-$insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt
- AND l_status NOT LIKE '%0_%' ORDER BY l_file $sortdate ";
+// $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt
+//  AND l_status NOT LIKE '%0_%' ORDER BY l_file $sortdate ";
+$insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt $statusStatement
+ ORDER BY l_file $sortdate ";
 $insertStmt=$conn->prepare($insertQuery);
 $insertStmt->execute([':search'=>'%'.$search.'%']);
 $arr = $insertStmt->fetchAll();
