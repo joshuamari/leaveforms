@@ -860,12 +860,39 @@ tbody tr {
 
 
 
+/* chart */
+.graphBox
+{
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-gap: 30px;
+    min-height: 200px;
+}
 
+.graphBox .box{
+    position: relative;
+    background: #fff;
+    padding: 20px;
+    width: 100%;
+    box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    max-height: fit-content; 
+}
+.graphBox .box canvas{
+    position: relative;
+}
 
 
 
 
 @media (max-width: 425px) {
+    .graphBox{
+        grid-template-columns: 1fr;
+        height: auto;
+    }
     .sidebar.close .nav-links li .sub-menu {
         display: none;
     }
@@ -919,6 +946,13 @@ tbody tr {
         font-size: 11px;
     }
     
+}
+
+@media (max-width: 602px){
+    .graphBox{
+        grid-template-columns: 1fr;
+        height: auto;
+    }
 }
 
 @media (min-width: 790px) and (max-width: 850px) {
