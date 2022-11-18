@@ -209,7 +209,7 @@ function adminCheck() {
   // var process = '0';
   var admin = "";
   var empId = empDetails["empNum"];
-  var confirm = '464';
+  var confirm = '487';
 
 
   if (empId != confirm){
@@ -251,3 +251,4 @@ function ifSmallScreen(){
 
   }
 }
+
