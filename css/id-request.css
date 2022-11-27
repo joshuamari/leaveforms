@@ -52,17 +52,17 @@ body {
 .apply{
     border-radius: 5px;
     height: 35.75px;
-        margin-top: 50px;
-        letter-spacing: 1px;
-        width: 100%;
-        font-weight: 600;
-        border: none;
+    margin-top: 50px;
+    letter-spacing: 1px;
+    width: 100%;
+    font-weight: 600;
+    border: none;
 }
 .clear{
     margin-top: 50px;
-        letter-spacing: 1px;
-        width: 100%;
-        font-weight: 600;
+    letter-spacing: 1px;
+    width: 100%;
+    font-weight: 600;
 }
 
 

@@ -24,8 +24,6 @@ $(document).ready(function () {
         leaveToday();
         countDashboard();
         adminCheck();
-        chart();
-        chart2();
       }
     },
   });
@@ -262,6 +260,7 @@ function getData() {
     },
     function (data) {
       $(".leaveApp-body").html(data);
+      card='';
     }
   );
 }
@@ -366,165 +365,3 @@ function adminCheck() {
   );
 }
 
-function chart(){
-
-  const leaves = [
-    { day: '1', leave:{ Vacation: 5, Sick: 0, Emergency: 0, Maternity: 2, Paternity:0}},
-    { day: '2', leave:{ Vacation: 3, Sick: 1, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '3', leave:{ Vacation: 5, Sick: 0, Emergency: 0, Maternity: 0, Paternity:1}},
-    { day: '4', leave:{ Vacation: 4, Sick: 2, Emergency: 1, Maternity: 0, Paternity:0}},
-    { day: '5', leave:{ Vacation: 5, Sick: 0, Emergency: 2, Maternity: 0, Paternity:0}},
-    { day: '6', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '7', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '8', leave:{ Vacation: 7, Sick: 2, Emergency: 1, Maternity: 0, Paternity:0}},
-    { day: '9', leave:{ Vacation: 5, Sick: 1, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '10', leave:{ Vacation: 2, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '11', leave:{ Vacation: 0, Sick: 1, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '12', leave:{ Vacation: 0, Sick: 0, Emergency: 1, Maternity: 0, Paternity:0}},
-    { day: '13', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '14', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '15', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '16', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '17', leave:{ Vacation: 2, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '18', leave:{ Vacation: 3, Sick: 1, Emergency: 0, Maternity: 1, Paternity:0}},
-    { day: '19', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '20', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '21', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '22', leave:{ Vacation: 0, Sick: 1, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '23', leave:{ Vacation: 3, Sick: 0, Emergency: 1, Maternity: 0, Paternity:0}},
-    { day: '24', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '25', leave:{ Vacation: 1, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '26', leave:{ Vacation: 0, Sick: 1, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '27', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '28', leave:{ Vacation: 0, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '29', leave:{ Vacation: 3, Sick: 1, Emergency: 0, Maternity: 1, Paternity:0}},
-    { day: '30', leave:{ Vacation: 1, Sick: 0, Emergency: 0, Maternity: 0, Paternity:0}},
-    { day: '31', leave:{ Vacation: 0, Sick: 2, Emergency: 0, Maternity: 0, Paternity:1}},
-  
-  ]
-
-  const data = {
-    // labels: [1, 2, 3, 4, 5, 6, 7],
-    datasets: [{
-      label: 'Vacation',
-      data: leaves,
-      backgroundColor: '#4bc0c0',
-      borderColor: 'rgba(75, 192, 192, 0.5)',
-      tension: 0.3,
-      parsing: {
-        xAxisKey : 'day',
-        yAxisKey : 'leave.Vacation'
-      }
-    },{
-      label: 'Sick',
-      data: leaves,
-      backgroundColor: '#ff9f40',
-      borderColor: 'rgba(255, 159, 64, 0.5)',
-      tension: 0.3,
-      parsing: {
-        xAxisKey : 'day',
-        yAxisKey : 'leave.Sick'
-      }
-    },{
-      label: 'Emergency',
-      data: leaves,
-      backgroundColor: '#ffcd56',
-      borderColor: 'rgba(255, 205, 86, 0.5)',
-      tension: 0.3,
-      parsing: {
-        xAxisKey : 'day',
-        yAxisKey : 'leave.Emergency'
-      }
-    },{
-      label: 'Maternity',
-      data: leaves,
-      backgroundColor: '#ff6384',
-      borderColor: 'rgba(255, 99, 132, 0.5)',
-      tension: 0.3,
-      parsing: {
-        xAxisKey : 'day',
-        yAxisKey : 'leave.Maternity'
-      }
-    },{
-      label: 'Paternity',
-      data: leaves,
-      backgroundColor: '#36a2eb',
-      borderColor: 'rgba(54, 162, 235, 0.5)',
-      tension: 0.3,
-      parsing: {
-        xAxisKey : 'day',
-        yAxisKey : 'leave.Paternity'
-      }
-    }]
-  };
-
-  const config = {
-    type: 'line',
-    data,
-    options: {
-      parsing: {
-        xAxisKey: 'day',
-      },
-      scales: {
-        y: {
-          beginAtZero: true
-        }
-      }
-    }
-  };
-
-  const myChart = new Chart(document.getElementById('myChart'), config);
-   
-};
-
-function chart2(){
-
-  const TotalLeaves = [
-    { month: 'Jan', leave: 5},
-    { month: 'Feb', leave: 3},
-    { month: 'Mar', leave: 2},
-    { month: 'Apr', leave: 4},
-    { month: 'May', leave: 12},
-    { month: 'Jun', leave: 1},
-    { month: 'Jul', leave: 2},
-    { month: 'Aug', leave: 7},
-    { month: 'Sep', leave: 9},
-    { month: 'Oct', leave: 23},
-    { month: 'Nov', leave: 12},
-    { month: 'Dec', leave: 2},
-    
-  
-  ]
-
-  const data = {
-    // labels: [1, 2, 3, 4, 5, 6, 7],
-    datasets: [{
-      label: 'Total Leaves',
-      data: TotalLeaves,
-      backgroundColor: '#4bc0c0',
-      borderColor: 'rgba(75, 192, 192, 0.5)',
-      
-      
-    }]
-  };
-
-  const config1 = {
-    type: 'bar',
-    data,
-    options: {
-      indexAxis: 'y',
-      parsing: {
-        xAxisKey : 'leave',
-        yAxisKey : 'month'
-      },
-      scales: {
-        y:{
-          beginAtZero: true,        }
-      }
-      
-    }
-  };
-
-  const myChart = new Chart(document.getElementById('leaveT'), config1);
-   
-};

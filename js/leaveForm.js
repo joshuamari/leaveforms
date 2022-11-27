@@ -140,25 +140,24 @@ if (isloadedLeaveForm != "load") {
       }
     }
 
-    d = new Date();
+    // d = new Date();
 
-    month = d.getMonth()+1;
-    day = d.getDate();
+    // month = d.getMonth()+1;
+    // day = d.getDate();
 
-    today = day + '/' +
-    (month<10 ? '0' : '') + month + '/' +
-    (day<10 ? '0' : '') + d.getFullYear();
+    // today = day + '/' +
+    // (month<10 ? '0' : '') + month + '/' +
+    // (day<10 ? '0' : '') + d.getFullYear();
 
-    output = getBusinessDatesCount(sDate,today);
+    // output = getBusinessDatesCount(sDate,today);
 
-    if(output<duration){
-      $("#duration").addClass(".border border-danger");
-      $("#startDate").addClass(".border border-danger");
-      $("#endDate").addClass(".border border-danger");
-      $("#p8").text("Please select "+duration+" days before your start date");
-      errorCheck++;
-    }
-    
+    // if(output<duration){
+    //   $("#duration").addClass(".border border-danger");
+    //   $("#startDate").addClass(".border border-danger");
+    //   $("#endDate").addClass(".border border-danger");
+    //   $("#p8").text("Please select "+duration+" days before your start date");
+    //   errorCheck++;
+    // }
 
     var fd = new FormData();
     fd.append("fPath", fPath);
@@ -187,25 +186,16 @@ if (isloadedLeaveForm != "load") {
           VacLeave();
           showLeave();
           SickLeave();
+          $('#btn-clear').click();
         },
         error: function(){
           alert('Error occured please try again');
         }
+        
       });
     }
 
-    $("#selectLeave,#selectDay,#startDate,#endDate, #reason,#duration").val("");
-    $("#p1,#p2,#p3,#p4,#p5,#pe,#p8").text("");
-    $("#selectLeave").removeClass(".border border-danger");
-    $("#selectDay").removeClass(".border border-danger");
-    $("#startDate").removeClass(".border border-danger");
-    $("#endDate").removeClass(".border border-danger");
-    $("#reason").removeClass(".border border-danger");
-    $("#fileUpload").removeClass(".border border-danger");
-    $("#fileUpload").hide();
-    $("#fileUpload").val("");
-    $("#selectSv").removeClass(".border border-danger");
-    $("#duration").removeClass(".border border-danger");
+    
   });
   //Clear button
   $(document).on("click", "#btn-clear", function () {

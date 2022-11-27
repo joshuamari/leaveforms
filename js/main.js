@@ -61,6 +61,7 @@ $(document).ready(function () {
         $(".hello-user").text(empDetails["empFName"]);
 
         adminCheck();
+        ConfirmCheck();
       }
     },
   });
@@ -143,6 +144,9 @@ $(document).on("click", "#leave-confirmation", function () {
 $(document).on("click", "#leavecount", function () {
   $("#home-content").load("leaveCount.html");
 });
+$(document).on("click", "#leavereport", function(){
+  $("#home-content").load("leaveReports.html");
+})
 
 $(document).on('click', '.submenu-link', function(){
   if ($(window).width() < 426) {
@@ -209,19 +213,8 @@ function adminCheck() {
   // var process = '0';
   var admin = "";
   var empId = empDetails["empNum"];
-  var confirm = '487';
 
-
-  if (empId != confirm){
-    
-    $('#leave-confirmation').hide();
-    $('#leavecount').hide();
-    
-
-  }else{
-    checkConfirmationNotif();
-  }
-$.post(
+    $.post(
     "ajax/adminCheck.php",
     {
       empId: empId,
@@ -234,7 +227,20 @@ $.post(
         checkNotif();
       }
     }
-  );
+  ); 
+}
+
+function ConfirmCheck(){
+  var confirm = '487';
+  var empId = empDetails["empNum"];
+
+  if(empId == confirm){
+    checkConfirmationNotif();
+  }
+  else{
+    $('#leave-confirmation').hide();
+    $('#leavecount').hide();
+  }
   
 }
 

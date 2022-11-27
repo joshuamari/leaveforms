@@ -1,0 +1,113 @@
+{
+    "year": "2022",
+    "leavereport": [
+        {
+            "date": "January",
+            "vacation": 11,
+            "sick": 5,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":16
+        },
+        {
+            "date": "February",
+            "vacation": 9,
+            "sick": 2,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":11
+        },
+        {
+            "date": "March",
+            "vacation": 15,
+            "sick": 0,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":15
+        },
+        {
+            "date": "April",
+            "vacation": 10,
+            "sick": 1,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":11
+        },
+        {
+            "date": "May",
+            "vacation": 6,
+            "sick": 3,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":9
+        },
+        {
+            "date": "June",
+            "vacation": 10,
+            "sick": 1,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":16
+        },
+        {
+            "date": "July",
+            "vacation": 9,
+            "sick": 2,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":11
+        },
+        {
+            "date": "August",
+            "vacation": 6,
+            "sick": 3,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":9
+        },
+        {
+            "date": "September",
+            "vacation": 6,
+            "sick": 2,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":8
+        },
+        {
+            "date": "October",
+            "vacation": 10,
+            "sick": 0,
+            "emergency": 1,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":11
+        },
+        {
+            "date": "November",
+            "vacation": 8,
+            "sick": 1,
+            "emergency": 0,
+            "maternity": 0,
+            "paternity": 0,
+            "totalleave":9
+        },
+        {
+            "date": "December",
+            "vacation": 10,
+            "sick": 6,
+            "emergency": 0,
+            "maternity": 2,
+            "paternity": 1,
+            "totalleave":16
+        }
+    ]
+}

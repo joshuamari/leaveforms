@@ -555,12 +555,19 @@ tbody tr {
 
 .table-wrapper {
 
-    box-shadow: 0 7px 25px rgb(0 0 0 / 8%);
-    background: #ffff;
-    transition: 1s ease-in;
-    display: flex;
-    flex-direction: column;
-    min-height: 630px;
+box-shadow: 0 7px 25px rgb(0 0 0 / 8%);
+
+background: #ffff;
+
+transition: 1s ease-in;
+
+display: flex;
+
+flex-direction: column;
+
+min-height: 629px;
+
+max-height: 650px;
 }
 
 .tbl-cont {
@@ -699,7 +706,7 @@ tbody tr {
     background: #017f72;
 }
 
-.reject-btn {
+.reject-btn, .rjct-btn {
     top: 5px;
     background: #e43f33;
     color: #fff;
@@ -707,7 +714,7 @@ tbody tr {
     border-radius: 5px;
 }
 
-.reject-btn:hover {
+.reject-btn:hover, .rjct-btn:hover {
     background: #c1362c;
 }
 
@@ -776,6 +783,7 @@ tbody tr {
 .view-btn,
 .accept-btn,
 .reject-btn,
+.rjct-btn,
 .edit-btn,
 .delete-btn,
 .save-btn,
@@ -861,13 +869,13 @@ tbody tr {
 
 
 /* chart */
-.graphBox
+/* .graphBox
 {
     position: relative;
     width: 100%;
     padding: 20px;
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 1fr 1fr;
     grid-gap: 30px;
     min-height: 200px;
 }
@@ -875,7 +883,7 @@ tbody tr {
 .graphBox .box{
     position: relative;
     background: #fff;
-    padding: 20px;
+    padding: 10px;
     width: 100%;
     box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
     border-radius: 20px;
@@ -883,7 +891,8 @@ tbody tr {
 }
 .graphBox .box canvas{
     position: relative;
-}
+    margin: 10px;
+} */
 
 
 

@@ -60,7 +60,7 @@ if (isloadedLeaveConfirm != "load") {
         idGlobal = $(this).attr("data-sid");
     });
 
-    $(document).on('click', '.accept-confirm', function () { ///////////ajax dito
+    $(document).on('click', '.accept-conf', function () { ///////////ajax dito
       var empId = empDetails['empNum'];
         $.post('ajax/confirmationAccepted.php', {
             remarks:"1",
@@ -72,14 +72,13 @@ if (isloadedLeaveConfirm != "load") {
             $('.btn-close').click();
             $("#closeview").click();
         });
-    
     });
     
-    $(document).on('click', '.reject-btn', function () {
+    $(document).on('click', '.rjct-btn', function () {
         idGlobal = $(this).attr('data-sid');
     });
 
-    $(document).on('click', '.reject-confirm', function () { //////////// ajax dito
+    $(document).on('click', '.rjct-confirm', function () { //////////// ajax dito
         var empId = empDetails['empNum'];
      
         var rejectReason = $('#rejectReason').val();
@@ -261,8 +260,10 @@ function getData() {
     },
     function (data) {
       $(".leaveApp-body").html(data);
+      card='';
     }
   );
+  
 }
 
 function countPending() {

@@ -190,49 +190,13 @@ $(document).on('click', '#btn-apply', function () {
             processData: false,
             success: function (data) {
                 $('#appliedModal').modal('show'); 
+                $('#btn-clear').click();
             },
             error: function(){
               alert('Error occured please try again');
             }
           });
-
-        // $.post('ajax/apply.php', {
-        //     selectedEmp: selectedEmp,
-        //     eid: eid,
-        //     selLeave: selectedLeave,
-        //     selDay: selectedDay,
-        //     sDate: sDate,
-        //     eDate: eDate,
-        //     reason: reason,
-        //     duration: duration,
-        //     selSvId: selSvId,
-        //     fPath: fPath,
-        // }, function (data) {
-        //         console.log(data);
-        //         if (data == 'Success'){
-        //            $('#appliedModal').modal('show'); 
-        //         }
-        //         else{
-        //             alert('Error occured please try again');
-        //         }
-        //     }
-        // )
     }
-
-    $("#selectLeave,#selectDay,#startDate,#endDate, #reason,#duration, #selectEmp, #enum, #remaining").val("");
-    $("#p1,#p2,#p3,#p4,#p5,#p6,#p7,#pe,#p8,#p9").text("");
-    $('#selectLeave').removeClass(".border border-danger");
-    $('#selectDay').removeClass(".border border-danger");
-    $('#startDate').removeClass(".border border-danger");
-    $('#endDate').removeClass(".border border-danger");
-    $('#reason').removeClass(".border border-danger");
-    $('#fileUpload').removeClass(".border border-danger");
-    $('#fileUpload').hide();
-    $('#fileUpload').val("");
-    $('#selectSv').removeClass(".border border-danger");
-    $('#selectEmp').removeClass(".border border-danger");
-    $('#duration').removeClass(".border border-danger");
-    $("#remaining").removeClass(".border border-danger");
 
 
 });

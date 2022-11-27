@@ -112,7 +112,7 @@ if ($insertStmt->rowCount() > 0) {
     <button type='button' class='accept-btn  col-3' data-bs-toggle='modal' data-bs-target='#acceptModal' data-sid=" . $l_id . " $disableAccept>
     <i class='bx bxs-like' data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accept'></i>
     </button>
-    <button type='button' class='reject-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' data-sid=" . $l_id . " $disableReject>
+    <button type='button' class='rjct-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' data-sid=" . $l_id . " $disableReject>
     <i class='fa fa-ban' data-bs-toggle='tooltip' data-bs-placement='bottom' title='Reject'></i>
     </button></td>
     

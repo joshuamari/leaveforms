@@ -48,6 +48,7 @@ if ($insertStmt->rowCount() > 0) {
         $l_reason = $rowShow['l_reason'];
         $todate = $rowShow['l_file'];
         $l_status = $rowShow['l_status'];
+        $l_remarks = $rowShow['l_remarks'];
         $status ="";
 
 
@@ -83,7 +84,7 @@ if ($insertStmt->rowCount() > 0) {
 
 
         $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
-        <td>".$status."</td>
+        <td>".$status."</td><td>".$l_remarks."</td>
         </tr>";
     }
 } else {
