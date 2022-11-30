@@ -2,6 +2,9 @@ var allItemArray=[];
 var dates;
 var memberarr= [];
 var maxDate;
+const hatdog = ['55_sl_02_0', '55_vl_05_1','55_vl_04_0'];
+const hdog = ['55||sl_02_0,vl_05_1,vl_04_0'];//pag isang tao lang
+const hdg = ['55||sl_02_0,vl_05_1,vl_04_0','243||vl_02_0'];//pag multiple
 
 const sampleItem = ["testinglang1","testinglang2","testinglang3","testinglang4","testinglang5","testinglang6","testinglang7","testinglang8","testinglang9",];
 
@@ -49,27 +52,16 @@ var isloadedLeaveReports = isloadedLeaveReports || "test";
 if (isloadedLeaveReports != "load") {
   $(document).on('change','#grp', function(){
       getMembers();
+      noDisplay();
       // getSelectedMember();
   });
   $(document).on('change','#month', function(){
-      // var month = $(this).val();
-      // getSelectedMember();
-      // tableh(month);
-      // tablecont(sampleItem);
+    showTable();
     
     
   });
   $(document).on('change','#cutoff', function(){
-    // var month = $('#month').val();
-    // if(memberarr = null){
-    //   return;
-    // }
-    // else{
-      
-    //   getSelectedMember();
-    //   tableh(month);
-    //   tablecont(sampleItem);
-    // }  
+    showTable();
   });
 
   $(document).on('click','.member', function(){
@@ -79,6 +71,8 @@ if (isloadedLeaveReports != "load") {
     $('#noText').remove();
     getSelectedMember();
     showTable();
+    
+    
     
   });
 
@@ -97,6 +91,30 @@ if (isloadedLeaveReports != "load") {
     noDisplay();
     getSelectedMember();
     
+  });
+
+  $(document).on('click', '#totalLeaveChart', function(){
+    download();
+  });
+  $(document).on('click', '#monthlyReportChart', function(){
+    download1();
+  });
+
+  $(document).on('click', '#btn-export', function(){
+    
+  });
+
+  $(document).on('click', '#btn-print', function(){        
+    console.log('PRINT TABLE');
+
+   var getTable = $('#mainTable').html();
+
+    sessionStorage.setItem("fromReport", getTable);
+
+    $($('#fromHereAdd').nextAll()).remove();
+    $('#fromHereAdd').remove();
+    window.open('./printReport.html');
+  
   });
 }
 isloadedLeaveReports = "load";
@@ -134,7 +152,8 @@ function getGroups(){ //get groups for dropdown
 
 function showTable(){
   createTH($('#month').val());
-  tablecont(sampleItem);
+  tablecont(getSelectedMember());
+
 }
 
 function createTH(iVal){//thead
@@ -157,19 +176,32 @@ function createTH(iVal){//thead
     }
   }
 
-  addString += `<th class="bg-vl text-center">VL</th><th class="bg-sl text-center">SL</th><th class='text-center'>Total</th>`;
+  addString += `<th class="bg-vl text-center">VL</th><th class="bg-sl text-center">SL</th>`;
   $("#trTop").append(addString);
 }
 
 function tablecont(iVal){//content / tbody
-  $('#content').empty();
-  iVal.forEach(element => {
-    var addString = `<tr><td class="fromHere">${element}</td></tr>`;
-    $('#content').append(addString);
+  var dataIDArr = []; //dito lalagay yung mga dataid
+  var memArr = []; //dito lalagay yung mga pangalan ng nakaselect
+  var getMem = Object.values($('.member.btn-kdtteal')); //yung Object.values para maging "ARRAY" ang "Collection" kasi bawal foreach ang collection.
+  getMem.length -= 4; //kasi yung huling 4, mga eme eme lang yon
+  getMem.forEach(element => {
+  dataIDArr.push($(element).attr("dataid"));
+  memArr.push($(element).text());
   });
-  
+
+  $('#content').empty();
+
+  for(let x=0; x<memArr.length; x++){
+    var addString = `<tr><td class="fromHere border border-dark" dataid="${dataIDArr[x]}">${memArr[x]}</td></tr>`;
+     $('#content').append(addString);
+  }
+
   getWeekends();
+  placeEntries(hdg);
 }
+
+
 
 function getSelectedMember(){//get selected member array
   memberarr= [];
@@ -191,8 +223,9 @@ function getSelectedMember(){//get selected member array
     $('#btn-export').prop('disabled',false);
     $('#btn-print').prop('disabled',false);
   }
-  // console.log(memberarr);
+
 }
+
 
 function noDisplay(){//no display duh
   $('.cal-wrapper').addClass('d-none');
@@ -205,19 +238,28 @@ function noDisplay(){//no display duh
 }
 
 
-function showReport(){//show body???????
+function getEntries(){//show body???????
   var monthSel = $('#month').val();
   var grpSel = $('#grp').val();
+  var cutoff = $('#cutoff').val();
 
   $.post("ajax/showReportData.php",
   {
     selGroup: grpSel,
     selMonth: monthSel,
-    selMember: memberarr,
+    selCut: cutoff,
+    selMember: dataIDArr,
+    
   }, function(data){
     allItemArray=JSON.parse(data);
-    tablecont(allItemArray);
+    
+    placeEntries(allItemArray);
+    
+    
+    tablecont(getSelectedMember());
     createTH(monthSel);
+    
+    allItemArray=[];
     
   })
 }
@@ -232,7 +274,7 @@ function getWeekends(){ //color weekends
   var coff = $('#cutoff').val();
 
   
-  for(let x=1; x<maxDate.getDate(); x++){
+  for(let x=1; x<=maxDate.getDate(); x++){
     var newdt = new Date(getYear , getMonth-1, x);
       if(newdt.getDay() == 0 || newdt.getDay() == 6){
         weekend.push(x);
@@ -246,36 +288,72 @@ function getWeekends(){ //color weekends
   if(coff == "First Half"){
     for(let x=1; x<=15; x++){
     if(weekend.includes(x)){
-      thisString += `<td class='bg-secondary border text-center' >${x.toString().padStart(2,'0')}</td>`;
+      thisString += `<td class='bg-secondary border border-dark text-center' ></td>`;
     }
     else{
-      thisString += `<td class='border  text-center' >${x.toString().padStart(2,'0')}</td>`;
+      thisString += `<td class='border border-dark text-center '></td>`;
     }
     }
   }
   if(coff == "Second Half"){
     for(let x=16; x<=maxDate.getDate(); x++){
       if(weekend.includes(x)){
-        thisString += `<td class='bg-secondary border text-center'  >${x.toString().padStart(2,'0')}</td>`;
+        thisString += `<td class='bg-secondary border text-center'  ></td>`;
       }
       else{
-        thisString += `<td class='border text-center' >${x.toString().padStart(2,'0')}</td>`;
+        thisString += `<td class='border text-center'></td>`;
       }
       }
   }
-  thisString += `<td class='border' ></td>
-  <td class='border' ></td>
-  <td class='border' ></td>`;
+  thisString += `<td class='border border-dark vltotal text-center' ></td>
+  <td class='border border-dark sltotal text-center' ></td>
+  `;
   $('.fromHere').after(thisString);
   
 }
 
+function placeEntries(mgaentry){
+  
+mgaentry.forEach(iVal => {
+  
+  var empID = iVal.split('||')[0];
+  var leaveInfo=(iVal.split('||')[1]).split(',');
+  console.log(leaveInfo)
+  var vltot=0;
+  var sltot=0;
+  leaveInfo.forEach(xVal => {
+    var leavetype = xVal.split('_')[0];
+    var leaveday = parseInt(xVal.split('_')[1]);
+    var daytype = xVal.split('_')[2];
+    $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).removeClass("bg-secondary");
+    $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).addClass("bg-"+leavetype);
+    $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text("1");
+    if(daytype=="1"){
+      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(0.5);
+    }
+    switch(daytype){
+        case "0":
+          var vls = $($(`.fromHere[dataid = ${empID}]`).nextAll('.bg-vl'));
+          for(let x=0;x<vls.length;x++){
+            vltot+=parseFloat($(vls[x]).text());
+          }
+          break;
+        case "1":
+          var sls = $($(`.fromHere[dataid = ${empID}]`).nextAll('.bg-sl'));
+          for(let x=0;x<sls.length;x++){
+            sltot+=parseFloat($(sls[x]).text());
+          }
+          break;
+      }
+  });    
+  console.log(vltot);
+  console.log(sltot);
+  $($(`.fromHere[dataid = ${empID}]`).nextAll('.vltotal')).text(vltot);
+  $($(`.fromHere[dataid = ${empID}]`).nextAll('.sltotal')).text(sltot);
 
+});
 
-
-
-
-
+}
 
 
 
@@ -427,23 +505,21 @@ function chart2(){
   };
 
   const myChart1 = new Chart(document.getElementById('leaveT'), config1);
-
-  
 };
 
 function download(){
-  var imageLink = document.createElement('a');
-  var canvas = document.getElementById('myChart');
+  const imageLink = document.createElement('a');
+  const canvas = document.getElementById('myChart');
   imageLink.download = 'MonthlyReportChart.png';
   imageLink.href = canvas.toDataURL('image/png', 1);
 
   imageLink.click();
 }
  function download1(){
-  var imageLink = document.createElement('a');
-  var canvas = document.getElementById('leaveT');
-  imageLink.download = 'totalLeaveChart.png';
-  imageLink.href = canvas.toDataURL('image/png', 1);
+  const imageLink1 = document.createElement('a');
+  const canvas = document.getElementById('leaveT');
+  imageLink1.download = 'totalLeaveChart.png';
+  imageLink1.href = canvas.toDataURL('image/png', 1);
 
-  imageLink.click();
+  imageLink1.click();
 }  

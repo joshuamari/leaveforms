@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/w3-kawasaki.css" />
     <link rel="stylesheet" type="text/css" href="css/font-awesome.css" />
     <link rel="stylesheet" href="css/neoBootstrap.css" />
-    
+
     <link rel="stylesheet" href="css/leaveForm.css" />
     <link rel="stylesheet" href="css/boxicons.css" />
     <link
@@ -60,7 +60,7 @@
         <div
           class="left position-relative col-xl-7 col-md-12 col-sm-12 col-lg-12 p-0 aligns-items-center justify-content-center"
         >
-          <div class="left-wrapper m-lg-3  m-0">
+          <div class="left-wrapper m-lg-3 m-0">
             <div class="top-left col-12 px-3 py-3 shadow position-relative">
               <div class="mx-2 my-3">
                 <h3 class="m-0">My Remaining Leave Count</h3>
@@ -84,7 +84,15 @@
                     <div class="vl m-0">
                       <p class="text-center fw-bold mb-0 py-2 lbl1">
                         VACATION LEAVE
+                        <i
+                          class="bx bx-error fs-4 text-danger warn d-none"
+                          style="vertical-align: middle;"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title="You have exceeded your maximum leaves">
+                        </i>
                       </p>
+                      
                     </div>
                   </div>
 
@@ -95,8 +103,15 @@
                       </div>
                     </div>
                     <div class="sl m-0">
-                      <p class="text-center mb-0 fw-bold py-2 lbl2">
+                      <p class="text-center  mb-0 fw-bold py-2 lbl2">
                         SICK LEAVE
+                        <i
+                            class="bx bx-error fs-4 text-danger warn1 d-none"
+                            style="vertical-align: middle;"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="bottom"
+                            title="You have exceeded your maximum leaves">
+                        </i>
                       </p>
                     </div>
                   </div>
@@ -121,6 +136,13 @@
                             EMERGENCY LEAVE
                           </option>
                         </select>
+                          <i
+                            class="bx bx-error text-danger fs-4 warn2 d-none"
+                            style="vertical-align: bottom; align-self:center;"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="bottom"
+                            title="You have exceeded your maximum leaves">
+                          </i>
                       </div>
                       <!-- <p class=" text-center mx-auto fw-bold mt-2 lbl">REMAINING</p> -->
                     </div>
@@ -136,7 +158,7 @@
                 </div> -->
             </div>
 
-            <br/>
+            <br />
 
             <div class="bottom-left col-12 p-3 mb-3 try shadow">
               <div class="mx-2 my-3">
@@ -157,10 +179,15 @@
                           </option>
                         </select>
                       </th>
-                      <th >
+                      <th>
                         Date Filed
-                        <i class="bx bx-sort desc" id="orderByDate"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Sort date"></i>
+                        <i
+                          class="bx bx-sort desc"
+                          id="orderByDate"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="top"
+                          data-bs-title="Sort date"
+                        ></i>
                       </th>
                       <th>Duration</th>
                       <th>Date From</th>
@@ -181,7 +208,7 @@
         <div
           class="right col-xl-5 col-md-12 col-sm-12 col-lg-12 p-0 px-lg-3 mb-5 aligns-items-center justify-content-center"
         >
-          <div class="right-wrapper shadow m-xl-3   m-0">
+          <div class="right-wrapper shadow m-xl-3 m-0">
             <div class="right-title">
               <div class="text-center text-uppercase letter-spacing">
                 <h2 class="p-4">Leave Form</h2>
@@ -406,7 +433,6 @@
           </div>
         </div>
       </div>
-      
     </div>
   </body>
 </html>

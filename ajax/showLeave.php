@@ -49,6 +49,16 @@ if ($insertStmt->rowCount() > 0) {
         $todate = $rowShow['l_file'];
         $l_status = $rowShow['l_status'];
         $l_remarks = $rowShow['l_remarks'];
+
+        if($l_remarks==NULL){
+            $l_remarks = "Waiting for Confirmation";
+        }
+        else if($l_remarks==1){
+            $l_remarks = "Confirmed";
+        }
+        else{
+            $l_remarks .= "Cancelled: ".$l_remarks;
+        }
         $status ="";
 
 

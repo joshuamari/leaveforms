@@ -6603,6 +6603,9 @@ fieldset:disabled .btn {
   clear: both;
   content: "";
 }
+.border-secondary{
+  border-color: #000;
+}
 .text-teal{
   color: RGBA(0, 150, 128, var(--bs-bg-opacity, 1)) !important;
 }

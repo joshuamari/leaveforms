@@ -13,7 +13,7 @@ $remarks = $_REQUEST['remarks'];
 }
 $duration=0;
 $l_type="";
-$durationQ="SELECT l_duration,l_type,l_eid,l_remarks FROM leave_info WHERE l_id=:leaveID";
+$durationQ="SELECT l_duration,l_type,l_eid,l_remarks,l_lwop FROM leave_info WHERE l_id=:leaveID";
 $durationStmt=$conn->prepare($durationQ);
 $durationStmt->execute([":leaveID"=>$leaveID]);
 $durArr=$durationStmt->fetchAll();
@@ -23,6 +23,7 @@ foreach($durArr AS $lDetails){
     $l_type=$lDetails['l_type'];
     $l_eid=$lDetails['l_eid'];
     $l_remarks=$lDetails['l_remarks'];
+    $lwop=$lDetails['l_lwop'];
 }
 
 $clmn="";
@@ -35,6 +36,7 @@ switch($l_type){
         break;
     case "eleave":
         $clmn="lc_el";
+
         break;
     case "mleave":
         $clmn="lc_pml";
@@ -48,20 +50,18 @@ $leave_remainStmt=$conn->prepare($leave_remainQ);
 $leave_remainStmt->execute([":l_eid"=>$l_eid]);
 $leave_remain=$leave_remainStmt->fetchColumn();
 
-$lwopQ="SELECT lc_lwop FROM leave_confirmation WHERE lc_eid=:l_eid";
-$lwopStmt=$conn->prepare($lwopQ);
-$lwopStmt->execute([":l_eid"=>$l_eid]);
-$lwop=$lwopStmt->fetchColumn();
-
 $leaveCount=$leave_remain-$duration;
 $lwopCount=$lwop-$duration;
 $x=0;
 if($remarks==1){
     if($leaveCount<0){
         $x=$lwop+abs($leaveCount);
-        $updatelcQ="UPDATE leave_confirmation SET lc_lwop=:x,$clmn=0 WHERE lc_eid=:l_eid";
+        $updatelcQ="UPDATE leave_confirmation $clmn=0 WHERE lc_eid=:l_eid";
         $updatelcStmt=$conn->prepare($updatelcQ);
-        $updatelcStmt->execute([":x"=>$x,":l_eid"=>$l_eid]);
+        $updatelcStmt->execute([":l_eid"=>$l_eid]);
+        $updateliQ="UPDATE leave_info SET l_lwop=:x WHERE l_id=:leaveID";
+        $updateliStmt=$conn->prepare($updateliQ);
+        $updateliStmt->execute([":x"=>$x,":leaveID"=>$leaveID]);
     }
     else{
         $updatelcQ="UPDATE leave_confirmation SET $clmn=:leaveCount WHERE lc_eid=:l_eid";
@@ -73,21 +73,23 @@ else{
     if($l_remarks!=NULL){
         if($lwopCount<0){
             $x=$leave_remain+abs($lwopCount);
-            $updatelcQ="UPDATE leave_confirmation SET $clmn=:x,lc_lwop=0 WHERE lc_eid=:l_eid";
+            $updatelcQ="UPDATE leave_confirmation SET $clmn=:x WHERE lc_eid=:l_eid";
             $updatelcStmt=$conn->prepare($updatelcQ);
             $updatelcStmt->execute([":x"=>$x,":l_eid"=>$l_eid]);
+            $updateliQ="UPDATE leave_info SET l_lwop=0 WHERE l_id=:leaveID";
+            $updateliStmt=$conn->prepare($updateliQ);
+            $updateliStmt->execute([":leaveID"=>$leaveID]);
         }
         else{
-            $updatelcQ="UPDATE leave_confirmation SET lc_lwop=:lwopCount WHERE lc_eid=:l_eid";
-            $updatelcStmt=$conn->prepare($updatelcQ);
-            $updatelcStmt->execute([":l_eid"=>$l_eid,":lwopCount"=>$lwopCount]);
+            $updateliQ="UPDATE leave_info SET l_lwop=:lwopCount WHERE l_id=:leaveID";
+            $updateliStmt=$conn->prepare($updateliQ);
+            $updateliStmt->execute([":leaveID"=>$leaveID,":lwopCount"=>$lwopCount]);
         }
     }
 }
 #endregion
 
 #region main
-
 $confirmQ="UPDATE leave_info SET l_remarks=:remarks WHERE l_id=:leaveID";
 $confirmStmt=$conn->prepare($confirmQ);
 $confirmStmt->execute([":remarks"=>$remarks,":leaveID"=>$leaveID]);

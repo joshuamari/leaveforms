@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Leave Reports</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/w3-kawasaki.css" />
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css" />
+    <link rel="stylesheet" href="css/neoBootstrap.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/leaveReports.css" />
+    <link rel="stylesheet" href="css/boxicons.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.inview.min.js"></script>
+    <script src="js/neoBootstrap.js"></script>
+    <script src="js/popper.js"></script>
+    <script src="js/chart.js"></script>
+    <!--#region BUSTER CALL  -->
+    <script>
+      $.ajax({
+        url: "ajax/getVersion.php",
+        success: function (result) {
+          var script = document.createElement("script");
+          script.src = "js/leaveReports.js?version=" + result;
+          $("head").append(script);
+          console.log("version: " + result);
+        },
+      });
+    </script>
+    <!--#endregion -->
+  </head>
+
+  <body>
+    <div class="py-3">
+      <h1>Monthly Attendance Report</h1>
+    </div>
+    
+    <div class="py-5">
+      <table class="table " id="newTable">
+    </table>
+    </div>
+    
+
+    <script>
+        $(document).ready(function(){
+           var getTable = sessionStorage.getItem('fromReport');
+           $('#newTable').html(getTable);
+        });
+    </script>
+  </body>
+</html>
