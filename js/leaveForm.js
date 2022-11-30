@@ -291,6 +291,7 @@ if (isloadedLeaveForm != "load") {
     } else if (dbselLeave == "lwop") {
       leaveWOP();
     }
+    $(".warn2").addClass("d-none");
 
     console.log(dbselLeave);
 
@@ -423,11 +424,12 @@ function showLeave() {
 
 // count business days only
 function BusinessDate() {
-  var d1 = new Date($("#startDate").val());
-  var d2 = new Date($("#endDate").val());
-  var diff = getBusinessDatesCount(d1, d2);
-
-  $("#duration").val(diff);
+  if($("#startDate").val()=="wday"){
+    var d1 = new Date($("#startDate").val());
+    var d2 = new Date($("#endDate").val());
+    var diff = getBusinessDatesCount(d1, d2);
+    $("#duration").val(diff);
+  }
 }
 
 //panglagay sa table
@@ -468,13 +470,7 @@ function EmergencyLeave() {
         if (el > max) {
           start = +max; //15
           differ = el - start; //20
-          $(".lbl3").addClass("text-danger");
-          $(".lbl3")
-            .append(`<button class='btn ol-err px-1 py-0 fs-4'><i class='bx bx-error '>
-      </i> </button> `);
-          $(".ol").append(
-            `<span class=" text-danger  text-center  fw-bold mb-0 mt-2 justify-content-center"  role="alert"><p id="info2" class='bg-danger text-light rounded-1 fw-medium m-0'></p></span>  `
-          );
+          $(".warn2").removeClass("d-none");
 
           let progress = setInterval(() => {
             if (start < el) {
@@ -543,40 +539,39 @@ function MaternityLeave() {
     function (data) {
       ml = data;
 
-      if (ml > max) {
-        start = +max; //15
-        differ = ml - start; //20
-        $(".lbl3").addClass("text-danger");
-        $(".lbl3")
-          .append(`<button class='btn ol-err px-1 py-0 fs-4'><i class='bx bx-error '>
-      </i> </button> `);
-        $(".ol").append(
-          `<span class=" text-danger  text-center  fw-bold mb-0 mt-2 justify-content-center"  role="alert"><p id="info2" class='bg-danger text-light rounded-1 fw-medium m-0'></p></span>  `
-        );
+      if (ml == 0) {
+        // start = +max; //15
+        // differ = ml - start; //20
+        $(".warn2").removeClass("d-none");
+        progressCircular.style.background = `conic-gradient(#e60012 ${
+          secret * 24
+        }deg, #dc3545 0deg )`;
+    
+        value.textContent = "0";
+        // let progress = setInterval(() => {
+        //   if (start < ml) {
+        //     secret++;
+        //     progressEnd();
+        //   } else {
+        //     secret--;
+        //     progressEnd();
+        //   }
 
-        let progress = setInterval(() => {
-          if (start < ml) {
-            secret++;
-            progressEnd();
-          } else {
-            secret--;
-            progressEnd();
-          }
+        //   function progressEnd() {
+        //     value.textContent = `-${differ}`;
 
-          function progressEnd() {
-            value.textContent = `-${differ}`;
+        //     progressCircular.style.background = `conic-gradient(#e60012 ${
+        //       secret * 4
+        //     }deg, #e91e63 0deg )`;
 
-            progressCircular.style.background = `conic-gradient(#e60012 ${
-              secret * 4
-            }deg, #e91e63 0deg )`;
-
-            if (secret == differ) {
-              clearInterval(progress);
-              ml = "";
-            }
-          }
-        }, 50);
-      } else {
+        //     if (secret == differ) {
+        //       clearInterval(progress);
+        //       ml = "";
+        //     }
+        //   }
+        // }, 50);
+      } 
+      else {
         let progress = setInterval(() => {
           progressEnd();
 
@@ -621,39 +616,37 @@ function PaternityLeave() {
     function (data) {
       pl = data;
 
-      if (pl > max) {
-        start = +max; //15
-        differ = pl - start; //20
-        $(".lbl3").addClass("text-danger");
-        $(".lbl3")
-          .append(`<button class='btn ol-err px-1 py-0 fs-4'><i class='bx bx-error '>
-      </i> </button> `);
-        $(".ol").append(
-          `<span class=" text-danger  text-center  fw-bold mb-0 mt-2 justify-content-center"  role="alert"><p id="info2" class='bg-danger text-light rounded-1 fw-medium m-0'></p></span>  `
-        );
+      if (pl == 0) {
+        
+        $(".warn2").removeClass("d-none");
 
-        let progress = setInterval(() => {
-          if (start < pl) {
-            secret++;
-            progressEnd();
-          } else {
-            secret--;
-            progressEnd();
-          }
+        progressCircular.style.background = `conic-gradient(#e60012 ${
+          secret * 24
+        }deg, #dc3545 0deg )`;
+    
+        value.textContent = "0";
+        // let progress = setInterval(() => {
+        //   if (start < pl) {
+        //     secret++;
+        //     progressEnd();
+        //   } else {
+        //     secret--;
+        //     progressEnd();
+        //   }
 
-          function progressEnd() {
-            value.textContent = `-${differ}`;
+        //   function progressEnd() {
+        //     value.textContent = `-${differ}`;
 
-            progressCircular.style.background = `conic-gradient(#e60012 ${
-              secret * 40
-            }deg, #3f51b5 0deg )`;
+        //     progressCircular.style.background = `conic-gradient(#e60012 ${
+        //       secret * 40
+        //     }deg, #3f51b5 0deg )`;
 
-            if (secret == differ) {
-              clearInterval(progress);
-              pl = "";
-            }
-          }
-        }, 80);
+        //     if (secret == differ) {
+        //       clearInterval(progress);
+        //       pl = "";
+        //     }
+        //   }
+        // }, 80);
       } else {
         let progress = setInterval(() => {
           progressEnd();
@@ -699,42 +692,19 @@ function SickLeave() {
     },
     function (data) {
       booked = data;
-    }
-  );
-  if (booked > max) {
-    start = +max; //15
-    differ = booked - start; //20
-    $(".lbl2").addClass("text-danger");
-    $(".lbl2")
-      .append(`<button class='btn sl-err px-1 py-0 fs-4'><i class='bx bx-error '>
-      </i> </button> `);
-    $(".sl").append(
-      `<span class=" text-danger  text-center  fw-bold mb-0 mt-2 justify-content-center"  role="alert"><p id="info1" class='bg-danger text-light rounded-1 fw-medium m-0'></p></span>  `
-    );
+      
+    if(booked == 0){
+      $(".warn1").removeClass("d-none");
+       
 
-    let progress = setInterval(() => {
-      if (start < booked) {
-        secret++;
-        progressEnd();
-      } else {
-        secret--;
-        progressEnd();
-      }
+    progressCircular.style.background = `conic-gradient(#e60012 ${
+      secret * 24
+    }deg, #dc3545 0deg )`;
 
-      function progressEnd() {
-        value.textContent = `-${differ}`;
-
-        progressCircular.style.background = `conic-gradient(#e60012 ${
-          secret * 24
-        }deg, #009688 0deg )`;
-
-        if (secret == differ) {
-          clearInterval(progress);
-          booked = "";
-        }
-      }
-    }, 80);
-  } else {
+    value.textContent = "0";
+  }
+  
+  else {
     let progress = setInterval(() => {
       progressEnd();
 
@@ -753,6 +723,43 @@ function SickLeave() {
       }
     }, 80);
   }
+    }
+  );
+  // if (booked > max) {
+  //   start = +max; //15
+  //   differ = booked - start; //20
+  //   $(".lbl2").addClass("text-danger");
+  //   $(".lbl2")
+  //     .append(`<button class='btn sl-err px-1 py-0 fs-4'><i class='bx bx-error '>
+  //     </i> </button> `);
+  //   $(".sl").append(
+  //     `<span class=" text-danger  text-center  fw-bold mb-0 mt-2 justify-content-center"  role="alert"><p id="info1" class='bg-danger text-light rounded-1 fw-medium m-0'></p></span>  `
+  //   );
+
+  //   let progress = setInterval(() => {
+  //     if (start < booked) {
+  //       secret++;
+  //       progressEnd();
+  //     } else {
+  //       secret--;
+  //       progressEnd();
+  //     }
+
+  //     function progressEnd() {
+  //       value.textContent = `-${differ}`;
+
+  //       progressCircular.style.background = `conic-gradient(#e60012 ${
+  //         secret * 24
+  //       }deg, #009688 0deg )`;
+
+  //       if (secret == differ) {
+  //         clearInterval(progress);
+  //         booked = "";
+  //       }
+  //     }
+  //   }, 80);
+  // } 
+  
 }
 
 function VacLeave() {
@@ -773,35 +780,51 @@ function VacLeave() {
     },
     function (data) {
       taken = data;
-      if (taken < 0) {
+      if (taken == 0) {
+
+        $(".warn").removeClass("d-none");
+       
+        
+        
+        progressCircular.style.background = `conic-gradient(#e60012 ${
+          start * 24
+        }deg, #dc3545 0deg )`;
+      
+        value.textContent = "0";
+
+
         // start +=max;//15
         // differ = taken - start;//20
-        $(".lbl1").addClass("text-danger");
-        $(".lbl1").append(
-          ` <button class='btn vl-err px-1 py-0 fs-4'><i class='bx bx-error '></i> </button> `
-        );
-        $(".vl").append(
-          `<span class=" text-danger  text-center  fw-bold mb-0 mt-2 justify-content-center"  role="alert"><p id="info" class='bg-danger text-light rounded-1 fw-medium  m-0'></p></span>  `
-        );
+        // $(".lbl1").addClass("text-danger");
+        // $(".lbl1").append(
+        //   ` <button class='btn vl-err px-1 py-0 fs-4'><i class='bx bx-error '></i> </button> `
+        // );
+        // $(".vl").append(
+        //   `<span class=" text-danger  text-center  fw-bold mb-0 mt-2 justify-content-center"  role="alert"><p id="info" class='bg-danger text-light rounded-1 fw-medium  m-0'></p></span>  `
+        // );
 
-        let progress = setInterval(() => {
-          progressEnd();
+        // let progress = setInterval(() => {
+        //   progressEnd();
 
-          function progressEnd() {
-            value.textContent = `${start}`;
+        //   function progressEnd() {
+        //     value.textContent = `${start}`;
 
-            progressCircular.style.background = `conic-gradient(#e60012 ${
-              start * 24
-            }deg, #009688 0deg )`;
+        //     progressCircular.style.background = `conic-gradient(#e60012 ${
+        //       start * 24
+        //     }deg, #009688 0deg )`;
 
-            if (start == taken) {
-              clearInterval(progress);
-              taken = "";
-            }
-            start++;
-          }
-        }, 80);
-      } else {
+        //     if (start == taken) {
+        //       clearInterval(progress);
+        //       taken = "";
+        //     }
+        //     start++;
+        //   }
+        // }, 80);
+      } 
+      
+      
+      
+      else {
         let progress = setInterval(() => {
           progressEnd();
 

@@ -110,34 +110,29 @@
             >
           </li>
           <li class="breadcrumb-item active">Leave</li>
-          <li class="breadcrumb-item active" aria-current="page">
-            Reports
-          </li>
-          
+          <li class="breadcrumb-item active" aria-current="page">Reports</li>
         </ol>
       </div>
 
-      <div
-        class="position-relative mx-3 row "
-      >
+      <div class="position-relative mx-3 row">
         <div
           class="left position-relative col-lg-3 col-12 p-0 aligns-items-center justify-content-center"
         >
           <div class="left-wrapper shadow m-lg-3 m-0">
             <div class="">
-              <div class="right-title text-center text-uppercase letter-spacing p-lg-3 m-0 p-3 d-flex position-relative align-items-center ">
+              <div
+                class="right-title text-center text-uppercase letter-spacing p-lg-3 m-0 p-3 d-flex position-relative align-items-center"
+              >
                 <h4 class="me-auto p-2 m-0">Generate Report</h4>
               </div>
             </div>
             <div class="content row mt-3 pb-4 px-3">
-              <div class="col-12 ">
+              <div class="col-12">
                 <div class="col-12">
-                  <label for="mymonth" class="form-label col-auto"
-                    >Month</label
-                  >
+                  <label for="mymonth" class="form-label col-auto">Month</label>
                 </div>
                 <div class="input-group col-12">
-                  <input type="month" class="form-control" id="month"/>
+                  <input type="month" class="form-control" id="month" />
                 </div>
               </div>
 
@@ -149,11 +144,9 @@
                 </div>
                 <div class="col-12">
                   <select class="form-select" id="cutoff" required>
-                    
                     <option selected>First Half</option>
-                    <option >Second Half</option>
+                    <option>Second Half</option>
                   </select>
-                  
                 </div>
               </div>
 
@@ -168,22 +161,21 @@
                 <div class="input-group">
                   <select class="form-select" id="grp" required>
                     <option value="" disabled selected>Select Group</option>
-                    <option >SYS</option>
-                    <option >EE</option>
-                    <option >IT</option>
-                    <option >PIP</option>
+                    <option>SYS</option>
+                    <option>EE</option>
+                    <option>IT</option>
+                    <option>PIP</option>
                   </select>
                 </div>
               </div>
 
-              <div class="col-12 mt-3 overflow-auto" id="memberList" style="height:320px ;">
-                
-                   
-              </div>
-
               <div
-                class="col-12"
-              >
+                class="col-12 mt-3 overflow-auto"
+                id="memberList"
+                style="height: 320px"
+              ></div>
+
+              <div class="col-12">
                 <button
                   type="button"
                   class="mt-2 mt-md-4 mb-3 btn-app apply text-uppercase"
@@ -192,12 +184,10 @@
                   Select All
                 </button>
               </div>
-              <div
-                class=" col-12 "
-              >
+              <div class="col-12">
                 <button
                   type="button"
-                  class="mt-2  btn btn-outline-danger text-uppercase"
+                  class="mt-2 btn btn-outline-danger text-uppercase"
                   id="btn-reset"
                 >
                   Reset
@@ -205,53 +195,74 @@
               </div>
             </div>
           </div>
-          
         </div>
-        
-        <div class="right position-relative col-lg-9 col-12 p-0 my-3 my-lg-0  aligns-items-center justify-content-center">
 
-          <div class="right-wrapper shadow m-lg-3   m-0">
-            <div class="right-title text-center text-uppercase letter-spacing p-lg-3 m-0 p-3 d-flex position-relative align-items-center ">
-              <h4 class="me-auto p-2 m-0 table-title">Monthly Attendance Report</h4>
-              
-                <button class="btn btn-outline-light p-2 mx-1" id="btn-export" disabled>Export</button>
-                <button class="btn btn-outline-warning p-2 mx-1" id="btn-print" disabled>Print</button>
- 
+        <div
+          class="right position-relative col-lg-9 col-12 p-0 my-3 my-lg-0 aligns-items-center justify-content-center"
+        >
+          <div class="right-wrapper shadow m-lg-3 m-0">
+            <div
+              class="right-title text-center text-uppercase letter-spacing p-lg-3 m-0 p-3 d-flex position-relative align-items-center"
+            >
+              <h4 class="me-auto p-2 m-0 table-title">
+                Monthly Attendance Report
+              </h4>
+
+              <button
+                class="btn btn-outline-light p-2 mx-1"
+                id="btn-export"
+                disabled
+              >
+                Export
+              </button>
+              <button
+                class="btn btn-outline-warning p-2 mx-1"
+                id="btn-print"
+                disabled
+              >
+                Print
+              </button>
             </div>
 
-            <div class="graphBox d-none  pb-md-4 pb-2 mx-0 px-lg-4 px-md-3">
-            
+            <div class="graphBox d-none pb-md-4 pb-2 mx-0 px-lg-4 px-md-3">
               <div class="box pb-3">
-                  <canvas id="leaveT" ></canvas>
-                  <div class="d-flex justify-content-end">
-                    <button type="button" class="btn btn-sm btn-outline-info " id="totalLeaveChart">Download as image</button>
-                  </div>  
+                <canvas id="leaveT"></canvas>
+                <div class="d-flex justify-content-end">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-info"
+                    id="totalLeaveChart"
+                  >
+                    Download as image
+                  </button>
+                </div>
               </div>
               <div class="box pb-3">
-                  <canvas id="myChart" ></canvas>
-                  <div class="d-flex justify-content-end">
-                       <button type="button" class="btn btn-sm btn-outline-info" id="monthlyReportChart">Download as image</button>
-                  </div>
+                <canvas id="myChart"></canvas>
+                <div class="d-flex justify-content-end">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-info"
+                    id="monthlyReportChart"
+                  >
+                    Download as image
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div class="pb-md-5 pb-3 m-0 px-lg-4 px-md-3 ">
-              <div class="overflow-auto cal-wrapper border border-warning px-4 py-2 d-none">
-              <table class="table mainTable ">
-              <thead>
-                <tr id="trTop">
-
-                </tr>
-              </thead>
-              <tbody id="content">
-
-              </tbody>
-            </table>
+            <div class="pb-md-5 pb-3 m-0 px-lg-4 px-md-3">
+              <div
+                class="overflow-auto cal-wrapper border border-warning px-4 py-2 d-none"
+              >
+                <table class="table " id="mainTable">
+                  <thead>
+                    <tr id="trTop"></tr>
+                  </thead>
+                  <tbody id="content"></tbody>
+                </table>
+              </div>
             </div>
-            </div>
-            
-            
-
           </div>
         </div>
       </div>

@@ -186,7 +186,7 @@ function checkConfirmationNotif() { //confirmation yung super approve na!
   var top = "2";
   var eNum = empDetails["empNum"];
   $.post(
-    "ajax/countDashboard.php",
+    "ajax/leaveConfirmCount.php",
     {
       top: top,
       eNum: eNum,
