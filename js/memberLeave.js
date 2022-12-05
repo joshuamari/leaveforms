@@ -82,7 +82,7 @@ $(document).on('click', '#btn-apply', function () {
     var reason = $('#reason').val();
     var fPath = $("#fileUpload")[0].files[0];
     var selSvId = empDetails['empNum'];
-    var remain = $('#remaining').val();
+
 
 
 
@@ -157,12 +157,7 @@ $(document).on('click', '#btn-apply', function () {
           errorCheck++;
         }
       }
-      if (remain == '0'){
-        $('#p1').text("You have no remaining leave, please select other type.");
-        $("#remaining").addClass(".border border-danger");
-        $("#selectLeave").addClass(".border border-danger");
-        errorCheck++;
-      }
+      
 
 
       var fd = new FormData();
@@ -229,29 +224,30 @@ $(document).on('click', '#btn-clear', function () {
 
     if (selectedLeave == "vleave") {
         counter = 2;
-        remainingVL();
-        $("#fileUpload").hide();
-      }if (selectedLeave == "lwop") {
-        counter = 6;
-        $('#remaining').val("-");
+        // remainingVL();
         $("#fileUpload").hide();
       }
+    //   if (selectedLeave == "lwop") {
+    //     counter = 6;
+    //     $('#remaining').val("-");
+    //     $("#fileUpload").hide();
+    //   }
       if (selectedLeave == 'sleave'){
         counter= 1;
-        remainingSL();
+        // remainingSL();
         $("#fileUpload").show();
       }if (selectedLeave == 'mleave'){
         counter = 4;
-        remainingML();
+        // remainingML();
         $("#fileUpload").show();
       }if (selectedLeave == 'pleave'){
         counter = 5;
-        remainingPL();
+        // remainingPL();
         $("#fileUpload").show();
       }
       if (selectedLeave == 'eleave'){
         counter = 3;
-        remainingEL();
+        // remainingEL();
         $("#fileUpload").show();
       }
       

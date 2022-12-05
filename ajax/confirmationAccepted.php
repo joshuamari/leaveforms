@@ -56,7 +56,8 @@ $x=0;
 if($remarks==1){
     if($leaveCount<0){
         $x=$lwop+abs($leaveCount);
-        $updatelcQ="UPDATE leave_confirmation $clmn=0 WHERE lc_eid=:l_eid";
+        $updatelcQ="UPDATE leave_confirmation SET $clmn=0 WHERE lc_eid=:l_eid";
+        
         $updatelcStmt=$conn->prepare($updatelcQ);
         $updatelcStmt->execute([":l_eid"=>$l_eid]);
         $updateliQ="UPDATE leave_info SET l_lwop=:x WHERE l_id=:leaveID";

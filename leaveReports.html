@@ -19,6 +19,7 @@
     <script src="js/neoBootstrap.js"></script>
     <script src="js/popper.js"></script>
     <script src="js/chart.js"></script>
+    <script src="js/jquery.table2excel.js"></script>
     <!--#region BUSTER CALL  -->
     <script>
       $.ajax({
@@ -224,8 +225,8 @@
               </button>
             </div>
 
-            <div class="graphBox d-none pb-md-4 pb-2 mx-0 px-lg-4 px-md-3">
-              <div class="box pb-3">
+            <div class="graphBox  d-none pb-md-4 pb-2 mx-0 px-lg-4 px-md-3">
+              <!-- <div class="box pb-3">
                 <canvas id="leaveT"></canvas>
                 <div class="d-flex justify-content-end">
                   <button
@@ -236,8 +237,8 @@
                     Download as image
                   </button>
                 </div>
-              </div>
-              <div class="box pb-3">
+              </div> -->
+              <div class="box mx-auto pb-3">
                 <canvas id="myChart"></canvas>
                 <div class="d-flex justify-content-end">
                   <button
@@ -257,7 +258,10 @@
               >
                 <table class="table " id="mainTable">
                   <thead>
-                    <tr id="trTop"></tr>
+                    <tr id="trTop">
+                      <th id="etoItem">Members</th>
+                    </tr>
+                    
                   </thead>
                   <tbody id="content"></tbody>
                 </table>
