@@ -2,6 +2,8 @@ var allItemArray=[];
 var dates;
 var memberarr= [];
 var maxDate;
+var firstCO= [];
+var lastCO=[];
 const hatdog = ['55_sl_02_0', '55_vl_05_1','55_vl_04_0'];
 const hdog = ['55||sl_02_0,vl_05_1,vl_04_0'];//pag isang tao lang
 const hdg = ['55||sl_02_0,vl_05_1,vl_04_0','243||vl_02_0'];//pag multiple
@@ -38,7 +40,7 @@ $(document).ready(function () {
   createTH($('#month').val());
   noDisplay();
   chart();
-  chart2();
+  // chart2();
   
   
 });
@@ -101,7 +103,10 @@ if (isloadedLeaveReports != "load") {
   });
 
   $(document).on('click', '#btn-export', function(){
-    
+    $('#mainTable').table2excel({
+      name: `${$('#grp').val()} Summary`,
+      filename: `${$('#grp').val()}_${$('#cutoff').val()}_${$('#month').val()} Summary`
+    })
   });
 
   $(document).on('click', '#btn-print', function(){        
@@ -111,8 +116,6 @@ if (isloadedLeaveReports != "load") {
 
     sessionStorage.setItem("fromReport", getTable);
 
-    $($('#fromHereAdd').nextAll()).remove();
-    $('#fromHereAdd').remove();
     window.open('./printReport.html');
   
   });
@@ -157,9 +160,9 @@ function showTable(){
 }
 
 function createTH(iVal){//thead
-  $("#trTop").empty();
+
   var cutoff = $('#cutoff').val();
-  var addString = "<th id='etoItem'>Employee</th>";
+  var addString ;
   var dVal = iVal.split('-');
   dVal[1]--;
   maxDate = new Date(dVal[0],(dVal[1]+1),0);
@@ -168,11 +171,13 @@ function createTH(iVal){//thead
   if(cutoff == "First Half"){
     for(let x = 1 ; x<= 15 ; x++){
       addString += `<th class="text-center">${x.toString().padStart(2,'0')}</th>`;
+      firstCO.push(x);
     }
   }
   if(cutoff == "Second Half"){
     for(let x = 16 ; x<=maxDate.getDate() ; x++){
       addString += `<th class="text-center">${x.toString().padStart(2,'0')}</th>`; 
+      lastCO.push(x);
     }
   }
 
@@ -196,7 +201,7 @@ function tablecont(iVal){//content / tbody
     var addString = `<tr><td class="fromHere border border-dark" dataid="${dataIDArr[x]}">${memArr[x]}</td></tr>`;
      $('#content').append(addString);
   }
-
+ 
   getWeekends();
   placeEntries(hdg);
 }
@@ -298,10 +303,10 @@ function getWeekends(){ //color weekends
   if(coff == "Second Half"){
     for(let x=16; x<=maxDate.getDate(); x++){
       if(weekend.includes(x)){
-        thisString += `<td class='bg-secondary border text-center'  ></td>`;
+        thisString += `<td class='bg-secondary border border-dark text-center'  ></td>`;
       }
       else{
-        thisString += `<td class='border text-center'></td>`;
+        thisString += `<td class='border border-dark text-center'></td>`;
       }
       }
   }
@@ -442,7 +447,7 @@ function chart(){
     data,
     options: {
       parsing: {
-        xAxisKey: 'day',
+        xAxisKey: $('#etoItem').nextAll(),
       },
       scales: {
         y: {

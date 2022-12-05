@@ -71,6 +71,13 @@ $(document).ready(function () {
 
 });
 
+var tooltipTriggerList = [].slice.call(
+  document.querySelectorAll('[data-bs-toggle="tooltip"]')
+);
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+  return new bootstrap.Tooltip(tooltipTriggerEl);
+});
+
 var isloadedKdtForm = isloadedKdtForm || "test";
 if(isloadedKdtForm!="load"){
 
@@ -158,6 +165,40 @@ $(document).on('click', '.submenu-link', function(){
   }
 })
 
+$(document).on("click", "#orderByDate", function() {
+  $(this).toggleClass("desc");
+  console.log("clicked");
+  showHomeData();
+});
+$(document).on("search", "#searchbar", function () {
+  showHomeData();
+});
+$(document).on("keyup", "#searchbar", function () {
+  showHomeData();
+});
+$(document).on("keypress", "#homesearchbar", function (e) {
+  //searchbox validation
+  var key = e.keyCode;
+
+  if (
+    !(
+      (key >= 65 && key <= 90) || //uppercase letters
+      (key >= 97 && key <= 122)
+    ) && //lowercase letters
+    key != 8 &&
+    key != 32 &&
+    key != 46
+  ) {
+    //backspace, space, period
+    e.preventDefault();
+  }
+  //one decimal only
+  if (e.which == 46) {
+    if ($(this).val().indexOf(".") != -1) {
+      return false;
+    }
+  }
+});
 }
 isloadedKdtForm="load";
 
@@ -258,3 +299,26 @@ function ifSmallScreen(){
   }
 }
 
+function showHomeData(){//bodehhhhhhhhhhhhh
+  var search = $("#homesearchbar").val();
+  var eNum = empDetails["empNum"];
+  if ($("#orderByDate").hasClass("desc")) {
+    sort = 0;
+  } else {
+    sort = 1;
+  }
+
+  $.post(
+    "ajax/myReqForms.php",
+    {
+      sort: sort,
+      eNum: eNum,
+      search: search,
+    },
+    function (data) {
+      $(".home-body").html(data);
+      
+    }
+  );
+
+}

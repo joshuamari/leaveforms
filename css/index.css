@@ -588,10 +588,12 @@ max-height: 650px;
     white-space: nowrap;
     vertical-align: middle;
 }
-.leaveApp-body tr td{
+.leaveApp-body tr td,
+.home-body tr td{
    
     vertical-align: middle;
 }
+
 
 .left-title,
 .right-title {
@@ -856,7 +858,8 @@ max-height: 650px;
     vertical-align: middle; 
 }
 
-.table-wrapper-count .tbl-cont .leaveApp-body tr td{
+.table-wrapper-count .tbl-cont .leaveApp-body tr td,
+.home-body tr td{
     font-size: large; 
    
     vertical-align: middle;
