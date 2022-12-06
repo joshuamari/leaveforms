@@ -95,16 +95,27 @@
 
     <div class="modal fade" id="attachment"  data-bs-backdrop="static"  data-bs-keyboard="false"
      aria-labelledby="attachmentModal" aria-hidden="true" tabindex="1">
-        <div class="modal-dialog modal-dialog-centered modal-dialog modal-xl ">
+        <div class="modal-dialog modal-dialog-centered modal-dialog modal-lg .modal-fullscreen-md-down ">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" >Attachment</h5>
                 </div>
-                <div class="modal-body d-flex align-items-center justify-content-center">
-                    <img src="##" class="w-100 h-100" id="loaded-attachment" style="max-height:80%;max-width:80%;">
+                <div class="modal-bodyalign-items-center justify-content-center p-0">
+                    
+                    
+                    <button type="button" class="btn position-absolute m-1 m-lg-3 d-none" id="btnPrv">
+                        <i class='bx bx-chevron-left ' ></i>
+                       </button>
+                    <img src="##" class="w-100 h-100 " id="loaded-attachment" >
+
+                    <button type="button" class="btn position-absolute m-1 m-lg-3 d-none" id="btnNxt">
+                     <i class='bx bx-chevron-right ' ></i>
+                    </button> 
+                   
+                    
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" id="backToview" >Back</button>
+                    <button type="button" class="btn btn-secondary " id="backToview" >Back</button>
                </div>
             </div>
         </div>

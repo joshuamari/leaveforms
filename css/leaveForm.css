@@ -119,8 +119,10 @@ font-weight: bold;
     height: 100%;
 }
 .right {
-height: 100%;
-padding: 0px;
+
+height: 100%;
+
+padding: 0px;
 }
 
 .right-title{
@@ -200,13 +202,21 @@ font-weight: bold;
 #appliedModal .modal-header{
     background: #009688;
     color: #fff;
-   
+}
+
+#statusModal .modal-header {
+    background: #009688;
+    color: #fff;
 }
 
 .txt{
     color: #009688; 
     font-weight: 700;
- }
+}
+
+.badge{
+    cursor: pointer;
+}
 
 
 @media screen and (max-width: 575px) {

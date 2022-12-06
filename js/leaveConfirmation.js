@@ -1,3 +1,8 @@
+var card1;
+var idGlobal;
+var stat;
+var id_attachment;
+
 $(document).ready(function () {
   $.ajax({
     url: "Includes/checkLogin.php",
@@ -19,6 +24,9 @@ $(document).ready(function () {
         );
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
+
+        card1 ="pending";
+        $(".pending").addClass("active");
         leaveConfirmCount();
         getData();
         
@@ -52,10 +60,7 @@ if (isloadedLeaveConfirm != "load") {
     );
     });
 
-    var card;
-    var idGlobal;
-    var stat;
-    var id_attachment;
+
     $(document).on("click", ".accept-btn", function () {
         idGlobal = $(this).attr("data-sid");
     });
@@ -150,7 +155,7 @@ if (isloadedLeaveConfirm != "load") {
         $('.accepted').removeClass('active');
         $('.rejected').removeClass('active');
         $('.all').removeClass('active');
-        card = 'pending';
+        card1 = 'pending';
     
         getData();
     });
@@ -160,7 +165,7 @@ if (isloadedLeaveConfirm != "load") {
         $('.accepted').addClass('active');
         $('.rejected').removeClass('active');
         $('.all').removeClass('active');
-        card = 'accepted';
+        card1 = 'accepted';
       
         getData();   
     });
@@ -170,7 +175,7 @@ if (isloadedLeaveConfirm != "load") {
         $('.accepted').removeClass('active');
         $('.rejected').addClass('active');
         $('.all').removeClass('active');
-        card = 'rejected';
+        card1 = 'rejected';
       
         getData();
     
@@ -182,7 +187,7 @@ if (isloadedLeaveConfirm != "load") {
         $('.accepted').removeClass('active');
         $('.rejected').removeClass('active');
         $('.all').addClass('active');
-        card = 'all';
+        card1 = 'all';
         getData();
     });
 
@@ -256,11 +261,11 @@ function getData() {
       sort: sort,
       eNum: eNum,
       search: search,
-      card: card
+      card: card1
     },
     function (data) {
       $(".leaveApp-body").html(data);
-      card='';
+      
     }
   );
   

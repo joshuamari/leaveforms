@@ -35,6 +35,73 @@
   </head>
 
   <body>
+    <!--modaaaaaaaaaal start-->
+    <div
+      class="modal fade"
+      id="statusModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="statusModalLabel">Leave Status</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div
+            class="modal-body position-relative p-0 d-flex align-items-center justify-content-center"
+          >
+            <div
+              class="px-4 py-3 position-relative"
+              style="display: inline-flex; gap: 20px"
+            >
+              <div
+                class="bg-success d-flex justify-content-center align-items-center"
+                style="height: 75px; width: 75px; border-radius: 50%"
+              >
+                <p class="m-0">468</p>
+              </div>
+              <div
+                class="border border-warning d-flex justify-content-center align-items-center"
+                style="height: 75px; width: 75px; border-radius: 50%"
+              >
+                <p class="m-0"></p>
+              </div>
+              <div
+                class="bg-danger d-flex justify-content-center align-items-center"
+                style="height: 75px; width: 75px; border-radius: 50%"
+              >
+                <p class="m-0">469</p>
+              </div>
+              <div
+                class="border border-warning d-flex justify-content-center align-items-center"
+                style="height: 75px; width: 75px; border-radius: 50%"
+              >
+                <p class="m-0"></p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="closeview"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--modaaaaaaaaaal end-->
+
     <div class="home-content-lform pb-5 position-relative">
       <div class="breadcrumbar text-start p-2">
         <h5 class="page-title pt-3">Leave Form</h5>
@@ -86,13 +153,13 @@
                         VACATION LEAVE
                         <i
                           class="bx bx-error fs-4 text-danger warn d-none"
-                          style="vertical-align: middle;"
+                          style="vertical-align: middle"
                           data-bs-toggle="tooltip"
                           data-bs-placement="bottom"
-                          title="You have no remaining leave">
+                          title="You have no remaining leave"
+                        >
                         </i>
                       </p>
-                      
                     </div>
                   </div>
 
@@ -103,14 +170,15 @@
                       </div>
                     </div>
                     <div class="sl m-0">
-                      <p class="text-center  mb-0 fw-bold py-2 lbl2">
+                      <p class="text-center mb-0 fw-bold py-2 lbl2">
                         SICK LEAVE
                         <i
-                            class="bx bx-error fs-4 text-danger warn1 d-none"
-                            style="vertical-align: middle;"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="bottom"
-                            title="You have no remaining leave">
+                          class="bx bx-error fs-4 text-danger warn1 d-none"
+                          style="vertical-align: middle"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title="You have no remaining leave"
+                        >
                         </i>
                       </p>
                     </div>
@@ -136,13 +204,14 @@
                             EMERGENCY LEAVE
                           </option>
                         </select>
-                          <i
-                            class="bx bx-error text-danger fs-4 warn2 d-none"
-                            style="vertical-align: bottom; align-self:center;"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="bottom"
-                            title="You have no remaining leave">
-                          </i>
+                        <i
+                          class="bx bx-error text-danger fs-4 warn2 d-none"
+                          style="vertical-align: bottom; align-self: center"
+                          data-bs-toggle="tooltip"
+                          data-bs-placement="bottom"
+                          title="You have no remaining leave"
+                        >
+                        </i>
                       </div>
                       <!-- <p class=" text-center mx-auto fw-bold mt-2 lbl">REMAINING</p> -->
                     </div>
