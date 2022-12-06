@@ -323,6 +323,9 @@ if (isloadedLeaveForm != "load") {
     .on("mouseleave", ".ol-err", function () {
       $("#info2").text("");
     });
+  $(document).on('click','.badge',function(){
+    $('#statusModal').modal('show');
+  })
 
   var getBusinessDatesCount = (startDate, endDate) => {
     let count = 0;

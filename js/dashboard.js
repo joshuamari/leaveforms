@@ -1,3 +1,8 @@
+var card;
+var idGlobal;
+var stat;
+var id_attachment;
+
 $(document).ready(function () {
   $.ajax({
     url: "Includes/checkLogin.php",
@@ -20,10 +25,14 @@ $(document).ready(function () {
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
 
+        card ="pending";
+        $(".pending").addClass("active");
         getData();
         leaveToday();
         countDashboard();
         adminCheck();
+        
+       
       }
     },
   });
@@ -58,10 +67,7 @@ if (isloaded != "load") {
       }
     );
   });
-  var card;
-  var idGlobal;
-  var stat;
-  var id_attachment;
+
   $(document).on("click", ".accept-btn", function () {
     stat = "1";
 
@@ -159,6 +165,25 @@ if (isloaded != "load") {
     getData();
   });
 
+  // $(document).on("click", "#view-attachment", function () {
+
+  //   $("#attachment").modal("show");
+  //   $("#viewModal").modal("hide");
+
+  //   var getBody = $(this).parents()[2];
+  //   id_attachment = $(getBody).attr("data-sid");
+
+  //   $.post(
+  //     "ajax/viewAttachment.php",
+  //     {
+  //       sid: id_attachment,
+  //     },
+  //     function (data) {
+  //       $("#loaded-attachment").attr("src", data);
+  //     }
+  //   );
+  // });
+
   $(document).on("click", "#view-attachment", function () {
 
     $("#attachment").modal("show");
@@ -173,7 +198,55 @@ if (isloaded != "load") {
         sid: id_attachment,
       },
       function (data) {
-        $("#loaded-attachment").attr("src", data);
+        console.log(data);
+        samArr = ['Uploads/488/asim.png', 'Uploads/488/image_DA.png'];
+        dlength = samArr.length;
+        
+          
+          for(var i=0; i<dlength; i++){
+            $("#btnPrv").prop('disabled', false); 
+            $("#btnNxt").prop('disabled', false);
+            if(dlength > 1){
+              $("#btnPrv").removeClass("d-none");
+              $("#btnNxt").removeClass("d-none");
+              var imgidx = i;
+              var next = imgidx++;
+              var prev = imgidx--;
+
+              $("#loaded-attachment").attr("src", samArr[0]);
+              $("#btnPrv").prop('disabled', true);
+
+              btnPrv.addEventListener("click", () => {
+                $("#loaded-attachment").attr("src", samArr[prev]);
+                if(prev < dlength){
+                  $("#btnPrv").prop('disabled', true);
+                  $("#btnNxt").prop('disabled', false);
+                }
+                prev--;
+                next = prev+2;
+              });
+            btnNxt.addEventListener("click", () => {
+              $("#loaded-attachment").attr("src", samArr[next]);
+              if(next = dlength){
+                $("#btnNxt").prop('disabled', true);
+                $("#btnPrv").prop('disabled', false); 
+              }
+              next++;
+              prev = next-2;
+
+            });
+
+
+            //  
+            }
+            if(dlength==1){
+              $("#loaded-attachment").attr("src", samArr[0]);
+              $("#btnPrv").addClass("d-none");
+              $("#btnNxt").addClass("d-none");
+            }
+          }
+        
+        
       }
     );
   });
@@ -260,7 +333,7 @@ function getData() {
     },
     function (data) {
       $(".leaveApp-body").html(data);
-      card='';
+      
     }
   );
 }
