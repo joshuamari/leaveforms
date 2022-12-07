@@ -1,0 +1,99 @@
+<?php
+#region require Database Connetions
+require_once '../Includes/formsdb.php';
+require_once '../Includes/dbconnectkdtph.php';
+#endregion
+
+#region initialize variables
+$firstDay=date("Y-m-01");
+$lastDay=date("Y-m-16");
+$ymSel=$firstDay;
+if(isset($_REQUEST['ymSel'])){
+    $ymSel=$_REQUEST['ymSel'];
+}
+$firstDay=date("Y-m-01",strtotime($ymSel));
+$lastDay=date("Y-m-16",strtotime($ymSel));
+$cutOff="First Half";
+$dateCompare="l_edate >= '$firstDay' AND l_sdate<'$lastDay'";
+if(isset($_REQUEST['cutOff'])){
+    $cutOff=$_REQUEST['cutOff'];
+}
+if($cutOff=="Second Half"){
+    $lastDay=date('Y-m-d',strtotime($firstDay.'+ 1 month'));
+    $firstDay=date("Y-m-16",strtotime($ymSel));
+    $dateCompare="l_edate >= '$firstDay' AND l_sdate<'$lastDay'";
+}
+
+$memSel=array();
+if(isset($_REQUEST['memSel'])){
+    $memSel=$_REQUEST['memSel'];
+}
+$dataArray=array();
+//const hdg = ['55||sl_02_0,vl_05_1,vl_04_0','243||vl_02_0'];
+#endregion
+
+#region Query
+foreach($memSel AS $mems){
+    $daItem="$mems||";
+    $dateLeave=array();
+    $leaveQuery="SELECT * FROM leave_info WHERE l_eid=:mems AND $dateCompare ORDER BY l_sdate";
+    $leaveStatement=$conn->prepare($leaveQuery);
+    $leaveStatement->execute([":mems"=>$mems]);
+    $memLArr=$leaveStatement->fetchAll();
+    foreach($memLArr AS $memLeaves){
+        $lDayType=$memLeaves['l_dtype'];
+        $lType=$memLeaves['l_type'];
+        $lDuration=$memLeaves['l_duration'];
+        $lStartDate=$memLeaves['l_sdate'];
+        $lEndDate=$memLeaves['l_edate'];
+        if($lDuration>1){
+            while(strtotime($lStartDate)<=strtotime($lEndDate)){
+                if(!in_array($lStartDate,$dateLeave) && isWorkDay($lStartDate) && (strtotime($lastDay)>strtotime($lStartDate))){
+                    array_push($dateLeave,$lStartDate);
+                    $dday=date("d",strtotime($lStartDate));
+                    $daItem.=$lType."_".$dday."_".$lDayType.",";
+                }
+                $lStartDate=date("Y-m-d",strtotime($lStartDate."+ 1 day"));
+            }
+        }
+        else{
+            if(!in_array($lStartDate,$dateLeave) && isWorkDay($lStartDate)){
+                array_push($dateLeave,$lStartDate);
+                $dday=date("d",strtotime($lStartDate));
+                $daItem.=$lType."_".$dday."_".$lDayType.",";
+            }
+        }
+    }
+    $daItem=rtrim($daItem, ',');
+    array_push($dataArray,$daItem);
+}
+#endregion
+
+#region Functions
+function isWorkDay($selDate){
+    GLOBAL $connkdt;
+    $isWorkday=TRUE;
+    $selDate=date("Y-m-d");
+    if(isset($_REQUEST['selDate'])){
+        $selDate=$_REQUEST['selDate'];
+    }
+    if(date('N', strtotime($selDate)) >= 6){
+        $isWorkday=FALSE;
+    }
+    $workDayQ="SELECT fldHolidayType FROM kdtholiday WHERE fldDate=:selDate";
+    $workDayStmt=$connkdt->prepare($workDayQ);
+    $workDayStmt->execute([":selDate"=>$selDate]);
+    $workDayType=$workDayStmt->fetchColumn();
+    if($workDayStmt->rowCount()>0){
+        if($workDayType!="2"){
+            $isWorkday=FALSE;
+        }
+        else{
+            $isWorkday=TRUE;
+        }
+    }
+    return $isWorkday;
+}
+#endregion
+echo json_encode($dataArray);
+?>

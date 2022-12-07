@@ -67,15 +67,11 @@ if (isloadedLeaveReports != "load") {
   });
 
   $(document).on('click','.member', function(){
-    var month = $('#month').val();
     $(this).toggleClass('btn-kdtteal btn-secondary');
     $('.cal-wrapper').removeClass('d-none');
     $('#noText').remove();
     getSelectedMember();
     showTable();
-    
-    
-    
   });
 
   $(document).on('click','#btn-selall', function(){
@@ -155,8 +151,7 @@ function getGroups(){ //get groups for dropdown
 
 function showTable(){
   createTH($('#month').val());
-  tablecont(getSelectedMember());
-
+  tablecont();
 }
 
 function createTH(iVal){//thead
@@ -185,7 +180,7 @@ function createTH(iVal){//thead
   $("#trTop").append(addString);
 }
 
-function tablecont(iVal){//content / tbody
+function tablecont(){//content / tbody
   var dataIDArr = []; //dito lalagay yung mga dataid
   var memArr = []; //dito lalagay yung mga pangalan ng nakaselect
   var getMem = Object.values($('.member.btn-kdtteal')); //yung Object.values para maging "ARRAY" ang "Collection" kasi bawal foreach ang collection.
@@ -194,16 +189,31 @@ function tablecont(iVal){//content / tbody
   dataIDArr.push($(element).attr("dataid"));
   memArr.push($(element).text());
   });
-
+  var coff = $('#cutoff').val();
+  var month = $('#month').val();
   $('#content').empty();
 
   for(let x=0; x<memArr.length; x++){
     var addString = `<tr><td class="fromHere border border-dark" dataid="${dataIDArr[x]}">${memArr[x]}</td></tr>`;
      $('#content').append(addString);
   }
- 
-  getWeekends();
-  placeEntries(hdg);
+  var dataArray=[];
+  // ajax dito
+  $.post("ajax/getReportData.php",
+  {
+    ymSel:month,
+    cutOff:coff,
+    memSel:dataIDArr
+  },
+    function (data) {
+      console.log(data)
+      dataArray=$.parseJSON(data);
+      console.log(dataArray)
+      getWeekends();
+      placeEntries(dataArray);
+    }
+  );
+  // placeEntries(hdg);
 }
 
 
@@ -241,34 +251,6 @@ function noDisplay(){//no display duh
     style="height:650px; border-radius:20px;">
     <h1 class='bg-kdtteal p-4' style='border-radius:20px;'>Select Member</h1></div>`);
 }
-
-
-function getEntries(){//show body???????
-  var monthSel = $('#month').val();
-  var grpSel = $('#grp').val();
-  var cutoff = $('#cutoff').val();
-
-  $.post("ajax/showReportData.php",
-  {
-    selGroup: grpSel,
-    selMonth: monthSel,
-    selCut: cutoff,
-    selMember: dataIDArr,
-    
-  }, function(data){
-    allItemArray=JSON.parse(data);
-    
-    placeEntries(allItemArray);
-    
-    
-    tablecont(getSelectedMember());
-    createTH(monthSel);
-    
-    allItemArray=[];
-    
-  })
-}
-
 
 function getWeekends(){ //color weekends
   var weekend = [];
@@ -318,43 +300,59 @@ function getWeekends(){ //color weekends
 }
 
 function placeEntries(mgaentry){
-  
+  var coff = $('#cutoff').val();
 mgaentry.forEach(iVal => {
   
   var empID = iVal.split('||')[0];
   var leaveInfo=(iVal.split('||')[1]).split(',');
-  console.log(leaveInfo)
   var vltot=0;
   var sltot=0;
-  leaveInfo.forEach(xVal => {
-    var leavetype = xVal.split('_')[0];
-    var leaveday = parseInt(xVal.split('_')[1]);
-    var daytype = xVal.split('_')[2];
-    $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).removeClass("bg-secondary");
-    $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).addClass("bg-"+leavetype);
-    $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text("1");
-    if(daytype=="1"){
-      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(0.5);
-    }
-    switch(daytype){
-        case "0":
-          var vls = $($(`.fromHere[dataid = ${empID}]`).nextAll('.bg-vl'));
-          for(let x=0;x<vls.length;x++){
-            vltot+=parseFloat($(vls[x]).text());
-          }
+  var otherstot=0;
+    leaveInfo.forEach(xVal => {
+      var rawleavetype = xVal.split('_')[0];
+      var leavetype = "";
+      switch (rawleavetype){
+        case "vleave":
+          leavetype="vl";
           break;
-        case "1":
-          var sls = $($(`.fromHere[dataid = ${empID}]`).nextAll('.bg-sl'));
-          for(let x=0;x<sls.length;x++){
-            sltot+=parseFloat($(sls[x]).text());
-          }
+        case "sleave":
+          leavetype="sl";
+          break;
+        default:
+          leavetype="others";
           break;
       }
-  });    
-  console.log(vltot);
-  console.log(sltot);
+      var leaveday = parseInt(xVal.split('_')[1]);
+      if(coff=="Second Half"){
+        leaveday-=15;
+      }
+      var daytype = xVal.split('_')[2];
+      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).removeClass("bg-secondary");
+      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).addClass("bg-"+leavetype);
+      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text("1");
+      if(daytype=="1"){
+        $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(0.5);
+      }
+      
+    });    
+    var getYungmgaSl = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-sl"))
+      getYungmgaSl.length -= 3
+      getYungmgaSl.forEach(element => {
+        sltot += parseFloat($(element).text());
+      });
+      var getYungmgaVl = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-vl"))
+      getYungmgaVl.length -= 3
+      getYungmgaVl.forEach(element => {
+        vltot += parseFloat($(element).text());
+      });
+      var getYungmgaOthers = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-others"))
+      getYungmgaOthers.length -= 3
+      getYungmgaOthers.forEach(element => {
+        otherstot += parseFloat($(element).text());
+      });
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.vltotal')).text(vltot);
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.sltotal')).text(sltot);
+  // $($(`.fromHere[dataid = ${empID}]`).nextAll('.otherstotal')).text(otherstot);
 
 });
 
