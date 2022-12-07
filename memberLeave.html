@@ -92,7 +92,7 @@
 
     <!-- ---------------------------modal end -->
 
-    <div class="home-content-lform  position-relative">
+    <div class="home-content-lform position-relative">
       <div class="breadcrumbar text-start p-2">
         <h5 class="page-title pt-3">Leave Form for Member</h5>
         <ol class="breadcrumb">
@@ -126,7 +126,7 @@
       </div>
 
       <div
-        class="position-relative m-lg-3 pb-5  m-0 h-100 d-flex aligns-items-center justify-content-center"
+        class="position-relative m-lg-3 pb-5 m-0 h-100 d-flex aligns-items-center justify-content-center"
       >
         <div
           class="right col-xl-6 col-md-12 col-sm-12 col-lg-12 mb-3 mx-0 aligns-items-center justify-content-center"
@@ -149,6 +149,11 @@
                     <option value="" disabled selected>Select Employee</option>
                   </select>
                 </div>
+                <span
+                class="col-12 mb-1 alert-danger text-danger"
+                id="p9"
+                role="alert"
+              ></span>
               </div>
 
               <div class="col-lg-4 col-sm-12 col-md-4 mt-3">
@@ -168,11 +173,7 @@
                 </div>
               </div>
 
-              <span
-                class="col-12 mb-1 alert-danger text-danger"
-                id="p9"
-                role="alert"
-              ></span>
+              
 
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
                 <label for="selectLeave" class="form-label">Leave Type</label>
@@ -184,10 +185,17 @@
                     <option value="eleave">Emergency Leave</option>
                   </select>
                 </div>
+                <span
+                class="col-12 mb-1 alert-danger text-danger"
+                id="p1"
+                role="alert"
+              ></span>
               </div>
 
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
-                <label for="remaining" class="form-label">Remaining Leave</label>
+                <label for="remaining" class="form-label"
+                  >Remaining Leave</label
+                >
                 <input
                   type="text"
                   class="form-control"
@@ -195,14 +203,9 @@
                   placeholder="0"
                   disabled
                 />
+                
               </div>
 
-              <span
-                class="col-12 mb-1 alert-danger text-danger"
-                id="p1"
-                role="alert"
-              ></span>
-              
               
 
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
@@ -212,6 +215,11 @@
                   <option value="wday">Whole Day</option>
                   <option value="hday">Half Day</option>
                 </select>
+                <span
+                  class="col-6 mb-1 alert-danger text-danger"
+                  id="p2"
+                  role="alert"
+                ></span>
               </div>
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
                 <label for="" class="form-label">Total Duration(Days)</label>
@@ -222,18 +230,12 @@
                   placeholder="0"
                   disabled
                 />
+                <span
+                  class="col-6 mb-1 alert-danger text-danger"
+                  id="p8"
+                  role="alert"
+                ></span>
               </div>
-
-              <span
-                class="col-6 mb-1 alert-danger text-danger"
-                id="p2"
-                role="alert"
-              ></span>
-              <span
-                class="col-6 mb-1 alert-danger text-danger"
-                id="p8"
-                role="alert"
-              ></span>
 
               <div class="col-6 mt-3 startgroup">
                 <div class="needs-validation form-group">
@@ -244,6 +246,11 @@
                     id="startDate"
                     required
                   />
+                  <span
+                    class="col-6 mb-1 alert-danger text-danger"
+                    id="p3"
+                    role="alert"
+                  ></span>
                 </div>
               </div>
               <div class="col-6 mt-3" id="endgroup">
@@ -255,38 +262,34 @@
                     id="endDate"
                     required
                   />
+                  <span
+                    class="col-6 mb-1 alert-danger text-danger"
+                    id="p4"
+                    role="alert"
+                  ></span>
                 </div>
               </div>
-
-              <span
-                class="col-6 mb-1 alert-danger text-danger"
-                id="p3"
-                role="alert"
-              ></span>
-              <span
-                class="col-6 mb-1 alert-danger text-danger"
-                id="p4"
-                role="alert"
-              ></span>
 
               <div class="col-12 mt-3">
                 <label for="exampleFormControlTextarea1" class="form-label"
                   >Reason</label
                 >
                 <textarea class="form-control" id="reason" rows="3"></textarea>
-              </div>
-
-              <span
+                <span
                 class="col-12 mt-1 alert-danger text-danger"
                 id="p5"
                 role="alert"
               ></span>
+              </div>
+
+              
 
               <span class="input-group mt-3">
                 <input
                   type="file"
                   class="form-control"
                   id="fileUpload"
+                  accept="image/png, image/gif, image/jpeg, image/tiff, image/psd"
                   required
                 />
               </span>

@@ -239,7 +239,11 @@
                   <thead class="header sticky-top">
                     <tr class="text-uppercase">
                       <th>
-                        <select id="leave_select" class="m-0">
+                        <select
+                          id="leave_select"
+                          class="m-0"
+                          style="cursor: pointer"
+                        >
                           <option value="all" selected>LEAVE TYPE</option>
                           <option value="vacation">VACATION LEAVE</option>
                           <option value="sick">SICK LEAVE</option>
@@ -254,8 +258,9 @@
                           class="bx bx-sort desc"
                           id="orderByDate"
                           data-bs-toggle="tooltip"
-                          data-bs-placement="top"
+                          data-bs-placement="bottom"
                           data-bs-title="Sort date"
+                          style="cursor: pointer"
                         ></i>
                       </th>
                       <th>Duration</th>
@@ -348,6 +353,11 @@
                   <option value="wday">Whole Day</option>
                   <option value="hday">Half Day</option>
                 </select>
+                <span
+                  class="col-6 mt-1 alert-danger text-danger"
+                  id="p2"
+                  role="alert"
+                ></span>
               </div>
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
                 <label for="" class="form-label">Total Duration(Days)</label>
@@ -358,18 +368,12 @@
                   placeholder="0"
                   disabled
                 />
+                <span
+                  class="col-6 mt-1 alert-danger text-danger"
+                  id="p8"
+                  role="alert"
+                ></span>
               </div>
-
-              <span
-                class="col-6 mt-1 alert-danger text-danger"
-                id="p2"
-                role="alert"
-              ></span>
-              <span
-                class="col-6 mt-1 alert-danger text-danger"
-                id="p8"
-                role="alert"
-              ></span>
 
               <div class="col-6 mt-3 startgroup">
                 <div class="needs-validation form-group">
@@ -380,6 +384,11 @@
                     id="startDate"
                     required
                   />
+                  <span
+                    class="col-6 mt-1 alert-danger text-danger"
+                    id="p3"
+                    role="alert"
+                  ></span>
                 </div>
               </div>
               <div class="col-6 mt-3" id="endgroup">
@@ -391,19 +400,13 @@
                     id="endDate"
                     required
                   />
+                  <span
+                    class="col-6 mt-1 alert-danger text-danger"
+                    id="p4"
+                    role="alert"
+                  ></span>
                 </div>
               </div>
-
-              <span
-                class="col-6 mt-1 alert-danger text-danger"
-                id="p3"
-                role="alert"
-              ></span>
-              <span
-                class="col-6 mt-1 alert-danger text-danger"
-                id="p4"
-                role="alert"
-              ></span>
 
               <!-- <div class="row mb-3">
           
@@ -437,12 +440,12 @@
                   >Reason</label
                 >
                 <textarea class="form-control" id="reason" rows="3"></textarea>
+                <span
+                  class="col-12 mt-1 alert-danger text-danger"
+                  id="p5"
+                  role="alert"
+                ></span>
               </div>
-              <span
-                class="col-12 mt-1 alert-danger text-danger"
-                id="p5"
-                role="alert"
-              ></span>
 
               <!-- eto yunn file upload -->
 
@@ -451,14 +454,16 @@
                   type="file"
                   class="form-control"
                   id="fileUpload"
+                  accept="image/png, image/gif, image/jpeg, image/tiff, image/psd"
                   required
                 />
-              </span>
-              <span
+                <span
                 class="col-12 mt-1 alert-danger text-danger"
                 id="pe"
                 role="alert"
               ></span>
+              </span>
+              
 
               <!--- file upload end -->
 

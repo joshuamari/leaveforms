@@ -81,6 +81,8 @@ $(document).on('click', '#btn-apply', function () {
     var eDate = $('#endDate').val();
     var reason = $('#reason').val();
     var fPath = $("#fileUpload")[0].files[0];
+    var upload = $("#fileUpload").val();
+    var extension = upload.split('/').pop().split('.')[1];
     var selSvId = empDetails['empNum'];
 
 
@@ -135,10 +137,28 @@ $(document).on('click', '#btn-apply', function () {
           $("#fileUpload").addClass(".border border-danger");
           errorCheck++;
         }
+        else if(extension === "jpg" || extension === "jpeg" || extension === "png"
+        || extension === "psd" || extension === "gif" || extension === "tiff"
+        || extension === "jfif" ){
+
+        }else{
+          $("#pe").text("Please attach a valid file");
+          $("#fileUpload").addClass(".border border-danger");
+          errorCheck++;
+        }
       }
       if (selectedLeave == "eleave") {
         if (fPath == null) {
           $("#pe").text("Please attach a file");
+          $("#fileUpload").addClass(".border border-danger");
+          errorCheck++;
+        }
+        else if(extension === "jpg" || extension === "jpeg" || extension === "png"
+        || extension === "psd" || extension === "gif" || extension === "tiff"
+        || extension === "jfif" ){
+
+        }else{
+          $("#pe").text("Please attach a valid file");
           $("#fileUpload").addClass(".border border-danger");
           errorCheck++;
         }
@@ -149,6 +169,15 @@ $(document).on('click', '#btn-apply', function () {
           $("#fileUpload").addClass(".border border-danger");
           errorCheck++;
         }
+        else if(extension === "jpg" || extension === "jpeg" || extension === "png"
+        || extension === "psd" || extension === "gif" || extension === "tiff"
+        || extension === "jfif" ){
+
+        }else{
+          $("#pe").text("Please attach a valid file");
+          $("#fileUpload").addClass(".border border-danger");
+          errorCheck++;
+        }
       }
       if (selectedLeave == "pleave") {
         if (fPath == null) {
@@ -156,7 +185,20 @@ $(document).on('click', '#btn-apply', function () {
           $("#fileUpload").addClass(".border border-danger");
           errorCheck++;
         }
+        else if(extension === "jpg" || extension === "jpeg" || extension === "png"
+        || extension === "psd" || extension === "gif" || extension === "tiff"
+        || extension === "jfif" ){
+
+        }else{
+          $("#pe").text("Please attach a valid file");
+          $("#fileUpload").addClass(".border border-danger");
+          errorCheck++;
+        }
       }
+      
+      
+      console.log(extension);
+      console.log(upload);
       
 
 
@@ -293,7 +335,11 @@ $(document).on('change', '#endDate', function () {
 $(document).on('keypress', '#reason', function(){
     $('#reason').removeClass(".border border-danger");
     $('#p5').text('');
-})
+});
+$(document).on('click','#fileUpload', function(){
+    $("#pe").text("");
+    $("#fileUpload").removeClass(".border border-danger");
+  });
 
 //no weekends
 const picker = document.getElementById('startDate');

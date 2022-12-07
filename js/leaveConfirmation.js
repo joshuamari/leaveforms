@@ -118,6 +118,7 @@ if (isloadedLeaveConfirm != "load") {
     $(document).on("click", "#view-attachment", function () {
       $("#attachment").modal("show");
       $("#viewModal").modal("hide");
+      $("#loaded-attachment").attr("src", "");
   
       var getBody = $(this).parents()[2];
       id_attachment = $(getBody).attr("data-sid");

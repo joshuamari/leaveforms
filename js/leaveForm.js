@@ -71,6 +71,8 @@ if (isloadedLeaveForm != "load") {
     var reason = $("#reason").val();
     var selSvId = "";
     var fPath = $("#fileUpload")[0].files[0];
+    var upload = $("#fileUpload").val();
+    var extension = upload.split('/').pop().split('.')[1];
     var d, today, month, output, day;
     var errorCheck = 0;
 
@@ -117,10 +119,28 @@ if (isloadedLeaveForm != "load") {
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
       }
+      else if(extension === "jpg" || extension === "jpeg" || extension === "png"
+      || extension === "psd" || extension === "gif" || extension === "tiff"
+      || extension === "jfif" ){
+
+      }else{
+        $("#pe").text("Please attach a valid file");
+        $("#fileUpload").addClass(".border border-danger");
+        errorCheck++;
+      }
     }
     if (selectedLeave == "eleave") {
       if (fPath == null) {
         $("#pe").text("Please attach a file");
+        $("#fileUpload").addClass(".border border-danger");
+        errorCheck++;
+      }
+      else if(extension === "jpg" || extension === "jpeg" || extension === "png"
+      || extension === "psd" || extension === "gif" || extension === "tiff"
+      || extension === "jfif" ){
+
+      }else{
+        $("#pe").text("Please attach a valid file");
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
       }
@@ -131,6 +151,15 @@ if (isloadedLeaveForm != "load") {
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
       }
+      else if(extension === "jpg" || extension === "jpeg" || extension === "png"
+      || extension === "psd" || extension === "gif" || extension === "tiff"
+      || extension === "jfif" ){
+
+      }else{
+        $("#pe").text("Please attach a valid file");
+        $("#fileUpload").addClass(".border border-danger");
+        errorCheck++;
+      }
     }
     if (selectedLeave == "pleave") {
       if (fPath == null) {
@@ -138,7 +167,17 @@ if (isloadedLeaveForm != "load") {
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
       }
+      else if(extension === "jpg" || extension === "jpeg" || extension === "png"
+      || extension === "psd" || extension === "gif" || extension === "tiff"
+      || extension === "jfif" ){
+
+      }else{
+        $("#pe").text("Please attach a valid file");
+        $("#fileUpload").addClass(".border border-danger");
+        errorCheck++;
+      }
     }
+    
 
     // d = new Date();
 
@@ -325,7 +364,12 @@ if (isloadedLeaveForm != "load") {
     });
   $(document).on('click','.badge',function(){
     $('#statusModal').modal('show');
-  })
+  });
+  $(document).on('click','#fileUpload', function(){
+    $("#pe").text("");
+    $("#fileUpload").removeClass(".border border-danger");
+  });
+
 
   var getBusinessDatesCount = (startDate, endDate) => {
     let count = 0;
