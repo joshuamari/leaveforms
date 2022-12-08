@@ -40,7 +40,7 @@ $insertStmt->execute([':eid'=>$eid]);
 
 if ($insertStmt->rowCount() > 0) {
     while ($rowShow = $insertStmt->fetch()) {
-
+        $l_id = $rowShow['l_id'];
         $l_type = $rowShow['l_type'];
         $l_sdate = $rowShow['l_sdate'];
         $l_edate = $rowShow['l_edate'];
@@ -81,13 +81,13 @@ if ($insertStmt->rowCount() > 0) {
         elseif ($l_type == 'sleave'){
             $l_type = 'Sick Leave';
         }
-        $status = "<span class='badge bg-warning'>Pending</span>";
+        $status = "<span class='badge bg-warning' data-sid='$l_id'>Pending</span>";
         if(!empty($l_status)){
             if(strpos($l_status,"1_$approvers")){
-                $status ="<span class='badge bg-success'>Accepted</span>";
+                $status ="<span class='badge bg-success' data-sid='$l_id'>Accepted</span>";
             }
             if(strpos($l_status,"0_$approvers")){
-                $status = "<span class='badge bg-danger'>Rejected</span>";
+                $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
             }    
         }
         

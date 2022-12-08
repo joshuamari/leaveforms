@@ -73,10 +73,6 @@ foreach($memSel AS $mems){
 function isWorkDay($selDate){
     GLOBAL $connkdt;
     $isWorkday=TRUE;
-    $selDate=date("Y-m-d");
-    if(isset($_REQUEST['selDate'])){
-        $selDate=$_REQUEST['selDate'];
-    }
     if(date('N', strtotime($selDate)) >= 6){
         $isWorkday=FALSE;
     }
