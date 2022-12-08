@@ -801,13 +801,6 @@ max-height: 650px;
     color: #fff;
 }
 
-
-.search {
-    /* display: none; */
-    
-}
-
-
 .badge-leave{
     top: 16px;
     left: 48px;
@@ -818,8 +811,6 @@ max-height: 650px;
     display: none;
     color: #ffff;
 }
-
-
 
 .ovrl{
     background: #b5b6b6e6;
@@ -1013,9 +1004,7 @@ max-height: 650px;
     font-size: 0.5em;
     font-weight: 600; 
 }
-.grid .card .content .details .data{
-  
-}
+
 .grid .card .content .details .data h3{
     font-size: 0.8em;
     color: #555;
@@ -1027,8 +1016,7 @@ max-height: 650px;
     font-size: 1.2em;
     color: #555;
     line-height: 1.2em;
-    font-weight: 700;
-    
+    font-weight: 700; 
 }
 .grid .card .content .details .checkers{
     display: inline-flex;
