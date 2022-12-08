@@ -321,7 +321,7 @@ footer{
     background: #f5f5f5;
     align-items: center;
     width: 100%;
-
+    min-height: 100vh ;
     padding: 0 20px 0 20px;
 
 }
@@ -942,6 +942,23 @@ max-height: 650px;
 } */
 
 
+/* cards for landing page */
+.grid .card{
+    position: relative;
+    height: 190px;
+    width: 250px;
+    border: none;
+    transition: 0.5s;
+}
+.grid .card:hover{
+    height: 300px;
+}
+.grid .card .imgLogo{
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: #000;
+}
 
 
 @media (max-width: 425px) {

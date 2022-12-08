@@ -39,7 +39,7 @@ $(document).ready(function () {
   setDate();
   createTH($('#month').val());
   noDisplay();
-  chart();
+  // chart();
   // chart2();
   
   

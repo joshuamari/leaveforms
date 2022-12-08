@@ -165,7 +165,7 @@ $(document).on('click', '.submenu-link', function(){
   }
 })
 
-$(document).on("click", "#orderByDate", function() {
+$(document).on("click", "#orderByDateIndex", function() {
   $(this).toggleClass("desc");
   console.log("clicked");
   showHomeData();
@@ -302,7 +302,7 @@ function ifSmallScreen(){
 function showHomeData(){//bodehhhhhhhhhhhhh
   var search = $("#homesearchbar").val();
   var eNum = empDetails["empNum"];
-  if ($("#orderByDate").hasClass("desc")) {
+  if ($("#orderByDateIndex").hasClass("desc")) {
     sort = 0;
   } else {
     sort = 1;
