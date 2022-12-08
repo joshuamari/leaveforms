@@ -115,7 +115,27 @@ if (isloadedLeaveConfirm != "load") {
         }
     });
 
+    // $(document).on("click", "#view-attachment", function () {
+    //   $("#attachment").modal("show");
+    //   $("#viewModal").modal("hide");
+    //   $("#loaded-attachment").attr("src", "");
+  
+    //   var getBody = $(this).parents()[2];
+    //   id_attachment = $(getBody).attr("data-sid");
+  
+    //   $.post(
+    //     "ajax/viewAttachment.php",
+    //     {
+    //       sid: id_attachment,
+    //     },
+    //     function (data) {
+    //       $("#loaded-attachment").attr("src", data);
+    //     }
+    //   );
+    // });
+
     $(document).on("click", "#view-attachment", function () {
+
       $("#attachment").modal("show");
       $("#viewModal").modal("hide");
       $("#loaded-attachment").attr("src", "");
@@ -129,7 +149,50 @@ if (isloadedLeaveConfirm != "load") {
           sid: id_attachment,
         },
         function (data) {
-          $("#loaded-attachment").attr("src", data);
+          console.log(data);
+          samArr = ['Uploads/488/asim.png', 'Uploads/488/image_DA.png'];
+          dlength = samArr.length;
+            
+          for(var i=0; i<dlength; i++){
+            $("#btnPrv").prop('disabled', false); 
+            $("#btnNxt").prop('disabled', false);
+            if(dlength > 1){
+              $("#btnPrv").removeClass("d-none");
+              $("#btnNxt").removeClass("d-none");
+              var imgidx = i;
+              var next = imgidx++;
+              var prev = imgidx--;
+  
+              $("#loaded-attachment").attr("src", samArr[0]);
+              $("#btnPrv").prop('disabled', true);
+  
+              btnPrv.addEventListener("click", () => {
+                $("#loaded-attachment").attr("src", samArr[prev]);
+                if(prev < dlength){
+                  $("#btnPrv").prop('disabled', true);
+                  $("#btnNxt").prop('disabled', false);
+                }
+                prev--;
+                next = prev+2;
+              });
+              btnNxt.addEventListener("click", () => {
+              $("#loaded-attachment").attr("src", samArr[next]);
+              if(next = dlength){
+                $("#btnNxt").prop('disabled', true);
+                $("#btnPrv").prop('disabled', false); 
+              }
+              next++;
+              prev = next-2;
+  
+            });
+    
+            }
+            if(dlength==1){
+              $("#loaded-attachment").attr("src", samArr[0]);
+              $("#btnPrv").addClass("d-none");
+              $("#btnNxt").addClass("d-none");
+            }
+          }
         }
       );
     });
@@ -197,7 +260,7 @@ $(document).on('change', '#leave_select' , function(){
     getData();
 });
 
-$(document).on('click', '#orderByDateD', function(){  
+$(document).on('click', '#orderByDateLC', function(){  
     $(this).toggleClass('desc');
     getData();
 });
@@ -234,7 +297,7 @@ function getData() {
   var selectLeave = $("#leave_select").val(); //////////////////pakipasok sa php for sorting
   var eNum = empDetails["empNum"];
 
-  if ($("#orderByDateD").hasClass("desc")) {
+  if ($("#orderByDateLC").hasClass("desc")) {
     sort = 0;
   } else {
     sort = 1;

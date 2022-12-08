@@ -6636,6 +6636,10 @@ fieldset:disabled .btn {
   color: #fff !important;
   background-color: RGBA(54, 162, 235, var(--bs-bg-opacity, 1)) !important;
 }
+.bg-others{
+  color: #fff !important;
+  background-color: RGBA(	220, 53, 69, var(--bs-bg-opacity, 1)) !important;
+}
 .text-bg-primary {
   color: #fff !important;
   background-color: RGBA(13, 110, 253, var(--bs-bg-opacity, 1)) !important;
