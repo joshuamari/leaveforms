@@ -945,20 +945,96 @@ max-height: 650px;
 /* cards for landing page */
 .grid .card{
     position: relative;
-    height: 190px;
+    height: 200px;
     width: 250px;
     border: none;
     transition: 0.5s;
+    background: #ffffff;
 }
 .grid .card:hover{
-    height: 300px;
+    height: 285px;
 }
 .grid .card .imgLogo{
     position: absolute;
-    width: 100px;
-    height: 100px;
-    background: #000;
+    width: 80px;
+    height: 80px;
+    background: rgb(255, 255, 255);
+    top: -30px;
+    border-radius: 50%;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    background: #009688;
 }
+.grid .card .imgLogo img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.grid .card .imgLogo i{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    top: 15px;
+    color: #fff;
+    
+}
+.grid .card .content{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: flex-end;
+    left: 0px;
+    overflow: hidden;
+}
+.grid .card .content .details{
+    margin: 15px;
+    text-align: start;
+    width: 100%;
+    transition: 0.5s;
+    transform: translateY(100px);
+}
+.grid .card:hover .content .details{
+    transform: translateY(0px);
+}
+.grid .card .content .details h3{
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #555;
+    line-height: 1.2em;
+}
+.grid .card .content .details h3 span{
+    font-size: 0.5em;
+    font-weight: 600; 
+}
+.grid .card .content .details .data{
+  
+}
+.grid .card .content .details .data h3{
+    font-size: 0.8em;
+    color: #555;
+    line-height: 1.2em;
+    font-weight: 500;
+    opacity: 90%;
+}
+.grid .card .content .details .data h3 span{
+    font-size: 1.2em;
+    color: #555;
+    line-height: 1.2em;
+    font-weight: 700;
+    
+}
+.grid .card .content .details .checkers{
+    display: inline-flex;
+    gap: 0.4em;
+}
+
 
 
 @media (max-width: 425px) {
