@@ -364,6 +364,19 @@ if (isloadedLeaveForm != "load") {
     });
   $(document).on('click','.badge',function(){
     $('#statusModal').modal('show');
+    var inpID=$(this).attr('data-sid');
+    var empID=empDetails['empNum'];
+    $.post("ajax/leaveFormModalStatus.php",
+    {
+      inpID:inpID,
+      empID:empID
+    },
+      function (data) {
+        console.log(data);
+        $('#lfModalStatus').html(data);
+      }
+    );
+
   });
   $(document).on('click','#fileUpload', function(){
     $("#pe").text("");
