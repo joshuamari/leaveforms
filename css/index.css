@@ -318,10 +318,10 @@ footer{
 
 
 .home-section .home-content {
-    background: #f5f5f5;
+    background: #e0e1e7;
     align-items: center;
     width: 100%;
-    min-height: 100vh ;
+    min-height: 90vh ;
     padding: 0 20px 0 20px;
 
 }

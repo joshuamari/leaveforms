@@ -7,7 +7,7 @@
     $sladd=0;
     $vladd=0;
 
-$hiredQuery = "SELECT fldEmployeeNum,fldDateHired FROM emp_prof WHERE fldActive=1 AND flcNick<>''";
+$hiredQuery = "SELECT fldEmployeeNum,fldDateHired FROM emp_prof WHERE fldActive=1 AND fldNick<>''";
 $hiredStmt=$connkdt->query($hiredQuery);
 if ($hiredStmt->rowCount() > 0) {
     while ($rowShow = $hiredStmt->fetch()) {

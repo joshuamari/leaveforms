@@ -57,7 +57,7 @@ if ($insertStmt->rowCount() > 0) {
             $l_remarks = "Confirmed";
         }
         else{
-            $l_remarks .= "Cancelled: ".$l_remarks;
+            $l_remarks = "Cancelled: ".$l_remarks;
         }
         $status ="";
 

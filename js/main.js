@@ -67,6 +67,7 @@ $(document).ready(function () {
   });
 
   $(".sidebar").toggleClass("close");
+  $("#active-cards").click();
   ifSmallScreen();
 
 });
@@ -164,6 +165,17 @@ $(document).on('click', '.submenu-link', function(){
     }
   }
 })
+
+$(document).on("click", "#active-cards", function () {
+  $(this).removeClass("bg-light").addClass("bg-kdtteal");
+  $("#all-cards").addClass("bg-light").removeClass("bg-kdtteal");
+
+});
+$(document).on("click", "#all-cards", function () {
+  $("#active-cards").addClass("bg-light").removeClass("bg-kdtteal");
+  $(this).removeClass("bg-light").addClass("bg-kdtteal");
+
+});
 
 $(document).on("click", "#orderByDateIndex", function() {
   $(this).toggleClass("desc");

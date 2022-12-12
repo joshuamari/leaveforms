@@ -165,18 +165,18 @@ function createTH(iVal){//thead
   $($('#etoItem').nextAll()).remove();
   if(cutoff == "First Half"){
     for(let x = 1 ; x<= 15 ; x++){
-      addString += `<th class="text-center">${x.toString().padStart(2,'0')}</th>`;
+      addString += `<th class="text-center border border-dark">${x.toString().padStart(2,'0')}</th>`;
       firstCO.push(x);
     }
   }
   if(cutoff == "Second Half"){
     for(let x = 16 ; x<=maxDate.getDate() ; x++){
-      addString += `<th class="text-center">${x.toString().padStart(2,'0')}</th>`; 
+      addString += `<th class="text-center border border-dark">${x.toString().padStart(2,'0')}</th>`; 
       lastCO.push(x);
     }
   }
 
-  addString += `<th class="bg-vl text-center">VL</th><th class="bg-sl text-center">SL</th>`;
+  addString += `<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark">Others</th>`;
   $("#trTop").append(addString);
 }
 
@@ -294,6 +294,7 @@ function getWeekends(){ //color weekends
   }
   thisString += `<td class='border border-dark vltotal text-center' ></td>
   <td class='border border-dark sltotal text-center' ></td>
+  <td class='border border-dark otherstotal text-center' ></td>
   `;
   $('.fromHere').after(thisString);
   
@@ -352,7 +353,7 @@ mgaentry.forEach(iVal => {
       });
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.vltotal')).text(vltot);
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.sltotal')).text(sltot);
-  // $($(`.fromHere[dataid = ${empID}]`).nextAll('.otherstotal')).text(otherstot);
+  $($(`.fromHere[dataid = ${empID}]`).nextAll('.otherstotal')).text(otherstot);
 
 });
 
