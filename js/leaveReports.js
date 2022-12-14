@@ -198,7 +198,7 @@ function createTH(iVal){//thead
 
   addString += `<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width="10%">Others</th>`;
   $("#trTop").append(addString);
-  $("#trBot").append(`<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark">Others</th>`);
+  $("#trBot").append(`<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width='4.4%'>Others</th>`);
 }
 
 
