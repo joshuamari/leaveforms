@@ -73,7 +73,7 @@ $statement='';
                 class="border border-warning d-flex justify-content-center align-items-center"
                 style="height: 75px; width: 75px; border-radius: 50%"
               >
-                <p class="m-0"></p>
+              <p class="m-0 fw-semibold fs-3">?</p>
               </div>';
                 $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P1%' AND l_id='$inpId'";
                 $checkStmt=$conn->query($checkQ);
@@ -108,9 +108,9 @@ $statement='';
                 $test='<div
                 class="border border-warning d-flex justify-content-center align-items-center"
                 style="height: 75px; width: 75px; border-radius: 50%"
-              >
-                <p class="m-0"></p>
-              </div>';
+                >
+                <p class="m-0 fw-semibold fs-3">?</p>
+                </div>';
                 $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P2%' AND l_id='$inpId'";
                 $checkStmt=$conn->query($checkQ);
                 if($checkStmt->rowCount()>0){
@@ -145,7 +145,7 @@ $statement='';
                 class="border border-warning d-flex justify-content-center align-items-center"
                 style="height: 75px; width: 75px; border-radius: 50%"
               >
-                <p class="m-0"></p>
+              <p class="m-0 fw-semibold fs-3">?</p>
               </div>';
                 $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3%' AND l_id='$inpId'";
                 $checkStmt=$conn->query($checkQ);
@@ -181,7 +181,7 @@ $statement='';
                 class="border border-warning d-flex justify-content-center align-items-center"
                 style="height: 75px; width: 75px; border-radius: 50%"
               >
-                <p class="m-0"></p>
+              <p class="m-0 fw-semibold fs-3">?</p>
               </div>';
                 $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P4%' AND l_id='$inpId'";
                 $checkStmt=$conn->query($checkQ);
@@ -214,7 +214,7 @@ $statement='';
                 class="border border-warning d-flex justify-content-center align-items-center"
                 style="height: 75px; width: 75px; border-radius: 50%"
               >
-                <p class="m-0"></p>
+              <p class="m-0 fw-semibold fs-3">?</p>
               </div>';
         $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P%' AND l_id='$inpId'";
         $checkStmt=$conn->query($checkQ);

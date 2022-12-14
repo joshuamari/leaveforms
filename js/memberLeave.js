@@ -106,6 +106,7 @@ $(document).on('click', '#btn-apply', function () {
         $('#p2').text('Please select Day type');
         $('#selectDay').addClass(".border border-danger");
         errorCheck++;
+
     }
 
     if (duration > 14){
@@ -297,40 +298,40 @@ $(document).on('click', '#btn-clear', function () {
 
 //Day Type selection
 
-$(document).on('change', '#selectDay', function () {
-    var selectedDay = $('#selectDay').val();
-    $('#selectDay').removeClass(".border border-danger");
-    $('#p2').text('');
+$(document).on("change", "#selectDay", function () {
+    var selectedDay = $("#selectDay").val();
+    $("#selectDay").removeClass(".border border-danger");
+    $("#p2").text("");
 
-    if (selectedDay == 'wday') {
-        $('#endgroup,#p4').show();
-        $('.startgroup').removeClass('col-12').addClass('col-6');
-        $('#p3').removeClass('col-12').addClass('col-6');
+    if (selectedDay == "wday") {
+      $("#endgroup,#p4").show();
+      $(".startgroup").removeClass("col-12").addClass("col-6");
+      $("#p3").removeClass("col-12").addClass("col-6");
+    } else if (selectedDay == "hday") {
+      $("#endgroup,#p4").hide();
+      $(".startgroup").removeClass("col-6").addClass("col-12");
+      $("#p3").removeClass("col-6").addClass("col-12");
+      $("#duration").val(0.5);
     }
-    else if (selectedDay == 'hday') {
-        $('#endgroup,#p4').hide();
-        $('.startgroup').removeClass('col-6').addClass('col-12');
-        $('#p3').removeClass('col-6').addClass('col-12');
-        $('#duration').val(0.5);
-    }
-})
-
-$(document).on('change', '#startDate', function () {
-    var newEnd = $($('#endDate').val($(this).val())).val();
-    BusinessDate();
-    $("#endDate").attr('min', newEnd);
-    $('#startDate').removeClass(".border border-danger");
-    $('#endDate').removeClass(".border border-danger");
-    $('#duration').removeClass(".border border-danger");
-    $('#p3,#p4,#p8').text('');
-})
+  });
 
 $(document).on('change', '#endDate', function () {
     BusinessDate();
+    $("#startDate").removeClass(".border border-danger");
     $('#endDate').removeClass(".border border-danger");
     $('#duration').removeClass(".border border-danger");
     $('#p4,#p8').text('');
-})
+}) ;
+
+$(document).on("change", "#startDate", function () {
+    var newEnd = $($("#endDate").val($(this).val())).val();
+    BusinessDate();
+    $("#endDate").attr("min", newEnd);
+    $("#startDate").removeClass(".border border-danger");
+    $("#endDate").removeClass(".border border-danger");
+    $("#duration").removeClass(".border border-danger");
+    $("#p3,#p4,#p8").text("");
+});
 
 $(document).on('keypress', '#reason', function(){
     $('#reason').removeClass(".border border-danger");
@@ -438,11 +439,12 @@ function dateValidation() {
 }
 // count business days only
 function BusinessDate() {
-    var d1 = new Date($('#startDate').val());
-    var d2 = new Date($('#endDate').val());
-    var diff = getBusinessDatesCount(d1, d2);
-
-    $('#duration').val(diff)
+    if($("#startDate").val()=="wday"){
+        var d1 = new Date($("#startDate").val());
+        var d2 = new Date($("#endDate").val());
+        var diff = getBusinessDatesCount(d1, d2);
+        $("#duration").val(diff);
+      }
 }
 
 //panglagay sa table

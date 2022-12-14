@@ -15,41 +15,32 @@
       rel="stylesheet"
     />
     <script src="js/jquery.js"></script>
-    <script src="js/jquery.inview.min.js"></script>  
+    <script src="js/jquery.inview.min.js"></script>
     <script src="js/neoBootstrap.js"></script>
     <script src="js/popper.js"></script>
     <script src="js/chart.js"></script>
     <!--#region BUSTER CALL  -->
-    <script>
-      $.ajax({
-        url: "ajax/getVersion.php",
-        success: function (result) {
-          var script = document.createElement("script");
-          script.src = "js/leaveReports.js?version=" + result;
-          $("head").append(script);
-          console.log("version: " + result);
-        },
-      });
-    </script>
+   
     <!--#endregion -->
   </head>
 
   <body>
     <div class="p-3">
-      <h1>Monthly Attendance Report</h1>
+      <h1 class="pangtitle"></h1>
     </div>
-    
+
     <div class="p-3">
-      <table class="table " id="newTable">
-    </table>
+      <table class="table" id="newTable"></table>
+      
     </div>
-    
 
     <script>
-        $(document).ready(function(){
-           var getTable = sessionStorage.getItem('fromReport');
-           $('#newTable').html(getTable);
-        });
+      $(document).ready(function () {
+        var getTable = sessionStorage.getItem("fromReport");
+        var getTitle = sessionStorage.getItem("pangtitle");
+        $("#newTable").html(getTable);
+        $(".pangtitle").append(" "+getTitle);
+      });
     </script>
   </body>
 </html>

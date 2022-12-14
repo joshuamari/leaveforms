@@ -7,6 +7,9 @@ var lastCO=[];
 const hatdog = ['55_sl_02_0', '55_vl_05_1','55_vl_04_0'];
 const hdog = ['55||sl_02_0,vl_05_1,vl_04_0'];//pag isang tao lang
 const hdg = ['55||sl_02_0,vl_05_1,vl_04_0','243||vl_02_0'];//pag multiple
+const monthNames = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
 
 const sampleItem = ["testinglang1","testinglang2","testinglang3","testinglang4","testinglang5","testinglang6","testinglang7","testinglang8","testinglang9",];
 
@@ -99,21 +102,37 @@ if (isloadedLeaveReports != "load") {
   });
 
   $(document).on('click', '#btn-export', function(){
+    $('#mainTable').append("<tr id='fromHereAdd' class='w3-gray'></tr>",$('#totalTable').html());
+
     $('#mainTable').table2excel({
       name: `${$('#grp').val()} Summary`,
       filename: `${$('#grp').val()}_${$('#cutoff').val()}_${$('#month').val()} Summary`
     })
+    $($('#fromHereAdd').nextAll()).remove();
+    $('#fromHereAdd').remove();
   });
 
   $(document).on('click', '#btn-print', function(){        
     console.log('PRINT TABLE');
+    $('#mainTable').append("<tr id='fromHereAdd' class='border-0' rowspan='2' ><td colspan='100' class='border-0'></tr>",$('#totalTable').html());
+    // $('#mainTable').append($("#totalTable"));
 
-   var getTable = $('#mainTable').html();
 
+    var getTable = $('#mainTable').html();
+    var getGroup = $('#grp').val();
+    var getMonth = $('#month').val().split("-")[1];
+    var getYear = $('#month').val().split("-")[0];
+    var getCO = $('#cutoff').val();
+
+    getTitle = `${getGroup} ${getCO} ${monthNames[getMonth-1]} ${getYear} Attendance Report`;
+
+    console.log(getTitle);
     sessionStorage.setItem("fromReport", getTable);
+    sessionStorage.setItem("pangtitle", getTitle);
 
+    $($('#fromHereAdd').nextAll()).remove();
+    $('#fromHereAdd').remove();
     window.open('./printReport.html');
-  
   });
 }
 isloadedLeaveReports = "load";
@@ -163,9 +182,10 @@ function createTH(iVal){//thead
   maxDate = new Date(dVal[0],(dVal[1]+1),0);
 
   $($('#etoItem').nextAll()).remove();
+  $($('#etoItemTotal').nextAll()).remove();
   if(cutoff == "First Half"){
     for(let x = 1 ; x<= 15 ; x++){
-      addString += `<th class="text-center border border-dark">${x.toString().padStart(2,'0')}</th>`;
+      addString += `<th class="text-center border border-dark" width='4.4%'>${x.toString().padStart(2,'0')}</th>`;
       firstCO.push(x);
     }
   }
@@ -176,9 +196,11 @@ function createTH(iVal){//thead
     }
   }
 
-  addString += `<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark">Others</th>`;
+  addString += `<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width="10%">Others</th>`;
   $("#trTop").append(addString);
+  $("#trBot").append(`<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark">Others</th>`);
 }
+
 
 function tablecont(){//content / tbody
   var dataIDArr = []; //dito lalagay yung mga dataid
@@ -192,6 +214,9 @@ function tablecont(){//content / tbody
   var coff = $('#cutoff').val();
   var month = $('#month').val();
   $('#content').empty();
+  $('#contentBot').empty();
+
+  $("#contentBot").append(`<tr><td class="fromTotal border border-dark" >Total</td></tr>`);
 
   for(let x=0; x<memArr.length; x++){
     var addString = `<tr><td class="fromHere border border-dark" dataid="${dataIDArr[x]}">${memArr[x]}</td></tr>`;
@@ -248,7 +273,7 @@ function noDisplay(){//no display duh
   $('#noText').remove();
   $('.right-wrapper').append(`<div id='noText' class=' p-3
    d-flex align-items-center justify-content-center'
-    style="height:650px; border-radius:20px;">
+    style="height:450px; border-radius:20px;">
     <h1 class='bg-kdtteal p-4' style='border-radius:20px;'>Select Member</h1></div>`);
 }
 
@@ -272,6 +297,7 @@ function getWeekends(){ //color weekends
   
 
   $($('.fromHere').nextAll()).remove();
+  $($('.fromTotal').nextAll()).remove();
   if(coff == "First Half"){
     for(let x=1; x<=15; x++){
     if(weekend.includes(x)){
@@ -292,11 +318,17 @@ function getWeekends(){ //color weekends
       }
       }
   }
+  
+  botString=`<td class='border border-dark vltotals text-center' ></td>
+  <td class='border border-dark sltotals text-center' ></td>
+  <td class='border border-dark otherstotals text-center' ></td>
+  `;
   thisString += `<td class='border border-dark vltotal text-center' ></td>
   <td class='border border-dark sltotal text-center' ></td>
   <td class='border border-dark otherstotal text-center' ></td>
   `;
   $('.fromHere').after(thisString);
+  $('.fromTotal').after(botString);
   
 }
 
@@ -309,6 +341,7 @@ mgaentry.forEach(iVal => {
   var vltot=0;
   var sltot=0;
   var otherstot=0;
+  var totalvl=0;
     leaveInfo.forEach(xVal => {
       var rawleavetype = xVal.split('_')[0];
       var leavetype = "";
@@ -355,8 +388,42 @@ mgaentry.forEach(iVal => {
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.sltotal')).text(sltot);
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.otherstotal')).text(otherstot);
 
-});
 
+
+});
+getTotalBot();
+}
+function getTotalVL(){
+  var totalVL=0;
+  var mgaVulvul = Object.values($('.vltotal'));
+  mgaVulvul.length-=4;
+  mgaVulvul.forEach(element=>{
+    totalVL+=parseFloat($(element).text());
+  });
+  $('.vltotals').text(totalVL);
+}
+function getTotalSL(){
+  var totalSL=0;
+  var mgaSulsul = Object.values($('.sltotal'));
+  mgaSulsul.length-=4;
+  mgaSulsul.forEach(element=>{
+    totalSL+=parseFloat($(element).text());
+  });
+  $('.sltotals').text(totalSL);
+}
+function getTotalOthers(){
+  var totalOthers=0;
+  var mgaOuloul = Object.values($('.otherstotal'));
+  mgaOuloul.length-=4;
+  mgaOuloul.forEach(element=>{
+    totalOthers+=parseFloat($(element).text());
+  });
+  $('.otherstotals').text(totalOthers);
+}
+function getTotalBot(){
+  getTotalVL();
+  getTotalSL();
+  getTotalOthers();
 }
 
 
