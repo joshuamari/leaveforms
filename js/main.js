@@ -10,6 +10,7 @@ switch (document.location.hostname) //get Root Folder
         rootFolder = '//kdt-ph/update_test/';
         break;
 }
+var homeCard;
 $(document).ready(function () {
   // let list = document.querySelectorAll('.navigation li');
 
@@ -62,13 +63,14 @@ $(document).ready(function () {
 
         adminCheck();
         ConfirmCheck();
+        ifSmallScreen();
+        $("#active-cards").click();
       }
     },
   });
 
   $(".sidebar").toggleClass("close");
-  $("#active-cards").click();
-  ifSmallScreen();
+  
 
 });
 
@@ -167,14 +169,18 @@ $(document).on('click', '.submenu-link', function(){
 })
 
 $(document).on("click", "#active-cards", function () {
+  homeCard = 'active';
   $(this).removeClass("bg-light").addClass("bg-kdtteal");
   $("#all-cards").addClass("bg-light").removeClass("bg-kdtteal");
 
+  showCards();
 });
 $(document).on("click", "#all-cards", function () {
+  homeCard = 'all';
   $("#active-cards").addClass("bg-light").removeClass("bg-kdtteal");
   $(this).removeClass("bg-light").addClass("bg-kdtteal");
 
+  showCards();
 });
 
 $(document).on("click", "#orderByDateIndex", function() {
@@ -306,8 +312,6 @@ function ifSmallScreen(){
     }
   } else {
     $(".menu-two").hide();
-
-
   }
 }
 
@@ -333,4 +337,21 @@ function showHomeData(){//bodehhhhhhhhhhhhh
     }
   );
 
+}
+
+function showCards(){ //ETO GAGAWEN
+  var empNum = empDetails["empNum"];
+
+  $.post(
+    "ajax/WALAKOMAISIP.php",
+    {
+      empNum: empNum,
+      homeCard: homeCard,
+
+    },
+    function (data) {
+      $("cardsContainer").html(data);
+      
+    }
+  );
 }
