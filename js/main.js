@@ -342,16 +342,16 @@ function showHomeData(){//bodehhhhhhhhhhhhh
 function showCards(){ //ETO GAGAWEN
   var empNum = empDetails["empNum"];
 
-  $.post(
-    "ajax/WALAKOMAISIP.php",
-    {
-      empNum: empNum,
-      homeCard: homeCard,
+  // $.post(
+  //   "ajax/showCards.php",
+  //   {
+  //     empNum: empNum,
+  //     homeCard: homeCard,
 
-    },
-    function (data) {
-      $("cardsContainer").html(data);
+  //   },
+  //   function (data) {
+  //     $("cardsContainer").html(data);
       
-    }
-  );
+  //   }
+  // );
 }
