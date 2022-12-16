@@ -290,7 +290,7 @@ function adminCheck() {
 }
 
 function ConfirmCheck(){
-  var confirm = '487';
+  var confirm = '121'; //emp num ni maam arlene
   var empId = empDetails["empNum"];
 
   if(empId == confirm){
