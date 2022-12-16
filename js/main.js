@@ -282,6 +282,7 @@ function adminCheck() {
       adGroup = $.parseJSON(data);
       if (adGroup.length < 1) {
         $("#dashboard").hide();
+        $("#leavereport").hide();
       } else {
         checkNotif();
       }
