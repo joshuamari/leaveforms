@@ -1,0 +1,40 @@
+<?php
+require_once '../Includes/dbconnectkdtph.php';
+date_default_timezone_set("Asia/Manila");
+
+$deetsQ="SELECT ep.fldFirstname,kl.fldOUtlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum=$l_eid";
+$deetsStmt=$connkdt->query($deetsQ);
+$deetsArr=$deetsStmt->fetchAll();
+foreach($deetsArr AS $deets){
+    $userFN=$deets['fldFirstName'];
+    $userOL=$deets['fldOutlook'];
+}
+$to=$userOL;
+
+//email code start
+
+$headers = "MIME-Version: 1.0" . "\r\n";
+$headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+$headers .= "From: kdtdev01-kdt@corp.khi.co.jp";
+$subject='CANCELLED: Leave Application';
+$msg="
+<html>
+<head>
+<title>Leave Application</title>
+</head>
+<body>
+Dear $userFN-san,<br><br>Good day!<br><br>Your leave application filed on \"<b>$l_file</b>\" <br><br>has been cancelled due to:<br><br><b>$remarks</b><br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
+</body>
+</html>
+";
+// ini_set('SMTP','mail01.khi.co.jp');
+// ini_set('smtp_port',25);
+if(mail($to,$subject,$msg,$headers)){
+    echo "Success";
+}
+else{
+    echo "Failed";
+}
+
+
+?>
