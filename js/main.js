@@ -299,7 +299,7 @@ function adminCheck() {
 
 function ConfirmCheck(){
   // var confirm = '121'; //emp num ni maam arlene
-  var confirm = '487'; //emp num ni maam arlene
+  var confirm = '121'; 
   var empId = empDetails["empNum"];
 
   if(empId == confirm){

@@ -554,56 +554,38 @@ function EmergencyLeave() {
       counter: counter,
       approvers: approvers,
     },
-    function (data) {
-      
+      function (data) {
         el = data;
-
-        if (el > max) {
-          start = +max; //15
-          differ = el - start; //20
+  
+        if (el ==0) {
+          // start = +max; //15
+          // differ = ml - start; //20
           $(".warn2").removeClass("d-none");
-
-          let progress = setInterval(() => {
-            if (start < el) {
-              secret++;
-              progressEnd();
-            } else {
-              secret--;
-              progressEnd();
-            }
-
-            function progressEnd() {
-              value.textContent = `-${differ}`;
-
-              progressCircular.style.background = `conic-gradient(#e60012 ${
-                secret * 51.42857142857143
-              }deg, #ffc107 0deg )`;
-
-              if (secret == differ) {
-                clearInterval(progress);
-                el = "";
-              }
-            }
-          }, 80);
-        } else {
+          progressCircular.style.background = `conic-gradient(#e60012 ${
+            secret * 24
+          }deg, #dc3545 0deg )`;
+      
+          value.textContent = "0";
+        } 
+        else {
           let progress = setInterval(() => {
             progressEnd();
-
+  
             function progressEnd() {
               value.textContent = `${start}`;
-
+  
               progressCircular.style.background = `conic-gradient(#ffc107 ${
                 start * 51.42857142857143
               }deg, #d8d8d8 0deg)`;
-
+  
               if (start == el) {
                 clearInterval(progress);
                 el = "";
               }
-
+  
               start+=0.25;
             }
-          }, 80);
+          }, 40);
         }
       }
     );
@@ -630,7 +612,7 @@ function MaternityLeave() {
     function (data) {
       ml = data;
 
-      if (ml == 0) {
+      if (ml ==0) {
         // start = +max; //15
         // differ = ml - start; //20
         $(".warn2").removeClass("d-none");
@@ -707,7 +689,7 @@ function PaternityLeave() {
     function (data) {
       pl = data;
 
-      if (pl == 0) {
+      if (pl ==0) {
         
         $(".warn2").removeClass("d-none");
 
@@ -756,7 +738,7 @@ function PaternityLeave() {
 
             start+=0.25;
           }
-        }, 80);
+        }, 40);
       }
     }
   );
@@ -784,7 +766,7 @@ function SickLeave() {
     function (data) {
       booked = data;
 
-    if(booked <1){
+    if(booked ==0){
       $(".warn1").removeClass("d-none");
        
 
@@ -812,7 +794,7 @@ function SickLeave() {
         }
         start+=0.25;
       }
-    }, 80);
+    }, 40);
   }
     }
   );
@@ -933,7 +915,7 @@ function VacLeave() {
             }
             start+=0.25;
           }
-        }, 80);
+        }, 40);
       }
     }
   );

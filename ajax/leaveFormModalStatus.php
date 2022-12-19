@@ -82,7 +82,7 @@ $statement='';
                     $p1NameStmt=$connkdt->query($p1NameQ);
                     $p1Name=$p1NameStmt->fetchColumn();
                     $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Accepted by $p1Name'>
-                    <p class='m-0'>$P1</p>
+                    <p class='m-0 fw-semibold text-light fs-3'>$P1</p>
                   </div>";
                     $countP1++;
                 }
@@ -93,7 +93,7 @@ $statement='';
                     $p1NameStmt=$connkdt->query($p1NameQ);
                     $p1Name=$p1NameStmt->fetchColumn();
                     $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Rejected by $p1Name'>
-                    <p class='m-0'>$P1</p>
+                    <p class='m-0 fw-semibold text-light fs-3'>$P1</p>
                   </div>";
                     $countP1++;
                 }
@@ -118,7 +118,7 @@ $statement='';
                     $p2NameStmt=$connkdt->query($p2NameQ);
                     $p2Name=$p2NameStmt->fetchColumn();
                     $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Accepted by $p2Name'>
-                    <p class='m-0'>$P2</p>
+                    <p class='m-0 fw-semibold text-light fs-3'>$P2</p>
                   </div>";
                     $countP2++;
                 }
@@ -129,7 +129,7 @@ $statement='';
                     $p2NameStmt=$connkdt->query($p2NameQ);
                     $p2Name=$p2NameStmt->fetchColumn();
                     $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Rejected by $p2Name'>
-                    <p class='m-0'>$P2</p>
+                    <p class='m-0 fw-semibold text-light fs-3'>$P2</p>
                   </div>";
                     $countP2++;
                 }
@@ -154,7 +154,7 @@ $statement='';
                     $p3NameStmt=$connkdt->query($p3NameQ);
                     $p3Name=$p3NameStmt->fetchColumn();
                     $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Accepted by $p3Name'>
-                    <p class='m-0'>$P3</p>
+                    <p class='m-0 fw-semibold text-light fs-3'>$P3</p>
                   </div>";
                     $countP3++;
                 }
@@ -165,7 +165,7 @@ $statement='';
                     $p3NameStmt=$connkdt->query($p3NameQ);
                     $p3Name=$p3NameStmt->fetchColumn();
                     $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Rejected by $p3Name'>
-                    <p class='m-0'>$P3</p>
+                    <p class='m-0 fw-semibold text-light fs-3'>$P3</p>
                   </div>";
                     $countP3++;
                 }
@@ -190,7 +190,7 @@ $statement='';
                     $p4NameStmt=$connkdt->query($p4NameQ);
                     $p4Name=$p4NameStmt->fetchColumn();
                     $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Accepted by $p4Name'>
-                    <p class='m-0'>$P4</p>
+                    <p class='m-0 fw-semibold text-light fs-3'>$P4</p>
                   </div>";
                     $countP4++;
                 }
@@ -201,7 +201,7 @@ $statement='';
                     $p4NameStmt=$connkdt->query($p4NameQ);
                     $p4Name=$p4NameStmt->fetchColumn();
                     $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Rejected by $p4Name'>
-                    <p class='m-0'>$P4</p>
+                    <p class='m-0 fw-semibold text-light fs-3'>$P4</p>
                   </div>";
                     $countP4++;
                 }
@@ -223,7 +223,7 @@ $statement='';
             $pNameStmt=$connkdt->query($pNameQ);
             $pName=$pNameStmt->fetchColumn();
             $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Accepted by $pName'>
-                    <p class='m-0'>$P</p>
+                    <p class='m-0 fw-semibold text-light'>$P</p>
                   </div>";
         
         }
@@ -234,7 +234,7 @@ $statement='';
             $pNameStmt=$connkdt->query($pNameQ);
             $pName=$pNameStmt->fetchColumn();
             $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 75px; width: 75px; border-radius: 50%' title='Rejected by $pName'>
-                    <p class='m-0'>$P</p>
+                    <p class='m-0 fw-semibold text-light'>$P</p>
                   </div>";
         
         }
