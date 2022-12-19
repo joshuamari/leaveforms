@@ -187,7 +187,16 @@ if($process=="right"){
         $st="0_".$mgaP4['fldEmployeeNum'];
         $statement.=" AND l_status NOT LIKE '%$st%'";
     }
-    $leaveQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' $statement";
+
+    $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum=$eNum";
+    $grpStmt=$connkdt->query($grpQ);
+    $fldGrp=$grpStmt->fetchAll();
+    foreach($fldGrp AS $maingrp){
+        $groupniya=$maingrp['fldGroup'];
+        
+    }
+
+    $leaveQ="SELECT DISTINCT l_ename, l_type, l_sdate, l_edate FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' $statement";
     $leaveStmt=$conn->query($leaveQ);
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){
@@ -219,10 +228,10 @@ if($process=="right"){
                 
                 $output .= "<tr>
                 <td class='col-1'>
-                    <div class='imgBx'><img src='images/image1.jpg'></div>
+                    <div class='imgBx'><img src='images/user.png'></div>
                 </td>
                 <td class='col-11 text-start info'>
-                    <h4>" . $l_ename . "<br><span>" . $l_type . "</span></h4>
+                    <h4>" . $l_ename . "<br><span>" . $groupniya . " - " . $l_type . "</span></h4>
                 </td>
                 </tr>";
                 $leaves++;

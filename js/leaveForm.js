@@ -484,7 +484,7 @@ function showLeave() {
 
 // count business days only
 function BusinessDate() {
-  if($("#startDate").val()=="wday"){
+  if($("#selectDay").val()=="wday"){
     var d1 = new Date($("#startDate").val());
     var d2 = new Date($("#endDate").val());
     var diff = getBusinessDatesCount(d1, d2);
@@ -570,7 +570,7 @@ function EmergencyLeave() {
                 el = "";
               }
 
-              start++;
+              start+=0.25;
             }
           }, 80);
         }
@@ -647,7 +647,7 @@ function MaternityLeave() {
               ml = "";
             }
 
-            start++;
+            start+=0.25;
           }
         }, 10);
       }
@@ -723,7 +723,7 @@ function PaternityLeave() {
               pl = "";
             }
 
-            start++;
+            start+=0.25;
           }
         }, 80);
       }
@@ -752,8 +752,8 @@ function SickLeave() {
     },
     function (data) {
       booked = data;
-      
-    if(booked == 0){
+      console.log(booked)
+    if(booked <1){
       $(".warn1").removeClass("d-none");
        
 
@@ -774,12 +774,12 @@ function SickLeave() {
         progressCircular.style.background = `conic-gradient(rgb(0,150,136) ${
           start * 24
         }deg, #d8d8d8 0deg)`;
-
+        console.log(start)
         if (start == booked) {
           clearInterval(progress);
           booked = "";
         }
-        start++;
+        start+=0.25;
       }
     }, 80);
   }
@@ -899,7 +899,7 @@ function VacLeave() {
               clearInterval(progress);
               taken = "";
             }
-            start++;
+            start+=0.25;
           }
         }, 80);
       }
@@ -907,47 +907,47 @@ function VacLeave() {
   );
 }
 
-function leaveWOP() {
-  var counter = 6;
-  let progressCircular = document.querySelector(".remaining");
-  let value = document.querySelector(".remain");
-  let start = 0;
-  var empnum = empDetails["empNum"];
-  var lwop = 0;
+// function leaveWOP() {
+//   var counter = 6;
+//   let progressCircular = document.querySelector(".remaining");
+//   let value = document.querySelector(".remain");
+//   let start = 0;
+//   var empnum = empDetails["empNum"];
+//   var lwop = 0;
 
   
-  $.post(
-    "ajax/countLeave.php",
-    {
-      l_eid: empnum,
-      counter: counter,
-      approvers: approvers,
-    },
-    function (data) {
-      lwop = data;
+//   $.post(
+//     "ajax/countLeave.php",
+//     {
+//       l_eid: empnum,
+//       counter: counter,
+//       approvers: approvers,
+//     },
+//     function (data) {
+//       lwop = data;
 
 
-      let progress = setInterval(() => {
-        progressEnd();
+//       let progress = setInterval(() => {
+//         progressEnd();
 
-        function progressEnd() {
-          value.textContent = `${start}`;
+//         function progressEnd() {
+//           value.textContent = `${start}`;
 
-          progressCircular.style.background = `conic-gradient(#e77400 ${
-            start * 12
-          }deg, #d8d8d8 0deg)`;
+//           progressCircular.style.background = `conic-gradient(#e77400 ${
+//             start * 12
+//           }deg, #d8d8d8 0deg)`;
 
-          if (start == lwop) {
-            clearInterval(progress);
-            lwop = "";
-          }
+//           if (start == lwop) {
+//             clearInterval(progress);
+//             lwop = "";
+//           }
 
-          start++;
-        }
-      }, 50);
-   }
-  );
-}
+//           start++;
+//         }
+//       }, 50);
+//    }
+//   );
+// }
 
 
 function addLeaveGender() {

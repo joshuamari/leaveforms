@@ -198,8 +198,8 @@ $(document).on('click', '#btn-apply', function () {
       }
       
       
-      console.log(extension);
-      console.log(upload);
+      console.log(duration+"eto yon");
+ 
       
 
 
@@ -301,6 +301,7 @@ $(document).on('click', '#btn-clear', function () {
 $(document).on("change", "#selectDay", function () {
     var selectedDay = $("#selectDay").val();
     $("#selectDay").removeClass(".border border-danger");
+    $("#duration").val("");
     $("#p2").text("");
 
     if (selectedDay == "wday") {
@@ -439,12 +440,13 @@ function dateValidation() {
 }
 // count business days only
 function BusinessDate() {
-    if($("#startDate").val()=="wday"){
+    if($("#selectDay").val()=="wday"){
         var d1 = new Date($("#startDate").val());
         var d2 = new Date($("#endDate").val());
         var diff = getBusinessDatesCount(d1, d2);
         $("#duration").val(diff);
       }
+     
 }
 
 //panglagay sa table
