@@ -102,6 +102,7 @@ if (isloadedLeaveConfirm != "load") {
         else {
 
             $.post('ajax/confirmationAccepted.php', {
+                empName:empDetails['empFName'],
                 remarks: rejectReason,
                 sid: idGlobal,
             }, function (data) {
