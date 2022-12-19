@@ -46,7 +46,7 @@ $(document).ready(function () {
         
         getApprover();
         showLeave();
-        dateValidation();
+        // minDate(); //BAGO TO
         addLeaveGender();
         
       }
@@ -290,6 +290,7 @@ if (isloadedLeaveForm != "load") {
       $("#p3").removeClass("col-6").addClass("col-12");
       $("#duration").val(0.5);
     }
+    BusinessDate();
   });
 
   $(document).on("click", "#orderByDate", function () {
@@ -307,6 +308,7 @@ if (isloadedLeaveForm != "load") {
     $("#endDate").removeClass(".border border-danger");
     $("#duration").removeClass(".border border-danger");
     $("#p3,#p4,#p8").text("");
+    dateValidation(this);//BAGO RIN TO
   });
 
   $(document).on("change", "#startDate", function () {
@@ -317,6 +319,7 @@ if (isloadedLeaveForm != "load") {
     $("#endDate").removeClass(".border border-danger");
     $("#duration").removeClass(".border border-danger");
     $("#p3,#p4,#p8").text("");
+    dateValidation(this);//BAGO RIN TO
   });
 
   $(document).on("change", "#dbselLeave", function () {
@@ -399,45 +402,70 @@ if (isloadedLeaveForm != "load") {
   };
 
   //no weekends
-  const picker = document.getElementById("startDate");
-  const picker1 = document.getElementById("endDate");
-  picker.addEventListener("input", function (e) {
-    var day = new Date(this.value).getUTCDay();
-    if ([6, 0].includes(day)) {
-      e.preventDefault();
-      this.value = "";
-      alert("Weekends not allowed");
-    }
-  });
-  picker1.addEventListener("input", function (e) {
-    var day = new Date(this.value).getUTCDay();
-    if ([6, 0].includes(day)) {
-      e.preventDefault();
-      this.value = "";
-      alert("Weekends not allowed");
-    }
-  });
+  // const picker = document.getElementById("startDate");
+  // const picker1 = document.getElementById("endDate");
+  // picker.addEventListener("input", function (e) {
+  //   var day = new Date(this.value).getUTCDay();
+  //   if ([6, 0].includes(day)) {
+  //     e.preventDefault();
+  //     this.value = "";
+  //     alert("Weekends not allowed");
+  //   }
+  // });
+  // picker1.addEventListener("input", function (e) {
+  //   var day = new Date(this.value).getUTCDay();
+  //   if ([6, 0].includes(day)) {
+  //     e.preventDefault();
+  //     this.value = "";
+  //     alert("Weekends not allowed");
+  //   }
+  // });
 }
 isloadedLeaveForm = "load";
 
 //date validation
-function dateValidation() {
-  var dtToday = new Date();
-  var month = dtToday.getMonth();
-  var day = dtToday.getDate();
-  var endday = dtToday.getDate() + 14;
-  var year = dtToday.getFullYear();
-  if (month < 10) {
-    month = "0" + month.toString();
-  }
-  if (day < 10) {
-    day = "0" + day.toString();
-  }
+function minDate() {
+  // var dtToday = new Date();
+  // var month = dtToday.getMonth();
+  // var day = dtToday.getDate();
+  // var endday = dtToday.getDate() + 14;
+  // var year = dtToday.getFullYear();
+  // if (month < 10) {
+  //   month = "0" + month.toString();
+  // }
+  // if (day < 10) {
+  //   day = "0" + day.toString();
+  // }
 
-  var minDate = year + "-" + month + "-" + day;
-  $("#startDate").attr("min", minDate);
+  // var minDate = year + "-" + month + "-" + day;
+  $.ajax({
+    url: "ajax/minDate.php",
+    success: function (data) {
+      console.log(data.trim());
+      $("#startDate").attr("min",data.trim());
+    }
+  });
+  // $("#startDate").attr("min", minDate);
 }
-
+function dateValidation(iVal){
+  var dtSel = $(iVal).val();
+  $.post("ajax/dateValidation.php",
+   {
+    dtSel:dtSel
+   },
+    function (data) {
+      var isWorkDay=$.parseJSON(data);
+      console.log(isWorkDay);
+      if(!isWorkDay){
+        alert("Weekends/Holidays not allowed");
+        $(iVal).val('');
+        if($(iVal).attr("id")=="startDate"){
+          $("#endDate").val('');
+        }
+      }
+    },
+  );
+}
 function showLeave() {
   var eid = $("#eid").val();
   var selectLeave = $("#leave_select").val(); //////////////////pakipasok sa php for sorting
