@@ -17,7 +17,7 @@ body {
     background: #ececec;
 }
 
-.home-content{
+.home-content-leaveform{
     align-items: center;
     width: 100%;
     height: 100%;
@@ -340,5 +340,6 @@ padding: 0px;
 }
 @media (min-width: 992px) and (max-width: 991px){
 
+    
 }
 
