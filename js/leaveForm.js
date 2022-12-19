@@ -209,7 +209,7 @@ if (isloadedLeaveForm != "load") {
     fd.append("eDate", eDate);
     fd.append("reason", reason);
     fd.append("selSvId", selSvId);
-
+    console.log(errorCheck)
     if (errorCheck > 0) {
       return;
     } else {
@@ -221,7 +221,7 @@ if (isloadedLeaveForm != "load") {
         cache: false,
         processData: false,
         success: function (data) {
-          console.log(data);
+         
           VacLeave();
           showLeave();
           SickLeave();
@@ -335,7 +335,7 @@ if (isloadedLeaveForm != "load") {
     }
     $(".warn2").addClass("d-none");
 
-    console.log(dbselLeave);
+
 
   });
 
@@ -375,7 +375,7 @@ if (isloadedLeaveForm != "load") {
       empID:empID
     },
       function (data) {
-        console.log(data);
+      
         $('#lfModalStatus').html(data);
       }
     );
@@ -441,7 +441,7 @@ function minDate() {
   $.ajax({
     url: "ajax/minDate.php",
     success: function (data) {
-      console.log(data.trim());
+
       $("#startDate").attr("min",data.trim());
     }
   });
@@ -455,7 +455,7 @@ function dateValidation(iVal){
    },
     function (data) {
       var isWorkDay=$.parseJSON(data);
-      console.log(isWorkDay);
+
       if(!isWorkDay){
         alert("Weekends/Holidays not allowed");
         $(iVal).val('');
@@ -504,7 +504,10 @@ function showLeave() {
       leave: selectLeave,
     },
     function (data) {
+
       $("tbody").html(data);
+      VacLeave();
+      SickLeave();
       // tryLang();
     }
   );
@@ -780,7 +783,7 @@ function SickLeave() {
     },
     function (data) {
       booked = data;
-      console.log(booked)
+
     if(booked <1){
       $(".warn1").removeClass("d-none");
        
@@ -802,7 +805,7 @@ function SickLeave() {
         progressCircular.style.background = `conic-gradient(rgb(0,150,136) ${
           start * 24
         }deg, #d8d8d8 0deg)`;
-        console.log(start)
+
         if (start == booked) {
           clearInterval(progress);
           booked = "";
@@ -867,6 +870,7 @@ function VacLeave() {
       approvers: approvers,
     },
     function (data) {
+      console.log(data + "COUNT")
       taken = data;
       if (taken == 0) {
 
@@ -999,6 +1003,7 @@ function addLeaveGender() {
 }
 
 function getApprover() {
+  $.ajaxSetup({async: false});
   $.post(
     "ajax/getApprover.php",
     {
@@ -1007,12 +1012,10 @@ function getApprover() {
     },
     function (data) {
       approvers = data.trim();
-      console.log("ito approvers");
-      console.log(approvers);
-      VacLeave();
-      SickLeave();
+      
     }
   );
+  $.ajaxSetup({async: true});
 }
 
 

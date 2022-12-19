@@ -10,6 +10,8 @@ switch (document.location.hostname) //get Root Folder
         rootFolder = '//kdt-ph/update_test/';
         break;
 }
+var empDetails = [];
+var approvers = "";
 var homeCard;
 $(document).ready(function () {
   // let list = document.querySelectorAll('.navigation li');
@@ -64,9 +66,11 @@ $(document).ready(function () {
         adminCheck();
         ConfirmCheck();
         ifSmallScreen();
-        $("#active-cards").click();
+        getApprover();
+        // $("#active-cards").click();
+        showCards();
       }
-    },
+    },async:false
   });
 
   $(".sidebar").toggleClass("close");
@@ -185,7 +189,7 @@ $(document).on("click", "#all-cards", function () {
 
 $(document).on("click", "#orderByDateIndex", function() {
   $(this).toggleClass("desc");
-  console.log("clicked");
+
   showHomeData();
 });
 $(document).on("search", "#searchbar", function () {
@@ -284,9 +288,10 @@ function adminCheck() {
       adGroup = $.parseJSON(data);
       if (adGroup.length < 1) {
         $("#dashboard").hide();
-        $("#leavereport").hide();
+        
       } else {
         checkNotif();
+        $("#leavereport").show();
       }
     }
   ); 
@@ -299,6 +304,7 @@ function ConfirmCheck(){
 
   if(empId == confirm){
     checkConfirmationNotif();
+    $("#leavereport").show();
   }
   else{
     $('#leave-confirmation').hide();
@@ -319,43 +325,59 @@ function ifSmallScreen(){
   }
 }
 
-function showHomeData(){//bodehhhhhhhhhhhhh
-  var search = $("#homesearchbar").val();
-  var eNum = empDetails["empNum"];
-  if ($("#orderByDateIndex").hasClass("desc")) {
-    sort = 0;
-  } else {
-    sort = 1;
-  }
+// function showHomeData(){//bodehhhhhhhhhhhhh
+//   var search = $("#homesearchbar").val();
+//   var eNum = empDetails["empNum"];
+//   if ($("#orderByDateIndex").hasClass("desc")) {
+//     sort = 0;
+//   } else {
+//     sort = 1;
+//   }
 
-  $.post(
-    "ajax/myReqForms.php",
-    {
-      sort: sort,
-      eNum: eNum,
-      search: search,
-    },
-    function (data) {
-      $(".home-body").html(data);
+//   $.post(
+//     "ajax/myReqForms.php",
+//     {
+//       sort: sort,
+//       eNum: eNum,
+//       search: search,
+//     },
+//     function (data) {
+//       $(".home-body").html(data);
       
-    }
-  );
+//     }
+//   );
 
-}
+// }
 
 function showCards(){ //ETO GAGAWEN
   var empNum = empDetails["empNum"];
+  $.post(
+    "ajax/showCards.php",
+    {
+      empNum: empNum,
+      homeCard: homeCard,
+      approvers: approvers,
 
-  // $.post(
-  //   "ajax/showCards.php",
-  //   {
-  //     empNum: empNum,
-  //     homeCard: homeCard,
-
-  //   },
-  //   function (data) {
-  //     $("cardsContainer").html(data);
+    },
+    function (data) {
+  
+      $("#cardsContainer").html(data);
       
-  //   }
-  // );
+    }
+  );
+}
+function getApprover() {
+  $.ajaxSetup({async: false});
+  $.post(
+    "ajax/getApprover.php",
+    {
+      empNum: empDetails["empNum"],
+      empGroup: empDetails["empGroup"],
+    },
+    function (data) {
+      approvers = data.trim();
+   
+    }
+  );
+  $.ajaxSetup({async: true});
 }
