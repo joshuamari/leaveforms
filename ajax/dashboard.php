@@ -188,19 +188,21 @@ if($process=="right"){
         $statement.=" AND l_status NOT LIKE '%$st%'";
     }
 
-    $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum=$eNum";
-    $grpStmt=$connkdt->query($grpQ);
-    $fldGrp=$grpStmt->fetchAll();
-    foreach($fldGrp AS $maingrp){
-        $groupniya=$maingrp['fldGroup'];
-        
-    }
+    
 
-    $leaveQ="SELECT DISTINCT l_ename, l_type, l_sdate, l_edate FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' $statement";
+    $leaveQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' $statement GROUP BY l_eid;";
     $leaveStmt=$conn->query($leaveQ);
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){
         foreach($arrLeave as $leav){
+            $l_eid=$leav['l_eid'];
+            $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum=$l_eid";
+            $grpStmt=$connkdt->query($grpQ);
+            $fldGrp=$grpStmt->fetchAll();
+            foreach($fldGrp AS $maingrp){
+                $groupniya=$maingrp['fldGroup'];
+                
+            }
             $sdate=strtotime($leav['l_sdate']);
             $edate=strtotime($leav['l_edate']);
             $tDay=strtotime($today);

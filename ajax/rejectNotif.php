@@ -2,7 +2,7 @@
 require_once '../Includes/dbconnectkdtph.php';
 date_default_timezone_set("Asia/Manila");
 
-$deetsQ="SELECT ep.fldFirstname,kl.fldOUtlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum=$l_eid";
+$deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum=$l_eid";
 $deetsStmt=$connkdt->query($deetsQ);
 $deetsArr=$deetsStmt->fetchAll();
 foreach($deetsArr AS $deets){

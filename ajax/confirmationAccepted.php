@@ -13,7 +13,7 @@ $remarks = $_REQUEST['remarks'];
 }
 $duration=0;
 $l_type="";
-$durationQ="SELECT l_duration,l_type,l_eid,l_remarks,l_lwop FROM leave_info WHERE l_id=:leaveID";
+$durationQ="SELECT * FROM leave_info WHERE l_id=:leaveID";
 $durationStmt=$conn->prepare($durationQ);
 $durationStmt->execute([":leaveID"=>$leaveID]);
 $durArr=$durationStmt->fetchAll();
@@ -95,6 +95,8 @@ else{
 $confirmQ="UPDATE leave_info SET l_remarks=:remarks WHERE l_id=:leaveID";
 $confirmStmt=$conn->prepare($confirmQ);
 $confirmStmt->execute([":remarks"=>$remarks,":leaveID"=>$leaveID]);
-include "rejectNotif.php";
+if($remarks!=1){
+    include "rejectNotif.php";
+}
 echo "test";
 #endregion
