@@ -321,7 +321,7 @@ footer{
     background: #e0e1e7;
     align-items: center;
     width: 100%;
-    /* min-height: 90vh ; */
+    min-height: 90vh;
     padding: 0 20px 0 20px;
 }
 
@@ -1020,6 +1020,9 @@ max-height: 650px;
 .grid .card .content .details .checkers{
     display: inline-flex;
     gap: 0.4em;
+}
+.nodisp{
+    opacity:0.2;
 }
 
 
