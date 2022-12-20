@@ -503,7 +503,7 @@ function getMember(){
         
     }, function (data) {
         
-        $('#selectEmp').append(data);
+        $('#selectEmp').html(data);
 
     });
 }
