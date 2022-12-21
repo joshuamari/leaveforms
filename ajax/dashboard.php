@@ -164,7 +164,7 @@ if($process=="left"){
     <button type='button' class='accept-btn  col-3' data-bs-toggle='modal' data-bs-target='#acceptModal' title='Accept' data-sid=" . $l_id . " $disableAccept>
     <i class='bx bxs-like' ></i>
     </button>
-    <button type='button' class='reject-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' title='Reject' data-sid=" . $l_id . " $disableReject>
+    <button type='button' class='reject-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModalDashboard' title='Reject' data-sid=" . $l_id . " $disableReject>
     <i class='fa fa-ban'></i>
     </button></td>
     

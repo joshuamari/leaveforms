@@ -13,15 +13,15 @@ $(document).ready(function () {
       if (empDetails.length < 1) {
         window.location.href = rootFolder + "/welcome"; //if result is 0, redirect to log in page
       } else {
-        console.log(empDetails);
-        console.log("logged in: employee#" + empDetails["empRole"]);
-        console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
-        console.log(
-          "logged in : firstname" +
-            empDetails["empFName"] +
-            " " +
-            empDetails["empSName"]
-        );
+        // console.log(empDetails);
+        // console.log("logged in: employee#" + empDetails["empRole"]);
+        // console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
+        // console.log(
+        //   "logged in : firstname" +
+        //     empDetails["empFName"] +
+        //     " " +
+        //     empDetails["empSName"]
+        // );
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
 
@@ -97,15 +97,30 @@ if (isloaded != "load") {
   });
   $(document).on("click", ".reject-btn", function () {
     stat = "0";
-    idGlobal = $(this).attr("data-sid");
+    idGlobal = $(this).attr("data-sid");console.log("pinindto")
   });
-  $(document).on("click", ".reject-confirm", function () {
+  $(document).on("click", ".reject-confirm", function () {//BAGO DITOOOOOOOOOOOOOOOOOOOOO
     var empId = empDetails["empNum"];
+    var rejectReason = $('#rejectReasondashboard').val();
+    var errorCheck = 0;
+    
+
+    if (rejectReason == '' || Number.isInteger(parseFloat(rejectReason))){
+      $('#p5').text('Please input valid reason');
+      $('#rejectReasondashboard').addClass(".border border-danger");
+      errorCheck++;
+  }
+  
+  if (errorCheck > 0) {
+      return;
+    }
+  else {
     $.post(
       "ajax/status.php",
       {
         empId: empId,
         sid: idGlobal,
+        remarks: rejectReason,
         stat: stat,
       },
       function (data) {
@@ -113,14 +128,18 @@ if (isloaded != "load") {
         getData();
         leaveToday();
         countDashboard();
-        
+        $('#rejectReasondashboard').val("");
         $(".btn-close").click();
         $("#closeview").click();
       }
     );
+  }
   });
 
-
+  $(document).on('click','#rejectReasondashboard', function(){
+    $('#p5').text('');
+    $('#rejectReasondashboard').removeClass(".border border-danger");
+  });
 
   $(document).on("click", "#c-pending", function () {
     $(".pending").addClass("active");
@@ -255,7 +274,6 @@ if (isloaded != "load") {
   $(document).on("click", "#orderByDateD", function () {
     $(this).toggleClass("desc");
     getData();
-    console.log("clicked");
   });
 
   $(document).on("search", "#searchbar", function () {
@@ -344,7 +362,6 @@ function leaveToday() {
       eNum: eNum,
     },
     function (data) {
-      console.log(data)
       $(".leavetoday").html(data);
     }
   );

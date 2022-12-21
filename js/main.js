@@ -73,7 +73,7 @@ $(document).ready(function () {
     },async:false
   });
 
-  $(".sidebar").toggleClass("close");
+
   
 
 });
@@ -111,6 +111,7 @@ let sidebarBtn2 = document.querySelector(".menu-two");
 // console.log(sidebarBtn);
 sidebarBtn.addEventListener("click", () => {
   $(".sidebar").toggleClass("close");
+  console.log("pinindot")
 });
 sidebarBtn2.addEventListener("click", () => {
   $(".sidebar").addClass("close");
@@ -324,30 +325,6 @@ function ifSmallScreen(){
     $(".menu-two").hide();
   }
 }
-
-// function showHomeData(){//bodehhhhhhhhhhhhh
-//   var search = $("#homesearchbar").val();
-//   var eNum = empDetails["empNum"];
-//   if ($("#orderByDateIndex").hasClass("desc")) {
-//     sort = 0;
-//   } else {
-//     sort = 1;
-//   }
-
-//   $.post(
-//     "ajax/myReqForms.php",
-//     {
-//       sort: sort,
-//       eNum: eNum,
-//       search: search,
-//     },
-//     function (data) {
-//       $(".home-body").html(data);
-      
-//     }
-//   );
-
-// }
 
 function showCards(){ //ETO GAGAWEN
   var empNum = empDetails["empNum"];
