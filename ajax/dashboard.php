@@ -178,25 +178,27 @@ if($process=="left"){
 #endregion
 #region mini dashboard
 if($process=="right"){
-    $leaves=0;
-    $statement=" AND l_status NOT LIKE '%0_446%'";
-    $p4Q="SELECT * FROM formspic WHERE fldRole=4";
-    $p4Stmt=$connkdt->query($p4Q);
-    $arrP4=$p4Stmt->fetchAll();
-    foreach($arrP4 AS $mgaP4){
-        $st="0_".$mgaP4['fldEmployeeNum'];
-        $statement.=" AND l_status NOT LIKE '%$st%'";
-    }
+    // $statement=" AND l_status NOT LIKE '%0_446%'";
+    // $p4Q="SELECT * FROM formspic WHERE fldRole=4";
+    // $p4Stmt=$connkdt->query($p4Q);
+    // $arrP4=$p4Stmt->fetchAll();
+    // foreach($arrP4 AS $mgaP4){
+    //     $st="0_".$mgaP4['fldEmployeeNum'];
+    //     $statement.=" AND l_status NOT LIKE '%$st%'";
+    // }
 
     
 
-    $leaveQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' $statement AND l_eid IN $dbList GROUP BY l_eid";
-    echo $leaveQ;
+    $leaveQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' AND l_eid IN $dbList GROUP BY l_eid ";
     $leaveStmt=$conn->query($leaveQ);
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){
         foreach($arrLeave as $leav){
             $l_eid=$leav['l_eid'];
+            $lstat=$leav['l_status'];
+            if(substr_count($lstat,"1_")<1){
+                continue;
+            }
             $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum=$l_eid";
             $grpStmt=$connkdt->query($grpQ);
             $fldGrp=$grpStmt->fetchAll();
