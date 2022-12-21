@@ -2,11 +2,12 @@
 require_once '../Includes/dbconnectkdtph.php';
 date_default_timezone_set("Asia/Manila");
 
-$employeeNameQ="SELECT SELECT * FROM emp_prof WHERE fldEmployeeNum='$eid'";
+$employeeNameQ="SELECT * FROM emp_prof WHERE fldEmployeeNum='$eid'";
 $empStmt=$connkdt->query($employeeNameQ);
 $empArr=$empStmt->fetchAll();
-foreach($memArr AS $mem){
+foreach($empArr AS $mem){
     $member=$mem['fldFirstname']." ".$mem['fldSurname'];
+    $empGroup=$mem['fldGroup'];
 }
 
 $roleQ="SELECT * FROM formspic WHERE fldEmployeeNum='$eid'";
@@ -24,53 +25,72 @@ $arrApprover=$approversStmt->fetchAll();
 if(count($arrApprover)>0){
     foreach($arrApprover as $app){
         // array_push($approvers,$app['fldEmployeeNum']);
-        if($app['fldRole']==4){
-            $approvers=$app['fldEmployeeNum'];
-        }
-        $employeeNameQ="SELECT SELECT * FROM emp_prof WHERE fldEmployeeNum='$approvers'";
-        $empStmt=$connkdt->query($employeeNameQ);
-        $empArr=$empStmt->fetchAll();
-        foreach($memArr AS $mem){
-            $useFN=$mem['fldFirstname'];
-}
+        // if($app['fldRole']==4){
+        //     $approvers=$app['fldEmployeeNum'];
+        // }
+        // $employeeNameQ="SELECT * FROM emp_prof WHERE fldEmployeeNum='$approvers'";
+        // $empStmt=$connkdt->query($employeeNameQ);
+        // $empArr=$empStmt->fetchAll();
+        $appNum=$app['fldEmployeeNum'];
+        $deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum='$appNum'";
+            $deetsStmt=$connkdt->query($deetsQ);
+            $deetsArr=$deetsStmt->fetchAll();
+            foreach($deetsArr AS $deets){
+                $userFN=$deets['fldFirstName'];
+                $userOL=$deets['fldOutlook'];
+            }
+        sendPending($userOL,$userFN,$member,$todate,$sDate,$reason);
+        // foreach($memArr AS $mem){
+        //     $useFN=$mem['fldFirstname'];
+        //     $deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum=$approvers";
+        //     $deetsStmt=$connkdt->query($deetsQ);
+        //     $deetsArr=$deetsStmt->fetchAll();
+        //     foreach($deetsArr AS $deets){
+        //         $userFN=$deets['fldFirstName'];
+        //         $userOL=$deets['fldOutlook'];
+        //     }
+        //     $to=$userOL;
+        // }
 
     }
 }
 else{
-    $approvers='446';
+    $deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum='$kdtPresident' ORDER BY ep.fldID DESC";
+            $deetsStmt=$connkdt->query($deetsQ);
+            $deetsArr=$deetsStmt->fetchAll();
+            foreach($deetsArr AS $deets){
+                $userFN=$deets['fldFirstName'];
+                $userOL=$deets['fldOutlook'];
+            }
+    sendPending($userOL,$userFN,$member,$todate,$sDate,$reason);
 }
 
-$deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum=$approvers";
-$deetsStmt=$connkdt->query($deetsQ);
-$deetsArr=$deetsStmt->fetchAll();
-foreach($deetsArr AS $deets){
-    $userFN=$deets['fldFirstName'];
-    $userOL=$deets['fldOutlook'];
-}
-$to=$userOL;
+
 
 //email code start
+function sendPending($toEmail,$toName,$fromName,$fileDate,$startDate,$reasonLeave){
+    $headers = "MIME-Version: 1.0" . "\r\n";
+    $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+    $headers .= "From: kdtdev01-kdt@corp.khi.co.jp";
+    $subject='NEW PENDING: Leave Application';
+    $msg=`
+    <html>
+    <head>
+    <title>Leave Application</title>
+    </head>
+    <body>
+    Dear $toName-san,<br><br>Good day!<br><br>Your member $fromName filed a leave on $fileDate starting from $startDate due to $reasonLeave.<br><br>
+    Please access < href='http://kdt-ph/forms_test/index.html'>KDT FORMS</a> to take action.<br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
+    </body>
+    </html>
+    `;
+    // ini_set('SMTP','mail01.khi.co.jp');
+    // ini_set('smtp_port',25);
+    if(mail($to,$subject,$msg,$headers)){
+        echo "Success";
+    }
+    else{
+        echo "Failed";
+    }
+}
 
-$headers = "MIME-Version: 1.0" . "\r\n";
-$headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
-$headers .= "From: kdtdev01-kdt@corp.khi.co.jp";
-$subject='NEW PENDING: Leave Application';
-$msg=`
-<html>
-<head>
-<title>Leave Application</title>
-</head>
-<body>
-Dear $userFN-san,<br><br>Good day!<br><br>Your member $member filed a leave $todate starting on $sDate due to $reason.<br><br>
-Please access < href='http://kdt-ph/forms_test/index.html'>KDT FORMS</a> to take action.<br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
-</body>
-</html>
-`;
-// ini_set('SMTP','mail01.khi.co.jp');
-// ini_set('smtp_port',25);
-if(mail($to,$subject,$msg,$headers)){
-    echo "Success";
-}
-else{
-    echo "Failed";
-}
