@@ -20,7 +20,17 @@
     <script src="js/popper.js"></script>
     <script src="js/chart.js"></script>
     <!--#region BUSTER CALL  -->
-   
+    <script>
+      var busterCall = ["css/leaveReports.css"];
+      $.post("ajax/getVersion.php", {
+          busterCall : busterCall,
+          titleName: "Leave Reports"
+      },
+          function (data) {
+          $('head').html(data);
+          }
+      );
+  </script>
     <!--#endregion -->
   </head>
 

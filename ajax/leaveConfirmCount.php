@@ -16,13 +16,19 @@ switch ($top){
         $statusStatement="WHERE l_remarks IS NULL"; 
         break;
 }
-$output = "";
+$output = 0;
 
 #endregion
 #region Query Count
-$countQuery = "SELECT COUNT(*) FROM leave_info $statusStatement";
+$countQuery = "SELECT * FROM leave_info $statusStatement";
 $countStmt=$conn->query($countQuery);
-$output = $countStmt->fetchColumn();
+$countArr=$countStmt->fetchAll();
+foreach($countArr AS $cnts){
+    if(substr_count($cnts['l_status'],"1_")<2){
+        continue;
+    }
+    $output++;
+}
 #endregion
 echo $output;
 ?>

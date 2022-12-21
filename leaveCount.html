@@ -17,14 +17,23 @@
     <script src="js/popper.js"></script> 
     <!--#region BUSTER CALL  -->
     <script>
-        $.ajax({
-            url: "ajax/getVersion.php", success: function (result) {
-                var script = document.createElement("script");
-                script.src = "js/leaveCount.js?version=" + result;
-                $('head').append(script);
-                console.log('version: ' + result);
+        // $.ajax({
+        //     url: "ajax/getVersion.php", success: function (result) {
+        //         var script = document.createElement("script");
+        //         script.src = "js/leaveCount.js?version=" + result;
+        //         $('head').append(script);
+        //         console.log('version: ' + result);
+        //     }
+        // });
+        var busterCall = ["js/main.js","css/index.css","css/w3-kawasaki.css","js/leaveCount.js"];
+        $.post("ajax/getVersion.php", {
+            busterCall : busterCall,
+            titleName: "Leave Count"
+        },
+            function (data) {
+            $('head').html(data);
             }
-        });
+        );
     </script>
     <!--#endregion -->
 </head>

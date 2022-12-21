@@ -16,14 +16,23 @@
     <script src="js/popperjs.js"></script>
     <!--#region BUSTER CALL  -->
     <script>
-        $.ajax({
-            url: "ajax/getVersion.php", success: function (result) {
-                var script = document.createElement("script");
-                script.src = "js/trainingSetup.js?version=" + result;
-                $('head').append(script);
-                console.log('version: ' + result);
+        // $.ajax({
+        //     url: "ajax/getVersion.php", success: function (result) {
+        //         var script = document.createElement("script");
+        //         script.src = "js/trainingSetup.js?version=" + result;
+        //         $('head').append(script);
+        //         console.log('version: ' + result);
+        //     }
+        // });
+        var busterCall = ["js/main.js","css/index.css","css/w3-kawasaki.css","js/trainingSetup.js","css/id-request.css"];
+        $.post("ajax/getVersion.php", {
+            busterCall : busterCall,
+            titleName: "Training Setup Form"
+        },
+            function (data) {
+            $('head').html(data);
             }
-        });
+        );
     </script>
     <!--#endregion -->
 </head>

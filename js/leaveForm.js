@@ -45,6 +45,8 @@ $(document).ready(function () {
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
         
         getApprover();
+        VacLeave();
+        SickLeave();
         showLeave();
         // minDate(); //BAGO TO
         addLeaveGender();
@@ -222,9 +224,9 @@ if (isloadedLeaveForm != "load") {
         processData: false,
         success: function (data) {
          
-          VacLeave();
+          // VacLeave();
           showLeave();
-          SickLeave();
+          // SickLeave();
           $('#btn-clear').click();
         },
         error: function(){
@@ -506,8 +508,8 @@ function showLeave() {
     function (data) {
 
       $("tbody").html(data);
-      VacLeave();
-      SickLeave();
+      // VacLeave();
+      // SickLeave();
       // tryLang();
     }
   );

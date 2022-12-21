@@ -4,28 +4,37 @@
     <title>KDT Leave Dashboard</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/w3-kawasaki.css">
-    <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
-    <link rel="stylesheet" href="css/neoBootstrap.css">
-    <link rel="stylesheet" href="css/boxicons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css"> <!--COMMON-->
+    <link rel="stylesheet" href="css/w3-kawasaki.css"><!--COMMON-->
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css"><!--COMMON-->
+    <!-- <link rel="stylesheet" href="css/neoBootstrap.css"> -->
+    <link rel="stylesheet" href="css/boxicons.css"><!--COMMON-->
     <link rel="stylesheet" href="css/index.css">
-    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>   
-    <script src="js/jquery.js"></script>
-    <script src="js/jquery.inview.min.js"></script>
-    <script src="js/neoBootstrap.js"></script> 
-    <script src="js/popper.js"></script>
-    <script src="js/chart.js"></script>
+    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>  <!--COMMON--> 
+    <script src="js/jquery.js"></script><!--COMMON-->
+    <script src="js/jquery.inview.min.js"></script><!--COMMON-->
+    <script src="js/neoBootstrap.js"></script> <!--COMMON-->
+    <script src="js/popper.js"></script><!--COMMON-->
+    <script src="js/chart.js"></script><!--COMMON-->
     <!--#region BUSTER CALL  -->
     <script>
-        $.ajax({
-            url: "ajax/getVersion.php", success: function (result) {
-                var script = document.createElement("script");
-                script.src = "js/dashboard.js?version=" + result;
-                $('head').append(script);
-                console.log('version: ' + result);
+        // $.ajax({
+        //     url: "ajax/getVersion.php", success: function (result) {
+        //         var script = document.createElement("script");
+        //         script.src = "js/dashboard.js?version=" + result;
+        //         $('head').append(script);
+        //         console.log('version: ' + result);
+        //     }
+        // });
+        var busterCall = ["js/main.js","css/index.css","css/w3-kawasaki.css","js/dashboard.js","js/chart.js"];
+        $.post("ajax/getVersion.php", {
+            busterCall : busterCall,
+            titleName: "KDT Leave Dashboard"
+        },
+            function (data) {
+            $('head').html(data);
             }
-        });
+        );
     </script>
     <!--#endregion -->
 </head>

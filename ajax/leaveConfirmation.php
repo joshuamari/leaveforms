@@ -67,7 +67,10 @@ if ($insertStmt->rowCount() > 0) {
     $l_sdate = $entries['l_sdate'];
     $l_status = $entries['l_status'];
     $l_remarks = $entries['l_remarks'];
-
+    // echo substr_count($l_status,"1_")." COUNT ";
+    if(substr_count($l_status,"1_")<2){
+        continue;
+    }
     
     $status = "<span class='badge bg-warning'>Pending</span>";
             if(!empty($l_remarks)){
