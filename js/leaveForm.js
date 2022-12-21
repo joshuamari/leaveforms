@@ -123,7 +123,7 @@ if (isloadedLeaveForm != "load") {
       }
       else if(extension === "jpg" || extension === "jpeg" || extension === "png"
       || extension === "psd" || extension === "gif" || extension === "tiff"
-      || extension === "jfif" ){
+      || extension === "jfif"|| extension === "pdf" || extension === "raw"){
 
       }else{
         $("#pe").text("Please attach a valid file");
@@ -139,7 +139,7 @@ if (isloadedLeaveForm != "load") {
       }
       else if(extension === "jpg" || extension === "jpeg" || extension === "png"
       || extension === "psd" || extension === "gif" || extension === "tiff"
-      || extension === "jfif" ){
+      || extension === "jfif"|| extension === "pdf" || extension === "raw" ){
 
       }else{
         $("#pe").text("Please attach a valid file");
@@ -155,7 +155,7 @@ if (isloadedLeaveForm != "load") {
       }
       else if(extension === "jpg" || extension === "jpeg" || extension === "png"
       || extension === "psd" || extension === "gif" || extension === "tiff"
-      || extension === "jfif" ){
+      || extension === "jfif"|| extension === "pdf" || extension === "raw" ){
 
       }else{
         $("#pe").text("Please attach a valid file");
@@ -171,7 +171,7 @@ if (isloadedLeaveForm != "load") {
       }
       else if(extension === "jpg" || extension === "jpeg" || extension === "png"
       || extension === "psd" || extension === "gif" || extension === "tiff"
-      || extension === "jfif" ){
+      || extension === "jfif"|| extension === "pdf" || extension === "raw" ){
 
       }else{
         $("#pe").text("Please attach a valid file");
