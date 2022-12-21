@@ -101,26 +101,26 @@ if (isloaded != "load") {
   });
   $(document).on("click", ".reject-confirm", function () {//BAGO DITOOOOOOOOOOOOOOOOOOOOO
     var empId = empDetails["empNum"];
-    var rejectReason = $('#rejectReasondashboard').val();
-    var errorCheck = 0;
+  //   var rejectReason = $('#rejectReasondashboard').val();
+  //   var errorCheck = 0;
     
 
-    if (rejectReason == '' || Number.isInteger(parseFloat(rejectReason))){
-      $('#p5').text('Please input valid reason');
-      $('#rejectReasondashboard').addClass(".border border-danger");
-      errorCheck++;
-  }
+  //   if (rejectReason == '' || Number.isInteger(parseFloat(rejectReason))){
+  //     $('#p5').text('Please input valid reason');
+  //     $('#rejectReasondashboard').addClass(".border border-danger");
+  //     errorCheck++;
+  // }
   
-  if (errorCheck > 0) {
-      return;
-    }
-  else {
+  // if (errorCheck > 0) {
+  //     return;
+  //   }
+  // else {
     $.post(
       "ajax/status.php",
       {
         empId: empId,
         sid: idGlobal,
-        remarks: rejectReason,
+        // remarks: rejectReason,
         stat: stat,
       },
       function (data) {
@@ -128,12 +128,12 @@ if (isloaded != "load") {
         getData();
         leaveToday();
         countDashboard();
-        $('#rejectReasondashboard').val("");
+        // $('#rejectReasondashboard').val("");
         $(".btn-close").click();
         $("#closeview").click();
       }
     );
-  }
+  
   });
 
   $(document).on('click','#rejectReasondashboard', function(){
