@@ -114,6 +114,7 @@ if($process=="left"){
             $l_file = $entries['l_file'];
             $l_sdate = $entries['l_sdate'];
             $l_status = $entries['l_status'];
+            $l_duration = $entries['l_duration'];
             
 
 
@@ -159,7 +160,7 @@ if($process=="left"){
             }
 
             $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>
-    <td>" . $l_sdate . "</td><td>" . $status . "</td>
+    <td>" . $l_sdate . "</td><td>" . $l_duration . "</td><td>" . $status . "</td>
     <td><button type='button' class='view-btn   col-3' data-bs-toggle='modal'data-bs-target='#viewModal' title='View' data-sid=" . $l_id . ">
     <i class='fa fa-eye'></i></button>
     <button type='button' class='accept-btn  col-3' data-bs-toggle='modal' data-bs-target='#acceptModal' title='Accept' data-sid=" . $l_id . " $disableAccept>
