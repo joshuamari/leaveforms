@@ -20,13 +20,20 @@ $search = '';
 if (isset($_REQUEST['search'])) {
     $search = $_REQUEST['search'];
 }
-
+$grpStatement='';
+$eGrp= '';
+if (isset($_REQUEST['eGrp'])) {
+    $eGrp = $_REQUEST['eGrp'];
+    if($eGrp!="All"){
+        $grpStatement="AND fldGroup='$eGrp'";
+    }
+}
 $output = '';
 $enum = '';
 #endregion
 
 #region Main
-$insertQ = "SELECT fldEmployeeNum FROM emp_prof WHERE fldFirstname LIKE :search OR fldSurname LIKE :search";
+$insertQ = "SELECT fldEmployeeNum FROM emp_prof WHERE (fldFirstname LIKE :search OR fldSurname LIKE :search) $grpStatement";
 $insertQStmt=$connkdt->prepare($insertQ);
 $insertQStmt->execute([':search'=>'%'.$search.'%']);
 $sortid = $insertQStmt->fetchAll();
@@ -39,7 +46,7 @@ $sortid = $insertQStmt->fetchAll();
         $empList=rtrim($empList,",");
         $empList.=")";
 
-$insertQuery = "SELECT * FROM leave_confirmation WHERE lc_eid IN $empList ORDER BY lc_eid $sortENum";
+    $insertQuery = "SELECT * FROM leave_confirmation WHERE lc_eid IN $empList ORDER BY lc_eid $sortENum";
     $insertStmt=$conn->query($insertQuery);
     
     $arr = $insertStmt->fetchAll();
@@ -78,7 +85,8 @@ $insertQuery = "SELECT * FROM leave_confirmation WHERE lc_eid IN $empList ORDER 
         $output = "<tr class='.text-uppercase'><td colspan='12' class='p-5'><h4>No data found</h4></td></tr>";
     }
 
-    echo $output;
+    
  
     }
+    echo $output;
 #endregion

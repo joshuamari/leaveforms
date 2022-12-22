@@ -19,8 +19,9 @@ $(document).ready(function () {
           );
           $("#eid").val(empDetails["empNum"]);
           $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
-  
+          getGroups();
           getData();
+          
         }
       },
     });
@@ -133,6 +134,9 @@ $(document).ready(function () {
           }
       }
   });
+  $(document).on('change','#group-select',function(){
+    getData();
+  });
   }
   isloadedLeaveCount = "load";
   
@@ -140,7 +144,7 @@ $(document).ready(function () {
     
     var search = $("#searchbar").val();
     var sort = '';
-    
+    var eGrp=$('#group-select').val();
     if ($("#orderByEmpNum").hasClass("desc")) {
       sort = 0;
     } else {
@@ -154,10 +158,22 @@ $(document).ready(function () {
       
         sort: sort,
         search: search,
+        eGrp:eGrp
       },
       function (data) {
+        console.log(data);
         $(".leaveApp-body").html(data);
       }
     );
+  }
+  function getGroups(){
+    $.post("ajax/getGroups.php",
+    {
+    },function(data,status){
+      
+      $('#group-select').html('<option value="All" selected>Select Group</option>');
+      $('#group-select').append(data);
+      $('#group-select').prop('selectedIndex',0);
+    });
   }
   
