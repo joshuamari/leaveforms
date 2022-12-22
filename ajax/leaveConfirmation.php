@@ -68,7 +68,7 @@ if ($insertStmt->rowCount() > 0) {
     $l_status = $entries['l_status'];
     $l_remarks = $entries['l_remarks'];
     // echo substr_count($l_status,"1_")." COUNT ";
-    if(substr_count($l_status,"1_")<2){
+    if(substr_count($l_status,"1_")>0){
         continue;
     }
     

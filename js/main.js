@@ -236,7 +236,9 @@ function checkNotif() {
       empRole:empDetails['empRole'],
     },
     function (data) {
+      console.log(data)
       if (data.trim() != 0) {
+        console.log('hahah')
         $("#notif-dashboard").html(data);
         
         $("#leave-menu")
