@@ -178,6 +178,7 @@ if($process=="left"){
 #endregion
 #region mini dashboard
 if($process=="right"){
+    $leaves=0;
     // $statement=" AND l_status NOT LIKE '%0_446%'";
     // $p4Q="SELECT * FROM formspic WHERE fldRole=4";
     // $p4Stmt=$connkdt->query($p4Q);
