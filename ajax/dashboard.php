@@ -114,6 +114,7 @@ if($process=="left"){
             $l_file = $entries['l_file'];
             $l_sdate = $entries['l_sdate'];
             $l_status = $entries['l_status'];
+            
 
 
             $status = "<span class='badge bg-warning'>Pending</span>";
@@ -197,6 +198,7 @@ if($process=="right"){
         foreach($arrLeave as $leav){
             $l_eid=$leav['l_eid'];
             $lstat=$leav['l_status'];
+            $reason = $leav['l_reason'];
             if(substr_count($lstat,"1_")<1){
                 continue;
             }
@@ -232,7 +234,7 @@ if($process=="right"){
                     $l_type = 'Sick Leave';
                 }
                 
-                $output .= "<tr>
+                $output .= "<tr title='Reason: $reason'>
                 <td class='col-1'>
                     <div class='imgBx'><img src='images/user.png'></div>
                 </td>

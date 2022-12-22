@@ -26,7 +26,7 @@
         //         console.log('version: ' + result);
         //     }
         // });
-        var busterCall = ["js/main.js","css/index.css","css/bootstrap.min.css","js/dashboard.js","js/chart.js"];
+        var busterCall = ["js/main.js","css/index.css","css/bootstrap.min.css","js/dashboard.js","js/chart.js","js/popper.js"];
         $.post("ajax/getVersion.php", {
             busterCall : busterCall,
             titleName: "KDT Leave Dashboard"
@@ -304,7 +304,9 @@
                     <div class="right-title">
 
                         <div class="col-sm-12 my-3 mx-2 flex justify-content-start">
-                            <h3 class="m-0 ">Who's on Leave Today</h3>
+                            <h3 class="m-0 ">Who's on Leave Today 
+                                <i class='bx bx-error-circle 'data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Hover each to see reason"></i>
+                            </h3>
                         </div>
                     </div>
                     <div class="right-content overflow-auto mb-3">
