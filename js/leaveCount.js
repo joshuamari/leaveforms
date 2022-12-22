@@ -161,7 +161,6 @@ $(document).ready(function () {
         eGrp:eGrp
       },
       function (data) {
-        console.log(data);
         $(".leaveApp-body").html(data);
       }
     );
