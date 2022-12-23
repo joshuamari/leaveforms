@@ -82,7 +82,7 @@
                     $p1NameStmt=$connkdt->query($p1NameQ);
                     $p1Name=$p1NameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:green; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$p1Name'>$P1</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$P1'> $p1Name</span>";
                     $countP1++;
                 }
                 $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P1%' AND l_id='$inpId'";
@@ -92,7 +92,7 @@
                     $p1NameStmt=$connkdt->query($p1NameQ);
                     $p1Name=$p1NameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:red; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$p1Name'>$P1</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$P1'>$p1Name</span>";
                     $countP1++;
                 }
             }
@@ -112,7 +112,7 @@
                     $p2NameStmt=$connkdt->query($p2NameQ);
                     $p2Name=$p2NameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:green; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$p2Name'>$P2</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$P2'>$p2Name</span>";
                     $countP2++;
                 }
                 $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P2%' AND l_id='$inpId'";
@@ -122,7 +122,7 @@
                     $p2NameStmt=$connkdt->query($p2NameQ);
                     $p2Name=$p2NameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:red; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$p2Name'>$P2</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$P2'>$p2Name</span>";
                     $countP2++;
                 }
             }
@@ -142,7 +142,7 @@
                     $p3NameStmt=$connkdt->query($p3NameQ);
                     $p3Name=$p3NameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:green; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$p3Name'>$P3</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$P3'>$p3Name</span>";
                     $countP3++;
                 }
                 $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P3%' AND l_id='$inpId'";
@@ -152,7 +152,7 @@
                     $p3NameStmt=$connkdt->query($p3NameQ);
                     $p3Name=$p3NameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:red; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$p3Name'>$P3</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$P3'>$p3Name</span>";
                     $countP3++;
                 }
             }
@@ -172,7 +172,7 @@
                     $p4NameStmt=$connkdt->query($p4NameQ);
                     $p4Name=$p4NameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:green; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$p4Name'>$P4</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$P4'>$p4Name</span>";
                     $countP4++;
                 }
                 $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P4%' AND l_id='$inpId'";
@@ -182,7 +182,7 @@
                     $p4NameStmt=$connkdt->query($p4NameQ);
                     $p4Name=$p4NameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:red; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$p4Name'>$P4</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$P4'>$p4Name</span>";
                     $countP4++;
                 }
             }
@@ -200,7 +200,7 @@
                     $pNameStmt=$connkdt->query($pNameQ);
                     $pName=$pNameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:green; width:100%; height:100%;'
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$pNameQ'>$empID</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$empID'>$pNameQ</span>";
                 
                 }
                 $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P%' AND l_id='$inpId'";
@@ -210,7 +210,7 @@
                     $pNameStmt=$connkdt->query($pNameQ);
                     $pName=$pNameStmt->fetchColumn();
                     $test="<span class='ovrl d-flex justify-content-center align-items-center' style='font-size:12px;background:red; width:100%; height:100%;' 
-                    data-bs-toggle='tooltip' data-bs-placement='top' title='$pNameQ'>$empID</span>";
+                    data-bs-toggle='tooltip' data-bs-placement='top' title='$empID'>$pNameQ</span>";
                 
                 }
             
