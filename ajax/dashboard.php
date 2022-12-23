@@ -192,7 +192,7 @@ if($process=="right"){
 
     
 
-    $lQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' AND l_eid IN $dbList GROUP BY l_eid ";
+    $lQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' AND l_eid IN $dbList";
     $leaveStmt=$conn->query($lQ);
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){
