@@ -487,7 +487,7 @@ function getMember(){
 }
 
 function remainingLeaves(){
-    var empnum = empDetails['empNum'];
+    var empnum = $('#enum').val();
     
     $.post(
         "ajax/countLeave.php",
