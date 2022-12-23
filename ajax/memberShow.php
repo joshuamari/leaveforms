@@ -38,7 +38,7 @@ if($empNum==$kdtPresident){
     }
 }
 else{
-    $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>='$empRole') AND fldGroup IN $myGroups";
+    $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>'$empRole') AND fldGroup IN $myGroups";
     $mgaEmpStmt=$connkdt->query($mgaEmpQ);
     $mgaEmpArr=$mgaEmpStmt->fetchAll();
     foreach($mgaEmpArr AS $mgaEmp){
