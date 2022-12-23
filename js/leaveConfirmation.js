@@ -29,6 +29,7 @@ $(document).ready(function () {
         $(".pending").addClass("active");
         leaveConfirmCount();
         getData();
+        leaveToday();
         
       }
     },
@@ -76,6 +77,7 @@ if (isloadedLeaveConfirm != "load") {
             leaveConfirmCount();
             $('.btn-close').click();
             $("#closeview").click();
+            leaveToday();
         });
     });
     
@@ -112,6 +114,7 @@ if (isloadedLeaveConfirm != "load") {
     
                 $('.btn-close').click();
                 $("#closeview").click();
+                leaveToday();
             });
         }
     });
@@ -131,6 +134,7 @@ if (isloadedLeaveConfirm != "load") {
         },
         function (data) {
           $("#loaded-attachment").attr("src", data);
+          leaveToday();
         }
       );
     });
@@ -392,4 +396,18 @@ function leaveConfirmCount() {
   countPending();
   countRejected();
   countAll();
+}
+function leaveToday() {
+  var eNum = empDetails["empNum"];
+  var process = "right";
+  $.post(
+    "ajax/dashboard.php",
+    {
+      process: process,
+      eNum: eNum,
+    },
+    function (data) {
+      $(".leavetodayConfirmation").html(data);
+    }
+  );
 }
