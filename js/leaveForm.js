@@ -90,13 +90,13 @@ if (isloadedLeaveForm != "load") {
       errorCheck++;
     }
 
-    if (duration > 14) {
-      $("#p8").text("Maximum leave is 14 days");
-      $("#duration").addClass(".border border-danger");
-      $("#startDate").addClass(".border border-danger");
-      $("#endDate").addClass(".border border-danger");
-      errorCheck++;
-    }
+    // if (duration > 14) {
+    //   $("#p8").text("Maximum leave is 14 days");
+    //   $("#duration").addClass(".border border-danger");
+    //   $("#startDate").addClass(".border border-danger");
+    //   $("#endDate").addClass(".border border-danger");
+    //   errorCheck++;
+    // }
 
     if (sDate == "") {
       $("#p3").text("Please input start date");
