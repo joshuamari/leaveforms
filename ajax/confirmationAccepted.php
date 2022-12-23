@@ -1,6 +1,7 @@
 <?php
 #region require Database Connetions
     require_once '../Includes/formsdb.php';
+    require_once '../Includes/dbconnectkdtph.php';
 #endregion
 #region initialize variables
 $leaveID= '';
@@ -19,12 +20,15 @@ $durationStmt->execute([":leaveID"=>$leaveID]);
 $durArr=$durationStmt->fetchAll();
 
 foreach($durArr AS $lDetails){
+    $lstart=$lDetails['l_sdate'];
+    $lend=$lDetails['l_edate'];
     $duration=$lDetails['l_duration'];
     $l_type=$lDetails['l_type'];
     $l_eid=$lDetails['l_eid'];
     $l_remarks=$lDetails['l_remarks'];
     $lwop=$lDetails['l_lwop'];
     $l_file=$lDetails['l_file'];
+    checkForHoliday();
 }
 
 $clmn="";
@@ -99,4 +103,23 @@ if($remarks!=1){
     include "rejectNotif.php";
 }
 echo "test";
+#endregion
+
+#region function
+function checkForHoliday(){
+    GLOBAL $connkdt;
+    GLOBAL $conn;
+    GLOBAL $lstart;
+    GLOBAL $lend;
+    GLOBAL $duration;
+    GLOBAL $leaveID;
+    $holCountQ="SELECT COUNT(*) FROM kdtholiday WHERE (fldDate >= '$lstart' AND fldDate<='$lend')";
+    $holCountStmt=$connkdt->query($holCountQ);
+    if($holCountStmt->rowCount()>0){
+        $holCount=$holCountStmt->fetchColumn();
+        $duration-=$holCount;
+        $udQ="UPDATE leave_info SET l_duration='$duration' WHERE l_id='$leaveID'";
+        $udStmt=$conn->query($udQ);
+    }
+}
 #endregion

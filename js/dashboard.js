@@ -358,6 +358,7 @@ function leaveToday() {
   $.post(
     "ajax/dashboard.php",
     {
+      empRole: empDetails['empRole'],
       process: process,
       eNum: eNum,
     },

@@ -192,15 +192,21 @@ if($process=="right"){
 
     
 
-    $leaveQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' AND l_eid IN $dbList GROUP BY l_eid ";
-    $leaveStmt=$conn->query($leaveQ);
+    $lQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' AND l_eid IN $dbList GROUP BY l_eid ";
+    $leaveStmt=$conn->query($lQ);
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){
         foreach($arrLeave as $leav){
             $l_eid=$leav['l_eid'];
             $lstat=$leav['l_status'];
             $reason = $leav['l_reason'];
-            if(substr_count($lstat,"1_")<1){
+            // if(substr_count($lstat,"1_")<1){
+            //     continue;
+            // }
+            $groupNiyaQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$l_eid'";
+            $groupNiyaStmt=$connkdt->query($groupNiyaQ);
+            $groupNiya=$groupNiyaStmt->fetchColumn();
+            if(!checkApprove($groupNiya,$lstat)){
                 continue;
             }
             $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum=$l_eid";
@@ -212,8 +218,8 @@ if($process=="right"){
             }
             $sdate=strtotime($leav['l_sdate']);
             $edate=strtotime($leav['l_edate']);
-            $tDay=strtotime($today);
-            if($tDay>=$sdate && $tDay<=$edate){
+            $tDay=date("Y-m-d");
+            if($tDay>=$leav['l_sdate'] && $tDay<=$leav['l_edate']){
                 $l_ename = $leav['l_ename'];
                 $l_type = $leav['l_type'];
                 if ($l_type == 'vleave') {
@@ -257,5 +263,24 @@ if($process=="right"){
     }
 }
 #endregion
+#region function
+function checkApprove($grp,$stt){
+    GLOBAL $connkdt;
+    $vool=FALSE;
+    $chkRoleQ="SELECT * FROM formspic WHERE fldRole>2 AND fldGroups LIKE '%$grp%'";
+    $chkRoleStmt=$connkdt->query($chkRoleQ);
+    $chkRoleArr=$chkRoleStmt->fetchAll();
+    foreach($chkRoleArr AS $chks){
+        $chkr=$chks['fldEmployeeNum'];
+        if(substr_count($stt,"1_$chkr")>0){
+            $vool=TRUE;
+            break;
+        }
+    }
+    return $vool;
+
+}
+#endregion
+
 echo $output;
 ?>

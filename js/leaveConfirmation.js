@@ -72,7 +72,7 @@ if (isloadedLeaveConfirm != "load") {
             remarks:"1",
             sid: idGlobal,
         }, function (data) {
-            console.log(data);
+            console.log(data + "hh");
             getData();
             leaveConfirmCount();
             $('.btn-close').click();
@@ -333,7 +333,6 @@ function getData() {
       card: card1
     },
     function (data) {
-      // console.log(data)
       $(".leaveApp-body").html(data);
       
     }
@@ -350,7 +349,6 @@ function countPending() {
       empRole:empRole,
       eNum: eNum,
   }, function (data) {
-      console.log(data);
       $('.card-title-pending').html(data);
       $('#notif-leaveCon').text(data);
   });
@@ -401,7 +399,7 @@ function leaveToday() {
   var eNum = empDetails["empNum"];
   var process = "right";
   $.post(
-    "ajax/dashboard.php",
+    "ajax/confirmWOLT.php",
     {
       process: process,
       eNum: eNum,

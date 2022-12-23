@@ -389,19 +389,33 @@ if (isloadedLeaveForm != "load") {
   });
 
 
-  var getBusinessDatesCount = (startDate, endDate) => {
-    let count = 0;
-    let curDate = +startDate;
-    while (curDate <= +endDate) {
-      const dayOfWeek = new Date(curDate).getDay();
-      const isWeekend = dayOfWeek === 6 || dayOfWeek === 0;
-      if (!isWeekend) {
-        count++;
-      }
-      curDate = curDate + 24 * 60 * 60 * 1000;
+  // var getBusinessDatesCount = (startDate, endDate) => {
+  //   let count = 0;
+  //   let curDate = +startDate;
+  //   while (curDate <= +endDate) {
+  //     const dayOfWeek = new Date(curDate).getDay();
+  //     const isWeekend = dayOfWeek === 6 || dayOfWeek === 0;
+  //     if (!isWeekend) {
+  //       count++;
+  //     }
+  //     curDate = curDate + 24 * 60 * 60 * 1000;
+  //     console.log(curDate)
+  //   }
+  //   return count;
+  // };
+
+    function getBusinessDatesCount(startDate, endDate){
+      $.post("ajax/countDuration.php",
+      {
+       dtStart:startDate,
+       dtEnd:endDate
+      },
+       function (data) {
+        console.log(data)
+        $("#duration").val(data);
+       }
+     ); 
     }
-    return count;
-  };
 
   //no weekends
   // const picker = document.getElementById("startDate");
@@ -518,10 +532,9 @@ function showLeave() {
 // count business days only
 function BusinessDate() {
   if($("#selectDay").val()=="wday"){
-    var d1 = new Date($("#startDate").val());
-    var d2 = new Date($("#endDate").val());
-    var diff = getBusinessDatesCount(d1, d2);
-    $("#duration").val(diff);
+    var d1 = $("#startDate").val();
+    var d2 = $("#endDate").val();
+    getBusinessDatesCount(d1, d2);
   }
 }
 
@@ -854,7 +867,6 @@ function VacLeave() {
       approvers: approvers,
     },
     function (data) {
-      console.log(data + "COUNT")
       taken = data;
       if (taken == 0) {
 

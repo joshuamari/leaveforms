@@ -293,7 +293,7 @@ $(document).on('click', '#btn-clear', function () {
         // remainingEL();
         $("#fileUpload").show();
       }
-      
+      remainingLeaves();
   });
 
 //Day Type selection
@@ -344,42 +344,22 @@ $(document).on('click','#fileUpload', function(){
   });
 
 //no weekends
-const picker = document.getElementById('startDate');
-const picker1 = document.getElementById('endDate');
-picker.addEventListener('input', function (e) {
-    var day = new Date(this.value).getUTCDay();
-    if ([6, 0].includes(day)) {
-        e.preventDefault();
-        this.value = '';
-        alert('Weekends not allowed');
-    }
-});
-picker1.addEventListener('input', function (e) {
-    var day = new Date(this.value).getUTCDay();
-    if ([6, 0].includes(day)) {
-        e.preventDefault();
-        this.value = '';
-        alert('Weekends not allowed');
-    }
-});
 
-var getBusinessDatesCount = (startDate, endDate) => {
-    let count = 0;
-    let curDate = +startDate;
-    while (curDate <= +endDate) {
-        const dayOfWeek = new Date(curDate).getDay();
-        const isWeekend = (dayOfWeek === 6) || (dayOfWeek === 0);
-        if (!isWeekend) {
-            count++;
-        }
-        curDate = curDate + 24 * 60 * 60 * 1000
-    }
-    return count;
-}
 }
 isloadedMemberForm="load";
 
-
+function getBusinessDatesCount(startDate, endDate){
+  $.post("ajax/countDuration.php",
+  {
+   dtStart:startDate,
+   dtEnd:endDate
+  },
+   function (data) {
+    console.log(data)
+    $("#duration").val(data);
+   }
+ ); 
+}
 function showLeave() {
     // $.ajax({url: "ajax/showNames.php",success: function(result){
     //     $("tbody").html(result)
@@ -440,13 +420,11 @@ function dateValidation() {
 }
 // count business days only
 function BusinessDate() {
-    if($("#selectDay").val()=="wday"){
-        var d1 = new Date($("#startDate").val());
-        var d2 = new Date($("#endDate").val());
-        var diff = getBusinessDatesCount(d1, d2);
-        $("#duration").val(diff);
-      }
-     
+  if($("#selectDay").val()=="wday"){
+    var d1 = $("#startDate").val();
+    var d2 = $("#endDate").val();
+    getBusinessDatesCount(d1, d2);
+  } 
 }
 
 //panglagay sa table
@@ -508,7 +486,7 @@ function getMember(){
     });
 }
 
-function remainingVL(){
+function remainingLeaves(){
     var empnum = empDetails['empNum'];
     
     $.post(
@@ -518,92 +496,6 @@ function remainingVL(){
           counter: counter,
           
         }, function (data){
-            
           $('#remaining').val(data);
-          if (data == 0){
-            $("#selectLeave option[value='vleave']").attr('disabled', true); 
-            $("#selectLeave option[value='vleave']").attr('title',
-             'You have no remaining leave, please select Leave w/o Pay instead');       
-        }
-    });
-}
-
-function remainingSL(){
-    var empnum = empDetails['empNum'];
-    
-    $.post(
-        "ajax/countLeave.php",
-        {
-          l_eid: empnum,
-          counter: counter,
-          
-        }, function (data){
-            
-          $('#remaining').val(data);
-          if (data == 0){
-            $("#selectLeave option[value='sleave']").attr('disabled', true); 
-            $("#selectLeave option[value='sleave']").attr('title',
-             'You have no remaining leave, please select Leave w/o Pay instead');       
-        }
-    });
-}
-
-function remainingEL(){
-    var empnum = empDetails['empNum'];
-    
-    $.post(
-        "ajax/countLeave.php",
-        {
-          l_eid: empnum,
-          counter: counter,
-          
-        }, function (data){
-            
-          $('#remaining').val(data);
-          if (data == 0){
-            $("#selectLeave option[value='eleave']").attr('disabled', true); 
-            $("#selectLeave option[value='eleave']").attr('title',
-             'You have no remaining leave, please select Leave w/o Pay instead');       
-        }
-    });
-}
-
-function remainingML(){
-    var empnum = empDetails['empNum'];
-    
-    $.post(
-        "ajax/countLeave.php",
-        {
-          l_eid: empnum,
-          counter: counter,
-          
-        }, function (data){
-            
-          $('#remaining').val(data);
-          if (data == 0){
-            $("#selectLeave option[value='mleave']").attr('disabled', true); 
-            $("#selectLeave option[value='mleave']").attr('title',
-             'You have no remaining leave, please select Leave w/o Pay instead');       
-        }
-    });
-}
-
-function remainingPL(){
-    var empnum = empDetails['empNum'];
-    
-    $.post(
-        "ajax/countLeave.php",
-        {
-          l_eid: empnum,
-          counter: counter,
-          
-        }, function (data){
-            
-          $('#remaining').val(data);
-          if (data == 0){
-            $("#selectLeave option[value='pleave']").attr('disabled', true); 
-            $("#selectLeave option[value='pleave']").attr('title',
-             'You have no remaining leave, please select Leave w/o Pay instead');       
-        }
     });
 }

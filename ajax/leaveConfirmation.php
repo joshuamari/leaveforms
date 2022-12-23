@@ -1,6 +1,7 @@
 <?php
 #region Require Database Connections
 require_once '../Includes/formsdb.php';
+require_once '../Includes/dbconnectkdtph.php';
 #endregion
 #region set timezone
 date_default_timezone_set('Asia/Manila');
@@ -46,85 +47,108 @@ $search = '';
 if (isset($_REQUEST['search'])) {
     $search = $_REQUEST['search'];
 }
+$today = date('Y-m-d');
 $output = '';
 #endregion
 
 #region main
-// $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt
-//  AND l_status NOT LIKE '%0_%' ORDER BY l_file $sortdate ";
-$insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt $statusStatement
- ORDER BY l_file $sortdate ";
-$insertStmt=$conn->prepare($insertQuery);
-$insertStmt->execute([':search'=>'%'.$search.'%']);
-$arr = $insertStmt->fetchAll();
-if ($insertStmt->rowCount() > 0) {
+        $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt $statusStatement
+    ORDER BY l_file $sortdate ";
+    $insertStmt=$conn->prepare($insertQuery);
+    $insertStmt->execute([':search'=>'%'.$search.'%']);
+    $arr = $insertStmt->fetchAll();
+    if ($insertStmt->rowCount() > 0) {
 
-    foreach($arr as $entries) {
-    $l_id = $entries['l_id'];
-    $l_ename = $entries['l_ename'];
-    $l_type = $entries['l_type'];
-    $l_file = $entries['l_file'];
-    $l_sdate = $entries['l_sdate'];
-    $l_status = $entries['l_status'];
-    $l_remarks = $entries['l_remarks'];
-    // echo substr_count($l_status,"1_")." COUNT ";
-    if(substr_count($l_status,"1_")<2){
-        continue;
-    }
-    
-    $status = "<span class='badge bg-warning'>Pending</span>";
-            if(!empty($l_remarks)){
-                if($l_remarks!="1"){
-                    $status = "<span class='badge bg-danger'>Rejected</span>";
+        foreach($arr as $entries) {
+        $l_id = $entries['l_id'];
+        $leid = $entries['l_eid'];
+        $l_ename = $entries['l_ename'];
+        $l_type = $entries['l_type'];
+        $l_file = $entries['l_file'];
+        $l_sdate = $entries['l_sdate'];
+        $l_status = $entries['l_status'];
+        $l_remarks = $entries['l_remarks'];
+        // echo substr_count($l_status,"1_")." COUNT ";
+        $groupNiyaQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$leid'";
+        $groupNiyaStmt=$connkdt->query($groupNiyaQ);
+        $groupNiya=$groupNiyaStmt->fetchColumn();
+        if(!checkApprove($groupNiya,$l_status)){
+            continue;
+        }
+        
+        $status = "<span class='badge bg-warning'>Pending</span>";
+                if(!empty($l_remarks)){
+                    if($l_remarks!="1"){
+                        $status = "<span class='badge bg-danger'>Rejected</span>";
+                    }
+                    else{
+                        $status = "<span class='badge bg-success'>Accepted</span>";
+                    }
                 }
-                else{
-                    $status = "<span class='badge bg-success'>Accepted</span>";
+
+
+        $disableAccept='';
+        $disableReject='';
+                
+                if(strpos($status,"Accepted")>-1){
+                    $disableAccept='disabled';
                 }
-            }
+                if(strpos($status,"Rejected")>-1){
+                    $disableReject='disabled';
+                }
 
 
-    $disableAccept='';
-    $disableReject='';
-            
-            if(strpos($status,"Accepted")>-1){
-                $disableAccept='disabled';
-            }
-            if(strpos($status,"Rejected")>-1){
-                $disableReject='disabled';
-            }
+        if($l_type == 'vleave') {
+            $l_type = 'Vacation Leave';
+        }if($l_type == 'sleave') {
+            $l_type = 'Sick Leave';
+        }if($l_type == 'eleave') {
+            $l_type = 'Emergency Leave';
+        }if($l_type == 'mleave') {
+            $l_type = 'Maternity Leave';
+        }if($l_type == 'pleave') {
+            $l_type = 'Paternity Leave';
+        }if($l_type == 'sleave') {
+            $l_type = 'Sick Leave';
+        }
 
-
-    if($l_type == 'vleave') {
-        $l_type = 'Vacation Leave';
-    }if($l_type == 'sleave') {
-        $l_type = 'Sick Leave';
-    }if($l_type == 'eleave') {
-        $l_type = 'Emergency Leave';
-    }if($l_type == 'mleave') {
-        $l_type = 'Maternity Leave';
-    }if($l_type == 'pleave') {
-         $l_type = 'Paternity Leave';
-    }if($l_type == 'sleave') {
-        $l_type = 'Sick Leave';
+        $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>
+        <td>" . $l_sdate . "</td><td>" . $status . "</td>
+        <td><button type='button' class='view-btn   col-3' data-bs-toggle='modal'data-bs-target='#viewModal' data-sid=" . $l_id . ">
+        <i class='fa fa-eye' data-bs-toggle='tooltip' data-bs-placement='bottom' title='View'></i></button>
+        <button type='button' class='accept-btn  col-3' data-bs-toggle='modal' data-bs-target='#acceptModal' data-sid=" . $l_id . " $disableAccept>
+        <i class='bx bxs-like' data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accept'></i>
+        </button>
+        <button type='button' class='rjct-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' data-sid=" . $l_id . " $disableReject>
+        <i class='fa fa-ban' data-bs-toggle='tooltip' data-bs-placement='bottom' title='Reject'></i>
+        </button></td>
+        
+        </tr>";
+    }
+    }
+    else{
+        $output = "<tr class='.text-uppercase'><td colspan='12' class='p-5'><h4>No data found</h4></td></tr>";
     }
 
-    $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>
-    <td>" . $l_sdate . "</td><td>" . $status . "</td>
-    <td><button type='button' class='view-btn   col-3' data-bs-toggle='modal'data-bs-target='#viewModal' data-sid=" . $l_id . ">
-    <i class='fa fa-eye' data-bs-toggle='tooltip' data-bs-placement='bottom' title='View'></i></button>
-    <button type='button' class='accept-btn  col-3' data-bs-toggle='modal' data-bs-target='#acceptModal' data-sid=" . $l_id . " $disableAccept>
-    <i class='bx bxs-like' data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accept'></i>
-    </button>
-    <button type='button' class='rjct-btn col-3' data-bs-toggle='modal' data-bs-target='#rejectModal' data-sid=" . $l_id . " $disableReject>
-    <i class='fa fa-ban' data-bs-toggle='tooltip' data-bs-placement='bottom' title='Reject'></i>
-    </button></td>
-    
-    </tr>";
-}
-}
-else{
-    $output = "<tr class='.text-uppercase'><td colspan='12' class='p-5'><h4>No data found</h4></td></tr>";
-}
+
 echo $output;
+#endregion
+#region function
+function checkApprove($grp,$stt){
+    GLOBAL $connkdt;
+    $vool=FALSE;
+    $chkRoleQ="SELECT * FROM formspic WHERE fldRole>2 AND fldGroups LIKE '%$grp%'";
+    $chkRoleStmt=$connkdt->query($chkRoleQ);
+    $chkRoleArr=$chkRoleStmt->fetchAll();
+    foreach($chkRoleArr AS $chks){
+        $chkr=$chks['fldEmployeeNum'];
+        if(substr_count($stt,"1_$chkr")>0){
+            $vool=TRUE;
+            break;
+        }
+    }
+    return $vool;
+
+}
 #endregion
 ?>
