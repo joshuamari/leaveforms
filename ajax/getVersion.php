@@ -8,11 +8,10 @@ $headString="<title>$titleName</title>
 <meta name='viewport' content='width=device-width, initial-scale=1'>
 <meta charset='UTF-8'>
 <link rel='stylesheet' href='css/bootstrap.min.css'>
-
 <link rel='stylesheet' type='text/css' href='css/font-awesome.css'>
 <link rel='stylesheet' href='css/boxicons.css'>
 <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
-<script src='js/jquery.js'></link>
+<script src='js/jquery.js'></script>
 <script src='js/jquery.inview.min.js'></script>
 <script src='js/neoBootstrap.js'></script>
 <script src='js/popper.js'></script>";

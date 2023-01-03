@@ -3,14 +3,14 @@
     require_once '../Includes/dbconnectkdtph.php';
     
 
-    $currentDate = strtotime(Date("Y-m-d"));
-    $sladd=0;
-    $vladd=0;
+    $currentDate = strtotime(Date("Y-m-01"));
 
 $hiredQuery = "SELECT fldEmployeeNum,fldDateHired FROM emp_prof WHERE fldActive=1 AND fldNick<>''";
 $hiredStmt=$connkdt->query($hiredQuery);
 if ($hiredStmt->rowCount() > 0) {
     while ($rowShow = $hiredStmt->fetch()) {
+        $sladd=0;
+        $vladd=0;
         $eNum = $rowShow['fldEmployeeNum'];
         $dateHired = $rowShow['fldDateHired'];
         $ninemonthsDate=strtotime(date("Y-m-01",strtotime($dateHired."+ 9 months")));
