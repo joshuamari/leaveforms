@@ -49,7 +49,7 @@ $dbList=rtrim($dbList,",");
 $dbList.=")";
 #endregion
 #region Query Members
-$memQ = "SELECT * FROM emp_prof WHERE fldEmployeeNum IN $dbList AND fldActive=1 AND fldNick<>''";
+$memQ = "SELECT * FROM emp_prof WHERE fldEmployeeNum IN $dbList AND fldActive=1 AND fldNick<>'' AND fldEmployeeNum<>'$empNum'";
 $memStmt=$connkdt->query($memQ);
 $memArr=$memStmt->fetchAll();
 foreach($memArr AS $mem){
