@@ -98,7 +98,7 @@ if ($insertStmt->rowCount() > 0) {
                 } 
             }   
             // if(substr_count($l_status,"0_")>2){
-            if(strpos($l_stat,"0_$approvers")){
+            if(strpos($l_status,"0_$approvers")){
                 $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
             } 
         }

@@ -70,7 +70,8 @@ $(document).on('change','#selectEmp', function(){
 
 
 
-$(document).on('click', '#btn-apply', function () {
+$(document).on('click', '#btn-applyML', function () {
+  $(this).attr('disabled',true);
     // console.log("button clicked");
     var selectedEmp = $('#selectEmp').val();
     var eid = $('#enum').val();
@@ -229,6 +230,7 @@ $(document).on('click', '#btn-apply', function () {
             success: function (data) {
                 $('#appliedModal').modal('show'); 
                 $('#btn-clear').click();
+                $(this).attr('disabled',false);
             },
             error: function(){
               alert('Error occured please try again');
