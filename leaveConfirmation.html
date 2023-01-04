@@ -234,17 +234,20 @@
                     <div class="left-addfilter row">
                         <div class="search position-relative d-flex align-items-center rounded col-sm-12 col-lg-8 my-3">
                             <label class="position-relative">
-                                <input type="search" class="form-control" id="searchbar" placeholder="Search Employee">
+                                <input type="search" class="form-control" id="searchbarlc" placeholder="Search Employee">
                                 <i class='bx bx-search'></i>
                             </label>
                         </div>
-                        <div class="datefilter rounded col-sm-12 col-lg-4 my-3">
+                        <div class="datefilter d-flex rounded col-sm-12 col-lg-4 my-3 ">
+                            <label class="position-relative d-flex align-items-center m-0" style="white-space: nowrap;">
+                                <p class="m-0 p-1">Start Date</p>
+                            </label>
                             <input
-                                type="date"
+                                type="month"
                                 class="form-control"
-                                id="startDate"
+                                id="filterDatelc"
                                 required
-                                />
+                            />
                         </div>
                     </div>
                     
@@ -273,7 +276,7 @@
                                     <th>Action</th>
                                 </tr>
                             </thead>
-                            <tbody class="leaveApp-body">
+                            <tbody class="leaveApp-bodylc">
                             </tbody>
                         </table>
                     </div>

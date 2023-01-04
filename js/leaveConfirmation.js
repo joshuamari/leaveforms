@@ -247,8 +247,6 @@ if (isloadedLeaveConfirm != "load") {
         card1 = 'rejected';
       
         getData();
-    
-    
     });
     
     $(document).on('click', '#c-all' , function(){
@@ -259,47 +257,51 @@ if (isloadedLeaveConfirm != "load") {
         card1 = 'all';
         getData();
     });
-
     
-$(document).on('change', '#leave_select' , function(){
-    getData();
-});
+    $(document).on('change', '#leave_select' , function(){
+        getData();
+    });
 
-$(document).on('click', '#orderByDateLC', function(){  
-    $(this).toggleClass('desc');
-    getData();
-});
+    $(document).on('change', '#filterDatelc' , function(){
+      getData();
+    });
 
-$(document).on('search', '#searchbar', function(){
-    getData();
-});
+    $(document).on('click', '#orderByDateLC', function(){  
+        $(this).toggleClass('desc');
+        getData();
+    });
 
-$(document).on('keyup', '#searchbar', function(){
-    getData();
-});
+    $(document).on('search', '#searchbarlc', function(){
+        getData();
+    });
 
-$(document).on('keypress', '#searchbar', function(e){ //searchbox validation
-    var key = e.keyCode;
+    $(document).on('keyup', '#searchbarlc', function(){
+        getData();
+    });
 
-    if (!((key >= 65 && key <= 90)//uppercase letters
-        || (key >= 97 && key <= 122))//lowercase letters
-        && key != 8 && key != 32 && key != 46) { //backspace, space, period
-        e.preventDefault();
-    }
-    //one decimal only
-    if (e.which == 46) {
-        if ($(this).val().indexOf('.') != -1) {
-            return false;
+    $(document).on('keypress', '#searchbarlc', function(e){ //searchbox validation
+        var key = e.keyCode;
+    
+        if (!((key >= 65 && key <= 90)//uppercase letters
+            || (key >= 97 && key <= 122))//lowercase letters
+            && key != 8 && key != 32 && key != 46) { //backspace, space, period
+            e.preventDefault();
         }
-    }
+        //one decimal only
+        if (e.which == 46) {
+            if ($(this).val().indexOf('.') != -1) {
+                return false;
+            }
+        }
    
 });
 }
 isloadedLeaveConfirm = "load";
 
 function getData() {
-  var search = $("#searchbar").val();
-  var selectLeave = $("#leave_select").val(); //////////////////pakipasok sa php for sorting
+  var search = $("#searchbarlc").val();
+  var selectLeave = $("#leave_select").val();
+  var dateFilter = $("#filterDatelc").val();
   var eNum = empDetails["empNum"];
 
   if ($("#orderByDateLC").hasClass("desc")) {
@@ -327,13 +329,14 @@ function getData() {
     "ajax/leaveConfirmation.php",
     {
       leave: selectLeave,
+      dateF: dateFilter,
       sort: sort,
       eNum: eNum,
       search: search,
       card: card1
     },
     function (data) {
-      $(".leaveApp-body").html(data);
+      $(".leaveApp-bodylc").html(data);
       
     }
   );

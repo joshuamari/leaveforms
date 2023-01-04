@@ -27,6 +27,14 @@ $eNum= '';
 if (isset($_REQUEST['eNum'])) {
     $eNum = $_REQUEST['eNum'];
 }
+$datefilter='';
+$dateF= '';
+if (isset($_REQUEST['dateF'])) {
+    $dateF = $_REQUEST['dateF'];
+    if ($dateF != ''){
+        $datefilter = "AND l_sdate LIKE '%$dateF%'";
+    }
+}
 $sort= '';
 if (isset($_REQUEST['sort'])) {
     $sort = $_REQUEST['sort'];
@@ -52,7 +60,7 @@ $output = '';
 #endregion
 
 #region main
-        $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt $statusStatement
+        $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt $statusStatement $datefilter
     ORDER BY l_file $sortdate ";
     $insertStmt=$conn->prepare($insertQuery);
     $insertStmt->execute([':search'=>'%'.$search.'%']);
