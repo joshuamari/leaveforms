@@ -199,7 +199,7 @@ $(document).on('click', '#btn-applyML', function () {
       }
       
       
-      console.log(duration+"eto yon");
+      // console.log(duration+"eto yon");
  
       
 
@@ -217,7 +217,9 @@ $(document).on('click', '#btn-applyML', function () {
       fd.append("selSvId", selSvId);
     
     if (errorCheck > 0) {
+      $(this).attr('disabled',false);
         return;
+        
     }
     else {
         $.ajax({
@@ -258,9 +260,15 @@ $(document).on('click', '#btn-clear', function () {
     $('#selectEmp').removeClass(".border border-danger");
     $('#duration').removeClass(".border border-danger");
     $("#remaining").removeClass(".border border-danger");
+    $('#btn-applyML').attr('disabled',false);
 })
 //Leave type selection
-
+$(document).on('click', '#closemodalapplyleave', function(){
+  $('#btn-applyML').attr('disabled',false);
+});
+$(document).on('click','#iconmodalclose', function(){
+  $('#btn-applyML').attr('disabled',false);
+})
   $(document).on("change", "#selectLeave", function () {
     var selectedLeave = $("#selectLeave").val();
     $("#selectLeave").removeClass(".border border-danger");
