@@ -258,6 +258,7 @@
                 $l_type = 'Emergency Leave';
             } if ($l_type == 'mleave') {
                 $l_type = 'Maternity Leave';
+                $sickDiv='';
             } if ($l_type == 'pleave') {
                 $l_type = 'Paternity Leave';
             }
