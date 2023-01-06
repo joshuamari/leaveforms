@@ -269,8 +269,14 @@ body {
     padding: 5px 10px 5px 35px;
     font-size: 15px;
     outline: none;
-    border: 1px solid #11101d;
+    border: 1px solid #757575;
 }
+.datefilter input{
+    height: 30px;
+    border: 1px solid #757575;
+    outline: none;
+}
+
 
 .search label i {
     position: absolute;

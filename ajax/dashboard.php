@@ -11,6 +11,15 @@ $eNum= '';
 if (isset($_REQUEST['eNum'])) {
     $eNum = $_REQUEST['eNum'];
 }
+
+$datefilter='';
+$dateF= '';
+if (isset($_REQUEST['dateF'])) {
+    $dateF = $_REQUEST['dateF'];
+    if ($dateF != ''){
+        $datefilter = "AND l_sdate LIKE '%$dateF%'";
+    }
+}
 $card = 'all';
 if (isset($_REQUEST['card'])) {
     $card = $_REQUEST['card'];
@@ -27,9 +36,13 @@ switch ($card){
         $statusStatement=" AND l_status LIKE '%0_$eNum%'"; 
         break;
 }
-$sort= '';
-if (isset($_REQUEST['sort'])) {
-    $sort = $_REQUEST['sort'];
+// $sort= '';
+// if (isset($_REQUEST['sort'])) {
+//     $sort = $_REQUEST['sort'];
+// }
+$sort1= '';
+if (isset($_REQUEST['sort1'])) {
+    $sort1 = $_REQUEST['sort1'];
 }
 $process= 'left';
 if (isset($_REQUEST['process'])) {
@@ -93,15 +106,19 @@ if (isset($_REQUEST['leave'])) {
 $output = "";
 $today = date('Y-m-d');
 
-$sortdate = 'DESC';
-if($sort == 1){
-    $sortdate = 'ASC';
+// $sortdate = 'DESC';
+// if($sort == 1){
+//     $sortdate = 'ASC';
+// }
+$sortdate1 = 'DESC';
+if($sort1 == 1){
+    $sortdate1 = 'ASC';
 }
 #endregion
 #region main dashboard
 if($process=="left"){
     $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt
-     $statusStatement AND l_eid IN $dbList ORDER BY l_file $sortdate ";
+     $statusStatement $datefilter AND l_eid IN $dbList ORDER BY l_sdate $sortdate1";
     $insertStmt=$conn->prepare($insertQuery);
     $insertStmt->execute([':search'=>'%'.$search.'%']);
     $arr = $insertStmt->fetchAll();

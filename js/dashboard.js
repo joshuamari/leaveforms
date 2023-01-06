@@ -184,6 +184,11 @@ if (isloaded != "load") {
     getData();
   });
 
+  $(document).on('change', '#filterDate' , function(){
+    getData();
+   
+  });
+
   $(document).on("click", "#view-attachment", function () {
 
     $("#attachment").modal("show");
@@ -271,10 +276,15 @@ if (isloaded != "load") {
     $("#viewModal").modal("show");
   });
 
-  $(document).on("click", "#orderByDateD", function () {
+  // $(document).on("click", "#orderByDateD", function () {
+  //   $(this).toggleClass("desc");
+  //   getData();
+  // });
+  $(document).on("click", '#orderByDateStart', function () {
     $(this).toggleClass("desc");
     getData();
-  });
+  })
+
 
   $(document).on("search", "#searchbar", function () {
     getData();
@@ -311,14 +321,22 @@ isloaded = "load";
 function getData() {
   var process = "left";
   var search = $("#searchbar").val();
-  var selectLeave = $("#leave_select").val(); //////////////////pakipasok sa php for sorting
+  var selectLeave = $("#leave_select").val();
+  var dateFilter = $("#filterDate").val();
   var eNum = empDetails["empNum"];
   var empRole = empDetails["empRole"];
-  if ($("#orderByDateD").hasClass("desc")) {
-    sort = 0;
+  // if ($("#orderByDateD").hasClass("desc")) {
+  //   sort = 0;
+  // } else {
+  //   sort = 1;
+  // }
+
+  if($('#orderByDateStart').hasClass("desc")) {
+    sort1 = 0;
   } else {
-    sort = 1;
+    sort1 = 1;
   }
+
   if (selectLeave == "vacation") {
     selectLeave = "vleave";
   }
@@ -340,12 +358,15 @@ function getData() {
       empRole: empRole,
       leave: selectLeave,
       card: card,
+      dateF: dateFilter,
       process: process,
-      sort: sort,
+      // sort: sort,
+      sort1: sort1,
       eNum: eNum,
       search: search,
     },
     function (data) {
+      console.log(data)
       $(".leaveApp-body").html(data);
       
     }

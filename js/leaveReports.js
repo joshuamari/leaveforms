@@ -185,13 +185,13 @@ function createTH(iVal){//thead
   $($('#etoItemTotal').nextAll()).remove();
   if(cutoff == "First Half"){
     for(let x = 1 ; x<= 15 ; x++){
-      addString += `<th class="text-center border border-dark" width='4.4%'>${x.toString().padStart(2,'0')}</th>`;
+      addString += `<th class="text-center border border-dark bg-light" width='4.4%'>${x.toString().padStart(2,'0')}</th>`;
       firstCO.push(x);
     }
   }
   if(cutoff == "Second Half"){
     for(let x = 16 ; x<=maxDate.getDate() ; x++){
-      addString += `<th class="text-center border border-dark">${x.toString().padStart(2,'0')}</th>`; 
+      addString += `<th class="text-center border border-dark bg-light" width='4.4%'">${x.toString().padStart(2,'0')}</th>`; 
       lastCO.push(x);
     }
   }

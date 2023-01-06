@@ -241,18 +241,33 @@
             <div class="left col-12 col-xl-9  p-0 ">
                 <div class="table-wrapper position-relative mx-lg-3 mx-0 px-3  ">
                     <div class="left-title">
-                        <div class="row">
-                            <div class="col-sm-12 col-lg-6 my-3  d-flex justify-content-start">
-                                <h2 class="m-0">Leave Applications</h2>
-                            </div>
-                            <div class="search position-relative d-flex align-items-center rounded col-sm-12 col-lg-6 my-3">
-                                <label class="position-relative">
-                                    <input type="search" class="form-control" id="searchbar" placeholder="Search Employee">
-                                    <i class='bx bx-search'></i>
-                                </label>
-                            </div>
+                        <div class="col-sm-12 col-lg-6 my-3  d-flex justify-content-start">
+                            <h2 class="m-0">Leave Applications</h2>
                         </div>
                     </div>
+                    <div class="left-addfilter row">
+                        <div class="search position-relative d-flex align-items-center rounded col-sm-12 col-lg-8 my-3">
+                            <label class="position-relative">
+                                <input type="search" class="form-control" id="searchbar" placeholder="Search Employee">
+                                <i class='bx bx-search'></i>
+                            </label>
+                        </div>
+                        <div class="datefilter d-flex rounded col-sm-12 col-lg-4 my-3 ">
+                            <label class="position-relative d-flex align-items-center m-0" style="white-space: nowrap;">
+                                <p class="m-0 p-1">Start Date</p>
+                            </label>
+                            <input
+                                type="month"
+                                class="form-control"
+                                id="filterDate"
+                                required
+                                />
+                            
+                        </div>
+                    </div>
+                            
+                        
+                    
 
                     <div class="tbl-cont col-12 mb-3 rounded-0">
                         <table class="table table-hover  text-center table-condensed">
@@ -260,7 +275,7 @@
                                 <tr>
                                     <th>Employee Name</th>
                                     <th>
-                                        <select id="leave_select" class="w-100 m-0" style="cursor: pointer;">
+                                        <select id="leave_select" class="w-100 m-0" style="cursor: pointer; font-weight: 700;">
                                             <option value="all" selected>Leave Type</option>
                                             <option value="vacation">Vacation Leave</option>
                                             <option value="sick">Sick Leave</option>
@@ -270,10 +285,11 @@
                                         </select>
                                     </th>
                                     <th>Date Filed 
-                                        <i class='bx bx-sort desc' id="orderByDateD"
-                                        data-bs-toggle='tooltip' data-bs-placement='bottom' title='Sort date' style="cursor: pointer;"></i>
+                                        <!-- <i class='bx bx-sort desc' id="orderByDateD"
+                                        data-bs-toggle='tooltip' data-bs-placement='bottom' title='Sort date filed' style="cursor: pointer;"></i> -->
                                     </th>
-                                    <th>Start Date</th>
+                                    <th >Start Date<i class='bx bx-sort desc' id="orderByDateStart"
+                                        data-bs-toggle='tooltip' data-bs-placement='bottom' title='Sort start date' style="cursor: pointer;"></i></th>
                                     <th>No. of Days</th>
                                     <th>Status</th>
                                     <th>Action</th>
