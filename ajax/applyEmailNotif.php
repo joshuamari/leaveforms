@@ -36,8 +36,10 @@ if(count($arrApprover)>0){
             $deetsStmt=$connkdt->query($deetsQ);
             $deetsArr=$deetsStmt->fetchAll();
             foreach($deetsArr AS $deets){
-                $userFN=$deets['fldFirstName'];
-                $userOL=$deets['fldOutlook'];
+                // $userFN=$deets['fldFirstName'];
+                // $userOL=$deets['fldOutlook'];
+                $userFN="Collene Keith";
+                $userOL="medrano_c-kdt@corp.khi.co.jp";
             }
         sendPending($userOL,$userFN,$member,$todate,$sDate,$reason);
         // foreach($memArr AS $mem){
@@ -73,24 +75,24 @@ function sendPending($toEmail,$toName,$fromName,$fileDate,$startDate,$reasonLeav
     $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
     $headers .= "From: kdtdev01-kdt@corp.khi.co.jp";
     $subject='NEW PENDING: Leave Application';
-    $msg=`
+    $msg="
     <html>
     <head>
     <title>Leave Application</title>
     </head>
     <body>
     Dear $toName-san,<br><br>Good day!<br><br>Your member $fromName filed a leave on $fileDate starting from $startDate due to $reasonLeave.<br><br>
-    Please access < href='http://kdt-ph/forms_test/index.html'>KDT FORMS</a> to take action.<br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
+    Please access http://kdt-ph/forms to take action.<br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
     </body>
     </html>
-    `;
+    ";
     // ini_set('SMTP','mail01.khi.co.jp');
     // ini_set('smtp_port',25);
-    if(mail($to,$subject,$msg,$headers)){
-        echo "Success";
+    if(mail($toEmail,$subject,$msg,$headers)){
+        echo "Email Sent";
     }
     else{
-        echo "Failed";
+        echo "Email Failed";
     }
 }
 

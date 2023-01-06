@@ -90,15 +90,13 @@ if ($insertStmt->rowCount() > 0) {
             // if(strpos($l_status,"0_$approvers")){
             //     $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
             // } 
-            // if(substr_count($l_status,"1_")>=2){
-            if(strpos($l_status,"1_$approvers")){
+            if(substr_count($l_status,"1_")>=2 || strpos($l_status,"1_$approvers")){
                 $status ="<span class='badge bg-success' data-sid='$l_id'>Accepted</span>";
                 if(strpos($l_status,"0_$approvers")){
                 $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
                 } 
             }   
-            // if(substr_count($l_status,"0_")>2){
-            if(strpos($l_status,"0_$approvers")){
+            if(substr_count($l_status,"0_")>2){
                 $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
             } 
         }
