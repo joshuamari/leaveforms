@@ -43,21 +43,28 @@ $(document).ready(function () {
         console.log("logged in: employee#" + empDetails["empGroup"]);
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
-        
+
         getApprover();
         VacLeave();
         SickLeave();
         showLeave();
         // minDate(); //BAGO TO
         addLeaveGender();
-        
+        $("#selectDay").prop("disabled", true);
+        $("#startDate").prop("disabled", true);
+        $("#endDate").prop("disabled", true);
+        $("#reason").prop("disabled", true);
       }
     },
   });
 });
 
-const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+const tooltipTriggerList = document.querySelectorAll(
+  '[data-bs-toggle="tooltip"]'
+);
+const tooltipList = [...tooltipTriggerList].map(
+  (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl)
+);
 
 var isloadedLeaveForm = isloadedLeaveForm || "test";
 if (isloadedLeaveForm != "load") {
@@ -74,7 +81,7 @@ if (isloadedLeaveForm != "load") {
     var selSvId = "";
     var fPath = $("#fileUpload")[0].files[0];
     var upload = $("#fileUpload").val();
-    var extension = upload.split('/').pop().split('.')[1];
+    var extension = upload.split("/").pop().split(".")[1];
     var d, today, month, output, day;
     var errorCheck = 0;
 
@@ -120,12 +127,18 @@ if (isloadedLeaveForm != "load") {
         $("#pe").text("Please attach a file");
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
-      }
-      else if(extension === "jpg" || extension === "jpeg" || extension === "png"
-      || extension === "psd" || extension === "gif" || extension === "tiff"
-      || extension === "jfif"|| extension === "pdf" || extension === "raw"){
-
-      }else{
+      } else if (
+        extension === "jpg" ||
+        extension === "jpeg" ||
+        extension === "png" ||
+        extension === "psd" ||
+        extension === "gif" ||
+        extension === "tiff" ||
+        extension === "jfif" ||
+        extension === "pdf" ||
+        extension === "raw"
+      ) {
+      } else {
         $("#pe").text("Please attach a valid file");
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
@@ -136,50 +149,46 @@ if (isloadedLeaveForm != "load") {
         $("#pe").text("Please attach a file");
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
-      }
-      else if(extension === "jpg" || extension === "jpeg" || extension === "png"
-      || extension === "psd" || extension === "gif" || extension === "tiff"
-      || extension === "jfif"|| extension === "pdf" || extension === "raw" ){
-
-      }else{
+      } else if (
+        extension === "jpg" ||
+        extension === "jpeg" ||
+        extension === "png" ||
+        extension === "psd" ||
+        extension === "gif" ||
+        extension === "tiff" ||
+        extension === "jfif" ||
+        extension === "pdf" ||
+        extension === "raw"
+      ) {
+      } else {
         $("#pe").text("Please attach a valid file");
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
       }
     }
-    if (selectedLeave == "mleave") {
-      if (fPath == null) {
-        $("#pe").text("Please attach a file");
-        $("#fileUpload").addClass(".border border-danger");
-        errorCheck++;
-      }
-      else if(extension === "jpg" || extension === "jpeg" || extension === "png"
-      || extension === "psd" || extension === "gif" || extension === "tiff"
-      || extension === "jfif"|| extension === "pdf" || extension === "raw" ){
 
-      }else{
-        $("#pe").text("Please attach a valid file");
-        $("#fileUpload").addClass(".border border-danger");
-        errorCheck++;
-      }
-    }
     if (selectedLeave == "pleave") {
       if (fPath == null) {
         $("#pe").text("Please attach a file");
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
-      }
-      else if(extension === "jpg" || extension === "jpeg" || extension === "png"
-      || extension === "psd" || extension === "gif" || extension === "tiff"
-      || extension === "jfif"|| extension === "pdf" || extension === "raw" ){
-
-      }else{
+      } else if (
+        extension === "jpg" ||
+        extension === "jpeg" ||
+        extension === "png" ||
+        extension === "psd" ||
+        extension === "gif" ||
+        extension === "tiff" ||
+        extension === "jfif" ||
+        extension === "pdf" ||
+        extension === "raw"
+      ) {
+      } else {
         $("#pe").text("Please attach a valid file");
         $("#fileUpload").addClass(".border border-danger");
         errorCheck++;
       }
     }
-    
 
     // d = new Date();
 
@@ -211,7 +220,7 @@ if (isloadedLeaveForm != "load") {
     fd.append("eDate", eDate);
     fd.append("reason", reason);
     fd.append("selSvId", selSvId);
-    console.log(errorCheck)
+    console.log(errorCheck);
     if (errorCheck > 0) {
       return;
     } else {
@@ -223,20 +232,16 @@ if (isloadedLeaveForm != "load") {
         cache: false,
         processData: false,
         success: function (data) {
-         
           // VacLeave();
           showLeave();
           // SickLeave();
-          $('#btn-clear').click();
+          $("#btn-clear").click();
         },
-        error: function(){
-          alert('Error occured please try again');
-        }
-        
+        error: function () {
+          alert("Error occured please try again");
+        },
       });
     }
-
-    
   });
   //Clear button
   $(document).on("click", "#btn-clear", function () {
@@ -253,6 +258,10 @@ if (isloadedLeaveForm != "load") {
     $("#reason").removeClass(".border border-danger");
     $("#selectSv").removeClass(".border border-danger");
     $("#duration").removeClass(".border border-danger");
+    $("#selectDay").prop("disabled", true);
+    $("#startDate").prop("disabled", true);
+    $("#endDate").prop("disabled", true);
+    $("#reason").prop("disabled", true);
   });
 
   //Leave type selection
@@ -260,19 +269,35 @@ if (isloadedLeaveForm != "load") {
     var selectedLeave = $("#selectLeave").val();
     $("#selectLeave").removeClass(".border border-danger");
     $("#p1").text("");
+    $("#duration").val(0);
+    $("#fileUpload").val("");
 
-    if (selectedLeave == "vleave") {
-      $("#fileUpload").hide();
-    }
-    if (selectedLeave == 'sleave'){
-      $("#fileUpload").show();
-    }if (selectedLeave == 'mleave'){
-      $("#fileUpload").show();
-    }if (selectedLeave == 'pleave'){
-      $("#fileUpload").show();
-    }
-    if (selectedLeave == 'eleave'){
-      $("#fileUpload").show();
+    if ($("#selectLeave").val() != null) {
+      $("#startDate").val("");
+      $("#endDate").val("");
+
+      $("#selectDay").prop("disabled", false);
+
+      $("#selectDay option[value=hday]").attr("disabled", false);
+
+      if (selectedLeave == "vleave") {
+        $("#fileUpload").hide();
+      }
+      if (selectedLeave == "sleave") {
+        $("#fileUpload").show();
+      }
+      if (selectedLeave == "pleave") {
+        $("#fileUpload").show();
+      }
+      if (selectedLeave == "eleave") {
+        $("#fileUpload").show();
+      }
+
+      if (selectedLeave == "mleave") {
+        $("#endDate").prop("disabled", true);
+        $("#selectDay option[value=hday]").attr("disabled", true);
+        $("#fileUpload").hide();
+      }
     }
   });
 
@@ -282,17 +307,24 @@ if (isloadedLeaveForm != "load") {
     $("#selectDay").removeClass(".border border-danger");
     $("#p2").text("");
 
-    if (selectedDay == "wday") {
-      $("#endgroup,#p4").show();
-      $(".startgroup").removeClass("col-12").addClass("col-6");
-      $("#p3").removeClass("col-12").addClass("col-6");
-    } else if (selectedDay == "hday") {
-      $("#endgroup,#p4").hide();
-      $(".startgroup").removeClass("col-6").addClass("col-12");
-      $("#p3").removeClass("col-6").addClass("col-12");
-      $("#duration").val(0.5);
+    if ($("#selectDay").val() != null) {
+      $("#startDate").val("");
+      $("#endDate").val("");
+
+      $("#startDate").prop("disabled", false);
+
+      if (selectedDay == "wday") {
+        $("#endgroup,#p4").show();
+        $(".startgroup").removeClass("col-12").addClass("col-6");
+        $("#p3").removeClass("col-12").addClass("col-6");
+      } else if (selectedDay == "hday") {
+        $("#endgroup,#p4").hide();
+        $(".startgroup").removeClass("col-6").addClass("col-12");
+        $("#p3").removeClass("col-6").addClass("col-12");
+        $("#duration").val(0.5);
+      }
+      BusinessDate();
     }
-    BusinessDate();
   });
 
   $(document).on("click", "#orderByDate", function () {
@@ -305,29 +337,61 @@ if (isloadedLeaveForm != "load") {
   });
 
   $(document).on("change", "#endDate", function () {
+    $("#reason").attr("disabled", false);
     BusinessDate();
     $("#startDate").removeClass(".border border-danger");
     $("#endDate").removeClass(".border border-danger");
     $("#duration").removeClass(".border border-danger");
     $("#p3,#p4,#p8").text("");
-    dateValidation(this);//BAGO RIN TO
+    dateValidation(this); //BAGO RIN TO
   });
+
+  // $(document).on("change", "#startDate", function () {
+  //   var newEnd = $($("#endDate").val($(this).val())).val();
+  //   BusinessDate();
+  //   $("#endDate").attr("min", newEnd);
+  //   $("#startDate").removeClass(".border border-danger");
+  //   $("#endDate").removeClass(".border border-danger");
+  //   $("#duration").removeClass(".border border-danger");
+  //   $("#p3,#p4,#p8").text("");
+  //   dateValidation(this);//BAGO RIN TO
+  // });
 
   $(document).on("change", "#startDate", function () {
     var newEnd = $($("#endDate").val($(this).val())).val();
-    BusinessDate();
-    $("#endDate").attr("min", newEnd);
+
+    $("#reason").attr("disabled", false);
+    $("#endDate").prop("disabled", false);
+
+    if ($("#selectLeave").val() == "mleave") {
+      $("#endDate").prop("disabled", true);
+      $("#duration").val(105);
+    
+      var mlEnd = 105;
+      var sdate = $(this).val();
+      var modifydate = new Date(setDateFormat(sdate));
+      var NewDate = modifydate.setDate(modifydate.getDate() + mlEnd);
+      if (NewDate != "Invalid Date") {
+        $("#endDate").val(setDateFormat(NewDate));
+      }
+    } else {
+      BusinessDate();
+      $("#endDate").attr("min", newEnd);
+
+      //BAGO RIN TO
+    }
+
     $("#startDate").removeClass(".border border-danger");
     $("#endDate").removeClass(".border border-danger");
     $("#duration").removeClass(".border border-danger");
     $("#p3,#p4,#p8").text("");
-    dateValidation(this);//BAGO RIN TO
+    dateValidation(this);
   });
 
   $(document).on("change", "#dbselLeave", function () {
     var dbselLeave = $(this).val();
     if (dbselLeave == "eleave") {
-      EmergencyLeave();  
+      EmergencyLeave();
     } else if (dbselLeave == "mleave") {
       MaternityLeave();
     } else if (dbselLeave == "pleave") {
@@ -336,9 +400,6 @@ if (isloadedLeaveForm != "load") {
       leaveWOP();
     }
     $(".warn2").addClass("d-none");
-
-
-
   });
 
   $(document).on("keypress", "#reason", function () {
@@ -367,27 +428,25 @@ if (isloadedLeaveForm != "load") {
     .on("mouseleave", ".ol-err", function () {
       $("#info2").text("");
     });
-  $(document).on('click','.badge',function(){
-    $('#statusModal').modal('show');
-    var inpID=$(this).attr('data-sid');
-    var empID=empDetails['empNum'];
-    $.post("ajax/leaveFormModalStatus.php",
-    {
-      inpID:inpID,
-      empID:empID
-    },
+  $(document).on("click", ".badge", function () {
+    $("#statusModal").modal("show");
+    var inpID = $(this).attr("data-sid");
+    var empID = empDetails["empNum"];
+    $.post(
+      "ajax/leaveFormModalStatus.php",
+      {
+        inpID: inpID,
+        empID: empID,
+      },
       function (data) {
-      
-        $('#lfModalStatus').html(data);
+        $("#lfModalStatus").html(data);
       }
     );
-
   });
-  $(document).on('click','#fileUpload', function(){
+  $(document).on("click", "#fileUpload", function () {
     $("#pe").text("");
     $("#fileUpload").removeClass(".border border-danger");
   });
-
 
   // var getBusinessDatesCount = (startDate, endDate) => {
   //   let count = 0;
@@ -404,18 +463,19 @@ if (isloadedLeaveForm != "load") {
   //   return count;
   // };
 
-    function getBusinessDatesCount(startDate, endDate){
-      $.post("ajax/countDuration.php",
+  function getBusinessDatesCount(startDate, endDate) {
+    $.post(
+      "ajax/countDuration.php",
       {
-       dtStart:startDate,
-       dtEnd:endDate
+        dtStart: startDate,
+        dtEnd: endDate,
       },
-       function (data) {
-        console.log(data)
+      function (data) {
+        console.log(data);
         $("#duration").val(data);
-       }
-     ); 
-    }
+      }
+    );
+  }
 
   //no weekends
   // const picker = document.getElementById("startDate");
@@ -457,29 +517,29 @@ function minDate() {
   $.ajax({
     url: "ajax/minDate.php",
     success: function (data) {
-
-      $("#startDate").attr("min",data.trim());
-    }
+      $("#startDate").attr("min", data.trim());
+    },
   });
   // $("#startDate").attr("min", minDate);
 }
-function dateValidation(iVal){
+function dateValidation(iVal) {
   var dtSel = $(iVal).val();
-  $.post("ajax/dateValidation.php",
-   {
-    dtSel:dtSel
-   },
+  $.post(
+    "ajax/dateValidation.php",
+    {
+      dtSel: dtSel,
+    },
     function (data) {
-      var isWorkDay=$.parseJSON(data);
+      var isWorkDay = $.parseJSON(data);
 
-      if(!isWorkDay){
+      if (!isWorkDay) {
         alert("Weekends/Holidays not allowed");
-        $(iVal).val('');
-        if($(iVal).attr("id")=="startDate"){
-          $("#endDate").val('');
+        $(iVal).val("");
+        if ($(iVal).attr("id") == "startDate") {
+          $("#endDate").val("");
         }
       }
-    },
+    }
   );
 }
 function showLeave() {
@@ -520,7 +580,6 @@ function showLeave() {
       leave: selectLeave,
     },
     function (data) {
-
       $("tbody").html(data);
       // VacLeave();
       // SickLeave();
@@ -531,7 +590,7 @@ function showLeave() {
 
 // count business days only
 function BusinessDate() {
-  if($("#selectDay").val()=="wday"){
+  if ($("#selectDay").val() == "wday") {
     var d1 = $("#startDate").val();
     var d2 = $("#endDate").val();
     getBusinessDatesCount(d1, d2);
@@ -569,41 +628,40 @@ function EmergencyLeave() {
       counter: counter,
       approvers: approvers,
     },
-      function (data) {
-        el = data;
-  
-        if (el ==0) {
-          // start = +max; //15
-          // differ = ml - start; //20
-          $(".warn2").removeClass("d-none");
-          progressCircular.style.background = `conic-gradient(#e60012 ${
-            secret * 24
-          }deg, #dc3545 0deg )`;
-      
-          value.textContent = "0";
-        } 
-        else {
-          let progress = setInterval(() => {
-            progressEnd();
-  
-            function progressEnd() {
-              value.textContent = `${start}`;
-  
-              progressCircular.style.background = `conic-gradient(#ffc107 ${
-                start * 51.42857142857143
-              }deg, #d8d8d8 0deg)`;
-  
-              if (start == el) {
-                clearInterval(progress);
-                el = "";
-              }
-  
-              start+=0.25;
+    function (data) {
+      el = data;
+
+      if (el == 0) {
+        // start = +max; //15
+        // differ = ml - start; //20
+        $(".warn2").removeClass("d-none");
+        progressCircular.style.background = `conic-gradient(#e60012 ${
+          secret * 24
+        }deg, #dc3545 0deg )`;
+
+        value.textContent = "0";
+      } else {
+        let progress = setInterval(() => {
+          progressEnd();
+
+          function progressEnd() {
+            value.textContent = `${start}`;
+
+            progressCircular.style.background = `conic-gradient(#ffc107 ${
+              start * 51.42857142857143
+            }deg, #d8d8d8 0deg)`;
+
+            if (start == el) {
+              clearInterval(progress);
+              el = "";
             }
-          }, 40);
-        }
+
+            start += 0.25;
+          }
+        }, 40);
       }
-    );
+    }
+  );
 }
 
 function MaternityLeave() {
@@ -627,14 +685,14 @@ function MaternityLeave() {
     function (data) {
       ml = data;
 
-      if (ml ==0) {
+      if (ml == 0) {
         // start = +max; //15
         // differ = ml - start; //20
         $(".warn2").removeClass("d-none");
         progressCircular.style.background = `conic-gradient(#e60012 ${
           secret * 24
         }deg, #dc3545 0deg )`;
-    
+
         value.textContent = "0";
         // let progress = setInterval(() => {
         //   if (start < ml) {
@@ -658,8 +716,7 @@ function MaternityLeave() {
         //     }
         //   }
         // }, 50);
-      } 
-      else {
+      } else {
         let progress = setInterval(() => {
           progressEnd();
 
@@ -675,7 +732,7 @@ function MaternityLeave() {
               ml = "";
             }
 
-            start+=0.25;
+            start += 0.25;
           }
         }, 10);
       }
@@ -704,14 +761,13 @@ function PaternityLeave() {
     function (data) {
       pl = data;
 
-      if (pl ==0) {
-        
+      if (pl == 0) {
         $(".warn2").removeClass("d-none");
 
         progressCircular.style.background = `conic-gradient(#e60012 ${
           secret * 24
         }deg, #dc3545 0deg )`;
-    
+
         value.textContent = "0";
         // let progress = setInterval(() => {
         //   if (start < pl) {
@@ -751,7 +807,7 @@ function PaternityLeave() {
               pl = "";
             }
 
-            start+=0.25;
+            start += 0.25;
           }
         }, 40);
       }
@@ -781,36 +837,33 @@ function SickLeave() {
     function (data) {
       booked = data;
 
-    if(booked ==0){
-      $(".warn1").removeClass("d-none");
-       
+      if (booked == 0) {
+        $(".warn1").removeClass("d-none");
 
-    progressCircular.style.background = `conic-gradient(#e60012 ${
-      secret * 24
-    }deg, #dc3545 0deg )`;
+        progressCircular.style.background = `conic-gradient(#e60012 ${
+          secret * 24
+        }deg, #dc3545 0deg )`;
 
-    value.textContent = "0";
-  }
-  
-  else {
-    let progress = setInterval(() => {
-      progressEnd();
+        value.textContent = "0";
+      } else {
+        let progress = setInterval(() => {
+          progressEnd();
 
-      function progressEnd() {
-        value.textContent = `${start}`;
+          function progressEnd() {
+            value.textContent = `${start}`;
 
-        progressCircular.style.background = `conic-gradient(rgb(0,150,136) ${
-          start * 24
-        }deg, #d8d8d8 0deg)`;
+            progressCircular.style.background = `conic-gradient(rgb(0,150,136) ${
+              start * 24
+            }deg, #d8d8d8 0deg)`;
 
-        if (start == booked) {
-          clearInterval(progress);
-          booked = "";
-        }
-        start+=0.25;
+            if (start == booked) {
+              clearInterval(progress);
+              booked = "";
+            }
+            start += 0.25;
+          }
+        }, 40);
       }
-    }, 40);
-  }
     }
   );
   // if (booked > max) {
@@ -846,8 +899,7 @@ function SickLeave() {
   //       }
   //     }
   //   }, 80);
-  // } 
-  
+  // }
 }
 
 function VacLeave() {
@@ -869,17 +921,13 @@ function VacLeave() {
     function (data) {
       taken = data;
       if (taken == 0) {
-
         $(".warn").removeClass("d-none");
-       
-        
-        
+
         progressCircular.style.background = `conic-gradient(#e60012 ${
           start * 24
         }deg, #dc3545 0deg )`;
-      
-        value.textContent = "0";
 
+        value.textContent = "0";
 
         // start +=max;//15
         // differ = taken - start;//20
@@ -908,11 +956,7 @@ function VacLeave() {
         //     start++;
         //   }
         // }, 80);
-      } 
-      
-      
-      
-      else {
+      } else {
         let progress = setInterval(() => {
           progressEnd();
 
@@ -927,7 +971,7 @@ function VacLeave() {
               clearInterval(progress);
               taken = "";
             }
-            start+=0.25;
+            start += 0.25;
           }
         }, 40);
       }
@@ -943,7 +987,6 @@ function VacLeave() {
 //   var empnum = empDetails["empNum"];
 //   var lwop = 0;
 
-  
 //   $.post(
 //     "ajax/countLeave.php",
 //     {
@@ -953,7 +996,6 @@ function VacLeave() {
 //     },
 //     function (data) {
 //       lwop = data;
-
 
 //       let progress = setInterval(() => {
 //         progressEnd();
@@ -977,7 +1019,6 @@ function VacLeave() {
 //   );
 // }
 
-
 function addLeaveGender() {
   $($("#end").nextAll()).remove();
   $($("#end1").nextAll()).remove();
@@ -994,12 +1035,13 @@ function addLeaveGender() {
     $("#selectLeave").append(`<option value="mleave">Maternity Leave</option>`);
     $("#dbselLeave").append(`<option value="mleave">MATERNITY LEAVE</option>`);
     $("#leave_select").append(
-      `<option value="mleave">MATERNITY LEAVE</option>`);
+      `<option value="mleave">MATERNITY LEAVE</option>`
+    );
   }
 }
 
 function getApprover() {
-  $.ajaxSetup({async: false});
+  $.ajaxSetup({ async: false });
   $.post(
     "ajax/getApprover.php",
     {
@@ -1008,10 +1050,26 @@ function getApprover() {
     },
     function (data) {
       approvers = data.trim();
-      
     }
   );
-  $.ajaxSetup({async: true});
+  $.ajaxSetup({ async: true });
 }
 
+function setDateFormat(date) {
+  DateObj = new Date(date);
+  var day = DateObj.getDate();
+  var month = DateObj.getMonth() + 1;
+  var fullYear = DateObj.getFullYear().toString();
+  var setformattedDate = "";
+  setformattedDate =
+    fullYear + "-" + getDigitToFormat(month) + "-" + getDigitToFormat(day);
+  return setformattedDate;
+}
 
+function getDigitToFormat(val) {
+  if (val < 10) {
+    val = "0" + val;
+  }
+
+  return val.toString();
+}

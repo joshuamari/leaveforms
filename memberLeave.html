@@ -186,13 +186,13 @@
               
 
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
-                <label for="selectLeave" class="form-label">Leave Type</label>
+                <label for="selectLeave1" class="form-label">Leave Type</label>
                 <div class="input-group">
-                  <select class="form-select" id="selectLeave" required>
+                  <select class="form-select" id="selectLeave1" required>
                     <option value="" disabled selected>Select Leave</option>
                     <option value="vleave">Vacation Leave</option>
                     <option value="sleave">Sick Leave</option>
-                    <option value="eleave">Emergency Leave</option>
+                    <option value="eleave" id="end">Emergency Leave</option>
                   </select>
                 </div>
                 <span
@@ -219,8 +219,8 @@
               
 
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
-                <label for="selectDay" class="form-label">Day Type</label>
-                <select id="selectDay" class="form-select" required>
+                <label for="selectDay1" class="form-label">Day Type</label>
+                <select id="selectDay1" class="form-select" required>
                   <option value="" disabled selected>Select Day Type</option>
                   <option value="wday">Whole Day</option>
                   <option value="hday">Half Day</option>
@@ -236,7 +236,7 @@
                 <input
                   type="text"
                   class="form-control"
-                  id="duration"
+                  id="duration1"
                   placeholder="0"
                   disabled
                 />
@@ -253,7 +253,7 @@
                   <input
                     type="date"
                     class="form-control"
-                    id="startDate"
+                    id="startDate1"
                     required
                   />
                   <span
@@ -269,7 +269,7 @@
                   <input
                     type="date"
                     class="form-control"
-                    id="endDate"
+                    id="endDate1"
                     required
                   />
                   <span
@@ -284,7 +284,7 @@
                 <label for="exampleFormControlTextarea1" class="form-label"
                   >Reason</label
                 >
-                <textarea class="form-control" id="reason" rows="3"></textarea>
+                <textarea class="form-control" id="reason1" rows="3"></textarea>
                 <span
                 class="col-12 mt-1 alert-danger text-danger"
                 id="p5"
@@ -298,7 +298,7 @@
                 <input
                   type="file"
                   class="form-control"
-                  id="fileUpload"
+                  id="fileUpload1"
                   accept="image/png, image/gif, image/jpeg, image/tiff, image/psd
                   , image/jpg, image/jfif, image/pdf"
                   required
