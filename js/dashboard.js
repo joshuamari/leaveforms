@@ -77,7 +77,7 @@ if (isloaded != "load") {
   $(document).on("click", ".accept-confirm", function () {
     var empId = empDetails["empNum"];
     $.post(
-      "ajax/status.php",
+      "ajax/newStatus.php",
       {
         empId: empId,
         sid: idGlobal,
@@ -116,11 +116,11 @@ if (isloaded != "load") {
     }
   else {
     $.post(
-      "ajax/status.php",
+      "ajax/newStatus.php",
       {
         empId: empId,
         sid: idGlobal,
-        remarks: rejectReason, //wala pa to sa php
+        rejectReason: rejectReason, //wala pa to sa php
         stat: stat,
       },
       function (data) {
