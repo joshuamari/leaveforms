@@ -84,6 +84,10 @@ if (isloadedMemberForm != "load") {
   });
 
   $(document).on("click", "#btn-applyML", function () {
+    var spinner = `<div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div> Please wait..`;
+  
     $(this).attr("disabled", true);
     console.log("button clicked");
     var selectedEmp = $("#selectEmp").val();
@@ -229,6 +233,8 @@ if (isloadedMemberForm != "load") {
       $(this).attr("disabled", false);
       return;
     } else {
+
+      $(this).html(spinner);
       $.ajax({
         url: "ajax/apply.php",
         method: "POST",
@@ -236,16 +242,26 @@ if (isloadedMemberForm != "load") {
         contentType: false,
         cache: false,
         processData: false,
-        success: function (data) {
-          console.log(data);
+      }).done((Response)=>{
+        $(this).text('Apply');
+        console.log(Response);
           $("#appliedModal").modal("show");
           $("#btn-clear").click();
           $(this).attr("disabled", false);
-        },
-        error: function () {
-          alert("Error occured please try again");
-        },
-      });
+      })
+
+
+
+      //   success: function (data) {
+      //     console.log(data);
+      //     $("#appliedModal").modal("show");
+      //     $("#btn-clear").click();
+      //     $(this).attr("disabled", false);
+      //   },
+      //   error: function () {
+      //     alert("Error occured please try again");
+      //   },
+      // });
     }
   });
   //Clear button
