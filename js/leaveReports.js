@@ -195,6 +195,12 @@ function createTH(iVal){//thead
       lastCO.push(x);
     }
   }
+  if(cutoff == "Monthly"){
+    for(let x = 1 ; x<=maxDate.getDate() ; x++){
+      addString += `<th class="text-center border border-dark bg-light" width='4.4%'">${x.toString().padStart(2,'0')}</th>`; 
+      lastCO.push(x);
+    }
+  }
 
   addString += `<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width="4.4%">Others</th>
   <th class="bg-warning text-center border border-dark" width="4.4%">LWOP</th>`;
@@ -312,6 +318,16 @@ function getWeekends(){ //color weekends
   }
   if(coff == "Second Half"){
     for(let x=16; x<=maxDate.getDate(); x++){
+      if(weekend.includes(x)){
+        thisString += `<td class='bg-secondary border border-dark text-center'  ></td>`;
+      }
+      else{
+        thisString += `<td class='border border-dark text-center'></td>`;
+      }
+      }
+  }
+  if(coff == "Monthly"){
+    for(let x=1; x<=maxDate.getDate(); x++){
       if(weekend.includes(x)){
         thisString += `<td class='bg-secondary border border-dark text-center'  ></td>`;
       }
