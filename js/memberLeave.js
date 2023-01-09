@@ -102,6 +102,7 @@ if (isloadedMemberForm != "load") {
     var upload = $("#fileUpload1").val();
     var extension = upload.split("/").pop().split(".")[1];
     var selSvId = empDetails["empNum"];
+    var shiftSel = $('#selectShift1').val();
 
     var errorCheck = 0;
 
@@ -121,6 +122,14 @@ if (isloadedMemberForm != "load") {
       $("#p2").text("Please select Day type");
       $("#selectDay1").addClass(".border border-danger");
       errorCheck++;
+    }
+
+    if (selectedDay == 'hday') {
+      if(shiftSel == null){
+        $("#p10").text("Please select Shift type");
+        $("#selectShift1").addClass(".border border-danger");
+        errorCheck++;
+      }
     }
 
     // if (duration > 14){
@@ -227,6 +236,7 @@ if (isloadedMemberForm != "load") {
     fd.append("eDate", eDate);
     fd.append("reason", reason);
     fd.append("selSvId", selSvId);
+    fd.append("shift", shiftSel);//bago to shift type lagay sa php
 
     console.log(errorCheck);
     if (errorCheck > 0) {
@@ -248,6 +258,7 @@ if (isloadedMemberForm != "load") {
           $("#appliedModal").modal("show");
           $("#btn-clear").click();
           $(this).attr("disabled", false);
+          $('#hdSelection1').addClass('d-none');
       })
 
 
@@ -267,10 +278,10 @@ if (isloadedMemberForm != "load") {
   //Clear button
   $(document).on("click", "#btn-clear", function () {
     $(
-      "#selectLeave1,#selectDay1,#startDate1,#endDate1,#reason1,#duration1, #selectEmp,#enum,#remaining"
+      "#selectLeave1,#selectDay1,#startDate1,#endDate1,#reason1,#duration1, #selectEmp,#enum,#remaining,#selectShift1"
     ).val("");
 
-    $("#p1,#p2,#p3,#p4,#p5,#p6,#p7,#pe,#p8,#p9").text("");
+    $("#p1,#p2,#p3,#p4,#p5,#p6,#p7,#pe,#p8,#p9,#p10").text("");
     $("#selectLeave1").removeClass(".border border-danger");
     $("#selectDay1").removeClass(".border border-danger");
     $("#startDate1").removeClass(".border border-danger");
@@ -289,6 +300,8 @@ if (isloadedMemberForm != "load") {
     $("#startDate1").attr("disabled", true);
     $("#endDate1").attr("disabled", true);
     $("#reason1").attr("disabled", true);
+    $('#hdSelection1').addClass('d-none');
+    $("#selectShift1").removeClass(".border border-danger");
   });
   //Leave type selection
   $(document).on("click", "#closemodalapplyleave", function () {
@@ -301,15 +314,13 @@ if (isloadedMemberForm != "load") {
     var selectedLeave = $("#selectLeave1").val();
     $("#selectLeave1").removeClass(".border border-danger");
     $("#remaining").removeClass(".border border-danger");
-    $("#p1").text("");
+    $("#p1,#pe").text("");
+    $("#fileUpload1").val("");
+    $("#duration1").val(0);
 
-    $("#selectDay1").val("");
     $("#startDate1").val("");
     $("#endDate1").val("");
-    $("#reason1").val("");
-    $("#fileUpload1").val("");
     $("#remaining").val(0);
-    $("#duration1").val(0);
     $("#selectDay1").attr("disabled", false);
     $("#selectDay1 option[value=hday]").attr("disabled", false);
 
@@ -348,8 +359,9 @@ if (isloadedMemberForm != "load") {
   $(document).on("change", "#selectDay1", function () {
     var selectedDay = $("#selectDay1").val();
     $("#selectDay1").removeClass(".border border-danger");
-    $("#duration1").val("");
+    $("#duration1,#selectShift1").val("");
     $("#p2").text("");
+    $('#hdSelection1').addClass('d-none');
 
     if ($("#selectDay1").val() != null) {
       $("#startDate1").val("");
@@ -370,6 +382,7 @@ if (isloadedMemberForm != "load") {
         $(".startgroup").removeClass("col-6").addClass("col-12");
         $("#p3").removeClass("col-6").addClass("col-12");
         $("#duration1").val(0.5);
+        $('#hdSelection1').removeClass('d-none');
       }
       BusinessDate();
     }
@@ -420,6 +433,11 @@ if (isloadedMemberForm != "load") {
   $(document).on("click", "#fileUpload1", function () {
     $("#pe").text("");
     $("#fileUpload1").removeClass(".border border-danger");
+  });
+
+  $(document).on('change', '#selectShift1', function () {
+    $("#p10").text("");
+    $("#selectShift1").removeClass(".border border-danger");
   });
 
   //no weekends
