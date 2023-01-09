@@ -10513,6 +10513,7 @@ fieldset:disabled .btn {
   color: #fff !important;
   background-color: RGBA(	220, 53, 69, var(--bs-bg-opacity, 1)) !important;
 }
+
 .text-bg-kdtteal{
   color: #fff !important;
   background-color: RGBA(0, 150, 128, var(--bs-bg-opacity, 1)) !important;

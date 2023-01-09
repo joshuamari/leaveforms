@@ -196,9 +196,11 @@ function createTH(iVal){//thead
     }
   }
 
-  addString += `<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width="10%">Others</th>`;
+  addString += `<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width="4.4%">Others</th>
+  <th class="bg-warning text-center border border-dark" width="4.4%">LWOP</th>`;
   $("#trTop").append(addString);
-  $("#trBot").append(`<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width='4.4%'>Others</th>`);
+  $("#trBot").append(`<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width='4.4%'>Others</th>
+  <th class="bg-warning text-center border border-dark" width="4.4%">LWOP</th>`);
 }
 
 
@@ -322,10 +324,12 @@ function getWeekends(){ //color weekends
   botString=`<td class='border border-dark vltotals text-center' ></td>
   <td class='border border-dark sltotals text-center' ></td>
   <td class='border border-dark otherstotals text-center' ></td>
+  <td class='border border-dark lwoptotals text-center' ></td>
   `;
   thisString += `<td class='border border-dark vltotal text-center' ></td>
   <td class='border border-dark sltotal text-center' ></td>
   <td class='border border-dark otherstotal text-center' ></td>
+  <td class='border border-dark lwoptotal text-center' ></td>
   `;
   $('.fromHere').after(thisString);
   $('.fromTotal').after(botString);
@@ -341,6 +345,7 @@ mgaentry.forEach(iVal => {
   var vltot=0;
   var sltot=0;
   var otherstot=0;
+  var lwoptot=0
   var totalvl=0;
     leaveInfo.forEach(xVal => {
       var rawleavetype = xVal.split('_')[0];
@@ -384,9 +389,15 @@ mgaentry.forEach(iVal => {
       getYungmgaOthers.forEach(element => {
         otherstot += parseFloat($(element).text());
       });
+      var getYungmgaOthers = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-warning"))
+      getYungmgaOthers.length -= 3
+      getYungmgaOthers.forEach(element => {
+        lwoptot += parseFloat($(element).text());
+      });
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.vltotal')).text(vltot);
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.sltotal')).text(sltot);
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.otherstotal')).text(otherstot);
+  $($(`.fromHere[dataid = ${empID}]`).nextAll('.lwoptotal')).text(lwoptot);
 
 
 
@@ -420,10 +431,20 @@ function getTotalOthers(){
   });
   $('.otherstotals').text(totalOthers);
 }
+function getTotalLwop(){
+  var totalLwop=0;
+  var mgalwop = Object.values($('.lwoptotal'));
+  mgalwop.length-=4;
+  mgalwop.forEach(element=>{
+    totalLwop+=parseFloat($(element).text());
+  });
+  $('.lwoptotals').text(totalLwop);
+}
 function getTotalBot(){
   getTotalVL();
   getTotalSL();
   getTotalOthers();
+  getTotalLwop();
 }
 
 
