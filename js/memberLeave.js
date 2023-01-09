@@ -244,7 +244,7 @@ if (isloadedMemberForm != "load") {
         processData: false,
       }).done((Response)=>{
         $(this).text('Apply');
-        console.log(Response);
+        // console.log(Response);
           $("#appliedModal").modal("show");
           $("#btn-clear").click();
           $(this).attr("disabled", false);

@@ -69,6 +69,9 @@ const tooltipList = [...tooltipTriggerList].map(
 var isloadedLeaveForm = isloadedLeaveForm || "test";
 if (isloadedLeaveForm != "load") {
   $(document).on("click", "#btn-apply", function () {
+    var spinner = `<div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading...</span>
+    </div> Please wait..`;
     // console.log("button clicked");
     var selectedEmp = $("#ename").val();
     var eid = $("#eid").val();
@@ -224,6 +227,8 @@ if (isloadedLeaveForm != "load") {
     if (errorCheck > 0) {
       return;
     } else {
+      $(this).html(spinner);
+
       $.ajax({
         url: "ajax/apply.php",
         method: "POST",
@@ -231,16 +236,24 @@ if (isloadedLeaveForm != "load") {
         contentType: false,
         cache: false,
         processData: false,
-        success: function (data) {
-          // VacLeave();
+
+        }).done((Response)=>{
+          $(this).text('Apply');
+          VacLeave();
           showLeave();
-          // SickLeave();
+          SickLeave();
           $("#btn-clear").click();
-        },
-        error: function () {
-          alert("Error occured please try again");
-        },
-      });
+        })
+        // success: function (data) {
+        //   // VacLeave();
+        //   showLeave();
+        //   // SickLeave();
+        //   $("#btn-clear").click();
+        // },
+        // error: function () {
+        //   alert("Error occured please try again");
+        // },
+      //});
     }
   });
   //Clear button
@@ -366,7 +379,7 @@ if (isloadedLeaveForm != "load") {
     if ($("#selectLeave").val() == "mleave") {
       $("#endDate").prop("disabled", true);
       $("#duration").val(105);
-    
+
       var mlEnd = 105;
       var sdate = $(this).val();
       var modifydate = new Date(setDateFormat(sdate));
