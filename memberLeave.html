@@ -35,7 +35,7 @@
             titleName: "Member Leave Form"
         },
             function (data) {
-            $('head').html(data);
+            $('head').html(data);  
             }
         );
     </script>
@@ -103,7 +103,7 @@
 
     <!-- ---------------------------modal end -->
 
-    <div class="home-content-lform position-relative">
+    <div class="home-content-lform position-relative">   
       <div class="breadcrumbar text-start p-2">
         <h5 class="page-title pt-3">Leave Form for Member</h5>
         <ol class="breadcrumb">
@@ -243,6 +243,20 @@
                 <span
                   class="col-6 mb-1 alert-danger text-danger"
                   id="p8"
+                  role="alert"
+                ></span>
+              </div>
+              
+              <div class="col-12 mt-3 d-none" id="hdSelection1">
+                <label for="selectShift1" class="form-label">Shift Type</label>
+                <select id="selectShift1" class="form-select" required>
+                  <option value="" disabled selected>Select Shift</option>
+                  <option>AM</option>
+                  <option>PM</option>
+                </select>
+                <span
+                  class="col-12 mt-1 alert-danger text-danger"
+                  id="p10"
                   role="alert"
                 ></span>
               </div>

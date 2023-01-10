@@ -69,6 +69,9 @@ const tooltipList = [...tooltipTriggerList].map(
 var isloadedLeaveForm = isloadedLeaveForm || "test";
 if (isloadedLeaveForm != "load") {
   $(document).on("click", "#btn-apply", function () {
+    var spinner = `<div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading...</span>
+    </div> Please wait..`;
     // console.log("button clicked");
     var selectedEmp = $("#ename").val();
     var eid = $("#eid").val();
@@ -82,6 +85,7 @@ if (isloadedLeaveForm != "load") {
     var fPath = $("#fileUpload")[0].files[0];
     var upload = $("#fileUpload").val();
     var extension = upload.split("/").pop().split(".")[1];
+    var shiftSel = $('#selectShift').val();
     var d, today, month, output, day;
     var errorCheck = 0;
 
@@ -95,6 +99,14 @@ if (isloadedLeaveForm != "load") {
       $("#p2").text("Please select Day type");
       $("#selectDay").addClass(".border border-danger");
       errorCheck++;
+    }
+
+    if (selectedDay == 'hday') {
+      if(shiftSel == null){
+        $("#p9").text("Please select Shift type");
+        $("#selectShift").addClass(".border border-danger");
+        errorCheck++;
+      }
     }
 
     // if (duration > 14) {
@@ -220,10 +232,13 @@ if (isloadedLeaveForm != "load") {
     fd.append("eDate", eDate);
     fd.append("reason", reason);
     fd.append("selSvId", selSvId);
+    fd.append("shift", shiftSel);//bago to shift type lagay sa php
     console.log(errorCheck);
     if (errorCheck > 0) {
       return;
     } else {
+      $(this).html(spinner);
+
       $.ajax({
         url: "ajax/apply.php",
         method: "POST",
@@ -231,23 +246,32 @@ if (isloadedLeaveForm != "load") {
         contentType: false,
         cache: false,
         processData: false,
-        success: function (data) {
-          // VacLeave();
+
+        }).done((Response)=>{
+          $(this).text('Apply');
+          VacLeave();
           showLeave();
-          // SickLeave();
+          SickLeave();
           $("#btn-clear").click();
-        },
-        error: function () {
-          alert("Error occured please try again");
-        },
-      });
+          $('#hdSelection').addClass('d-none');
+        })
+        // success: function (data) {
+        //   // VacLeave();
+        //   showLeave();
+        //   // SickLeave();
+        //   $("#btn-clear").click();
+        // },
+        // error: function () {
+        //   alert("Error occured please try again");
+        // },
+      //});
     }
   });
   //Clear button
   $(document).on("click", "#btn-clear", function () {
-    $("#selectLeave,#selectDay,#startDate,#endDate,#reason,#duration").val("");
+    $("#selectLeave,#selectDay,#startDate,#endDate,#reason,#duration,#selectShift").val("");
 
-    $("#p1,#p2,#p3,#p4,#p5,#pe,#p8").text("");
+    $("#p1,#p2,#p3,#p4,#p5,#pe,#p8,#p9").text("");
     $("#selectLeave").removeClass(".border border-danger");
     $("#selectDay").removeClass(".border border-danger");
     $("#startDate").removeClass(".border border-danger");
@@ -258,10 +282,12 @@ if (isloadedLeaveForm != "load") {
     $("#reason").removeClass(".border border-danger");
     $("#selectSv").removeClass(".border border-danger");
     $("#duration").removeClass(".border border-danger");
+    $("#selectShift").removeClass(".border border-danger");
     $("#selectDay").prop("disabled", true);
     $("#startDate").prop("disabled", true);
     $("#endDate").prop("disabled", true);
     $("#reason").prop("disabled", true);
+    $('#hdSelection').addClass('d-none');
   });
 
   //Leave type selection
@@ -306,6 +332,7 @@ if (isloadedLeaveForm != "load") {
     var selectedDay = $("#selectDay").val();
     $("#selectDay").removeClass(".border border-danger");
     $("#p2").text("");
+    $('#hdSelection').addClass('d-none');
 
     if ($("#selectDay").val() != null) {
       $("#startDate").val("");
@@ -322,6 +349,7 @@ if (isloadedLeaveForm != "load") {
         $(".startgroup").removeClass("col-6").addClass("col-12");
         $("#p3").removeClass("col-6").addClass("col-12");
         $("#duration").val(0.5);
+        $('#hdSelection').removeClass('d-none');
       }
       BusinessDate();
     }
@@ -366,7 +394,7 @@ if (isloadedLeaveForm != "load") {
     if ($("#selectLeave").val() == "mleave") {
       $("#endDate").prop("disabled", true);
       $("#duration").val(105);
-    
+
       var mlEnd = 105;
       var sdate = $(this).val();
       var modifydate = new Date(setDateFormat(sdate));
@@ -446,6 +474,11 @@ if (isloadedLeaveForm != "load") {
   $(document).on("click", "#fileUpload", function () {
     $("#pe").text("");
     $("#fileUpload").removeClass(".border border-danger");
+  });
+
+  $(document).on('change', '#selectShift', function () {
+    $("#p9").text("");
+    $("#selectShift").removeClass(".border border-danger");
   });
 
   // var getBusinessDatesCount = (startDate, endDate) => {
