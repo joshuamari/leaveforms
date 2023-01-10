@@ -44,7 +44,6 @@ $(document).ready(function () {
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
 
-        getApprover();
         VacLeave();
         SickLeave();
         showLeave();
@@ -349,7 +348,7 @@ if (isloadedLeaveForm != "load") {
         $(".startgroup").removeClass("col-6").addClass("col-12");
         $("#p3").removeClass("col-6").addClass("col-12");
         $("#duration").val(0.5);
-        $('#hdSelection').removeClass('d-none');
+        // $('#hdSelection').removeClass('d-none'); babalik to pag ayos na duration
       }
       BusinessDate();
     }
@@ -604,11 +603,11 @@ function showLeave() {
   }
 
   $.post(
-    "ajax/showLeave.php",
+    "ajax/newShowLeave.php",
     {
       eid: eid,
       sort: sort,
-      approvers: approvers,
+      empRole:empDetails['empRole'],
       empGroup: empGroup,
       leave: selectLeave,
     },
@@ -1072,22 +1071,6 @@ function addLeaveGender() {
     );
   }
 }
-
-function getApprover() {
-  $.ajaxSetup({ async: false });
-  $.post(
-    "ajax/getApprover.php",
-    {
-      empNum: empDetails["empNum"],
-      empGroup: empDetails["empGroup"],
-    },
-    function (data) {
-      approvers = data.trim();
-    }
-  );
-  $.ajaxSetup({ async: true });
-}
-
 function setDateFormat(date) {
   DateObj = new Date(date);
   var day = DateObj.getDate();

@@ -21,9 +21,9 @@ $empGroup = '';
 if (isset($_REQUEST['empGroup'])) {
     $empGroup = $_REQUEST['empGroup'];
 }
-$approvers = '';
-if (isset($_REQUEST['approvers'])) {
-    $approvers = $_REQUEST['approvers'];
+$empRole = '';
+if (isset($_REQUEST['empRole'])) {
+    $empRole = $_REQUEST['empRole'];
 }
 $leave = '';
 $leaveStmt='';
@@ -87,19 +87,19 @@ if ($insertStmt->rowCount() > 0) {
         elseif ($l_type == 'sleave'){
             $l_type = 'Sick Leave';
         }
-        $status = "<span class='badge bg-warning' data-sid='$l_id'>Pending</span>";
-        
-        if(!empty($l_status)){
-            if(substr_count($l_status,"1_")>=2 || strpos($l_status,"1_$approvers")){
-                $status ="<span class='badge bg-success' data-sid='$l_id'>Accepted</span>";
-                if(strpos($l_status,"0_$approvers")){
-                $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
-                } 
-            }   
-            if(substr_count($l_status,"0_")>2){
-                $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
-            } 
-        }
+        $status = "";
+        checkStatus($l_id);
+        // if(!empty($l_status)){
+        //     if(substr_count($l_status,"1_")>=2 || strpos($l_status,"1_$approvers")){
+        //         $status ="<span class='badge bg-success' data-sid='$l_id'>Accepted</span>";
+        //         if(strpos($l_status,"0_$approvers")){
+        //         $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
+        //         } 
+        //     }   
+        //     if(substr_count($l_status,"0_")>2){
+        //         $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
+        //     } 
+        // }
         
         $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
         <td>".$status."</td><td>".$l_remarks."</td>
@@ -111,7 +111,43 @@ if ($insertStmt->rowCount() > 0) {
 #endregion
 
 #region function
-
+function checkStatus($lid){
+    GLOBAL $status;
+    GLOBAL $conn;
+    $status = "<span class='badge bg-warning' data-sid='$lid'>Pending</span>";
+    $accpt=0;
+    $deny=0;
+    $req=getRequired();
+    $accptQ="SELECT * FROM leave_accept WHERE fldLeaveID='$lid'";
+    $accptStmt=$conn->query($accptQ);
+    $arr=$accptStmt->fetchAll();
+    foreach($arr AS $linfo){
+        $stat=$linfo['fldAccept'];
+        switch($stat){
+            case "0":
+                $deny+=$stat;
+                break;
+            case "1":
+                $accpt+=$stat;
+                break;
+        }
+    }
+    if($deny==$req){
+        $status = "<span class='badge bg-danger' data-sid='$lid'>Rejected</span>";
+    } 
+    if($accpt==$req){
+        $status ="<span class='badge bg-success' data-sid='$lid'>Accepted</span>";
+    }   
+}
+function getRequired(){
+    GLOBAL $empRole;
+    $mgaOne=["2","3","4"];
+    $required=2;
+    if(in_array($empRole,$mgaOne)){
+        $required=1;
+    }
+    return $required;
+}
 #endregion
 
 echo $output;
