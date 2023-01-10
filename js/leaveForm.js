@@ -40,7 +40,7 @@ $(document).ready(function () {
             " " +
             empDetails["empSName"]
         );
-        console.log("logged in: employee#" + empDetails["empGroup"]);
+        console.log("logged in: group " + empDetails["empGroup"]);
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
 

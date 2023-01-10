@@ -400,11 +400,10 @@ function leaveConfirmCount() {
 }
 function leaveToday() {
   var eNum = empDetails["empNum"];
-  var process = "right";
   $.post(
-    "ajax/confirmWOLT.php",
+    "ajax/whosleave.php",
     {
-      process: process,
+      viewMode: 1,
       eNum: eNum,
     },
     function (data) {

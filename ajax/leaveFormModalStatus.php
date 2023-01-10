@@ -147,7 +147,10 @@ $statement='';
               >
               <p class="m-0 fw-semibold fs-3">?</p>
               </div>';
-                $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3%' AND l_id='$inpId'";
+                // $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3%' AND l_id='$inpId'";
+                $checkQ = <<<EOD
+                SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3"%' AND l_id='$inpId'
+                EOD;
                 $checkStmt=$conn->query($checkQ);
                 if($checkStmt->rowCount()>0){
                     $p3NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P3'";

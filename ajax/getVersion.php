@@ -21,11 +21,11 @@ $addString = "";
 foreach($ajaxArr AS $element){
     switch(explode("/",$element)[0]){
         case "js":
-            $version = date("Ymd",filemtime("../$element"));
+            $version = date("YmdHis",filemtime("../$element"));
             $addString .= "<script src='$element?version=$version'></script>";
             break;
         case "css":
-            $version = date("Ymd",filemtime("../$element"));
+            $version = date("YmdHis",filemtime("../$element"));
             $addString .= "<link rel='stylesheet' type='text/css' href='$element?v=$version'>";
             break;
     }

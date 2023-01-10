@@ -75,7 +75,8 @@
         foreach($P1Arr AS $P1){
             if($countP1==0){
                 $test="<span style='font-size:12px'></span>";
-                $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P1%' AND l_id='$inpId'";
+                // $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P1%' AND l_id='$inpId'";
+                $checkQ="SELECT * FROM leave_accept WHERE fldAccept = 1 AND fldEmployeeNum='$P1' AND fldLeaveID='$inpId'";
                 $checkStmt=$conn->query($checkQ);
                 if($checkStmt->rowCount()>0){
                     $p1NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P1'";
@@ -105,7 +106,8 @@
         foreach($P2Arr AS $P2){
             if($countP2==0){
                 $test="<span style='font-size:12px'></span>";
-                $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P2%' AND l_id='$inpId'";
+                // $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P2%' AND l_id='$inpId'";
+                $checkQ="SELECT * FROM leave_accept WHERE fldAccept = 1 AND fldEmployeeNum='$P2' AND fldLeaveID='$inpId'";
                 $checkStmt=$conn->query($checkQ);
                 if($checkStmt->rowCount()>0){
                     $p2NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P2'";
@@ -135,7 +137,11 @@
         foreach($P3Arr AS $P3){
             if($countP3==0){
                 $test="<span style='font-size:12px'></span>";
-                $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3%' AND l_id='$inpId'";
+                // $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3%' AND l_id='$inpId'";
+                // $checkQ = <<<EOD
+                // SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3"%' AND l_id='$inpId'
+                // EOD;
+                $checkQ="SELECT * FROM leave_accept WHERE fldAccept = 1 AND fldEmployeeNum='$P3' AND fldLeaveID='$inpId'";
                 $checkStmt=$conn->query($checkQ);
                 if($checkStmt->rowCount()>0){
                     $p3NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P3'";
@@ -165,7 +171,8 @@
         foreach($P4Arr AS $P4){
             if($countP4==0){
                 $test="<span style='font-size:12px'></span>";
-                $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P4%' AND l_id='$inpId'";
+                // $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P4%' AND l_id='$inpId'";
+                $checkQ="SELECT * FROM leave_accept WHERE fldAccept = 1 AND fldEmployeeNum='$P4' AND fldLeaveID='$inpId'";
                 $checkStmt=$conn->query($checkQ);
                 if($checkStmt->rowCount()>0){
                     $p4NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P4'";

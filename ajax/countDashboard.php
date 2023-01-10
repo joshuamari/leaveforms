@@ -12,13 +12,22 @@ $top = $_REQUEST['top'];
 $statusStatement='';
 switch ($top){
     case "1":
-        $statusStatement=" AND l_status LIKE '%1_$eNum%'"; 
+        // $statusStatement=" AND l_status LIKE '%1_$eNum%'"; 
+        $statusStatement = <<<EOD
+        AND l_status LIKE '%1_$eNum"%'
+        EOD;
         break;
     case "0":
-        $statusStatement=" AND l_status LIKE '%0_$eNum%'"; 
+        // $statusStatement=" AND l_status LIKE '%0_$eNum%'"; 
+        $statusStatement = <<<EOD
+        AND l_status LIKE '%0_$eNum"%'
+        EOD;
         break;
     case "2":
-        $statusStatement=" AND (l_status NOT LIKE '%$eNum%' OR l_status='')"; 
+        // $statusStatement=" AND (l_status NOT LIKE '%$eNum%' OR l_status='')"; 
+        $statusStatement = <<<EOD
+        AND (l_status NOT LIKE '%$eNum"%' OR l_status='')
+        EOD;
         break;
 }
 $output = "";

@@ -60,6 +60,7 @@ if (isloaded != "load") {
         sid: id,
       },
       function (data) {
+        console.log(data)
         $(".modal-body-view").html(data);
         getData();
         leaveToday();
@@ -329,18 +330,11 @@ if (isloaded != "load") {
 isloaded = "load";
 
 function getData() {
-  var process = "left";
   var search = $("#searchbar").val();
   var selectLeave = $("#leave_select").val();
   var dateFilter = $("#filterDate").val();
   var eNum = empDetails["empNum"];
   var empRole = empDetails["empRole"];
-  // if ($("#orderByDateD").hasClass("desc")) {
-  //   sort = 0;
-  // } else {
-  //   sort = 1;
-  // }
-
   if($('#orderByDateStart').hasClass("desc")) {
     sort1 = 0;
   } else {
@@ -363,14 +357,12 @@ function getData() {
     selectLeave = "pleave";
   }
   $.post(
-    "ajax/dashboard.php",
+    "ajax/newDashboard.php",
     {
       empRole: empRole,
       leave: selectLeave,
       card: card,
       dateF: dateFilter,
-      process: process,
-      // sort: sort,
       sort1: sort1,
       eNum: eNum,
       search: search,
@@ -385,15 +377,15 @@ function getData() {
 
 function leaveToday() {
   var eNum = empDetails["empNum"];
-  var process = "right";
   $.post(
-    "ajax/dashboard.php",
+    "ajax/whosleave.php",
     {
+      viewMode: 0,
       empRole: empDetails['empRole'],
-      process: process,
       eNum: eNum,
     },
     function (data) {
+      console.log(data);
       $(".leavetoday").html(data);
     }
   );
@@ -403,7 +395,7 @@ function countPending() {
   var empRole = empDetails["empRole"];
   var top = "2";
   $.post(
-    "ajax/countDashboard.php",
+    "ajax/newCountDashboard.php",
     {
       top: top,
       empRole: empRole,
@@ -420,7 +412,7 @@ function countAccepted() {
   var empRole = empDetails["empRole"];
   var top = "1";
   $.post(
-    "ajax/countDashboard.php",
+    "ajax/newCountDashboard.php",
     {
       top: top,
       empRole: empRole,
@@ -436,7 +428,7 @@ function countRejected() {
   var empRole = empDetails["empRole"];
   var top = "0";
   $.post(
-    "ajax/countDashboard.php",
+    "ajax/newCountDashboard.php",
     {
       top: top,
       empRole: empRole,
@@ -452,7 +444,7 @@ function countAll() {
   var empRole = empDetails["empRole"];
   var top = "3";
   $.post(
-    "ajax/countDashboard.php",
+    "ajax/newCountDashboard.php",
     {
       top: top,
       empRole: empRole,

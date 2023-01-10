@@ -1,0 +1,158 @@
+<?php
+#region Require Database Connections
+require_once '../Includes/formsdb.php';
+require_once '../Includes/dbconnectkdtph.php';
+#endregion
+
+#region set timezone
+date_default_timezone_set('Asia/Manila');
+#endregion
+
+#region initialize variables
+$eNum= '';
+if (isset($_REQUEST['eNum'])) {
+    $eNum = $_REQUEST['eNum'];
+}
+$empRole= '';
+if (isset($_REQUEST['empRole'])) {
+    $empRole = $_REQUEST['empRole'];
+}
+$viewStatement="";
+$viewMode="0";
+if (isset($_REQUEST['viewMode'])) {
+    $viewMode = $_REQUEST['viewMode'];
+}
+if($viewMode=="0"){
+    $groupsKo=array();
+    $myGroups="(";
+    $myGroupsQ="SELECT fldGroups FROM formspic WHERE fldEmployeeNum='$eNum'";
+    $myGroupsStmt=$connkdt->query($myGroupsQ);
+    if($myGroupsStmt->rowCount()>0){
+        $myGroupsSerial=$myGroupsStmt->fetchColumn();
+    $groupsKo=unserialize($myGroupsSerial);
+
+    foreach($groupsKo AS $grps){
+        $myGroups.="'".$grps."',";
+    }
+    $myGroups=rtrim($myGroups,',');
+    $myGroups.=")";
+    }
+
+    $dbList="(";
+    if($eNum==$kdtPresident){
+        $mgaSMQ="SELECT * FROM formspic WHERE fldRole=4";
+        $mgaSMStmt=$connkdt->query($mgaSMQ);
+        $arrMgaSM=$mgaSMStmt->fetchAll();
+        foreach($arrMgaSM AS $mgaSM){
+            $dbList.="'".$mgaSM['fldEmployeeNum']."',";
+        }
+    }
+    else{
+        $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>='$empRole') AND fldGroup IN $myGroups";
+        $mgaEmpStmt=$connkdt->query($mgaEmpQ);
+        $mgaEmpArr=$mgaEmpStmt->fetchAll();
+        foreach($mgaEmpArr AS $mgaEmp){
+            $dbList.="'".$mgaEmp['fldEmployeeNum']."',";
+        }
+    }
+    $dbList=rtrim($dbList,",");
+    $dbList.=")";
+    if($viewMode=="0"){
+        $viewStatement="AND l_eid IN $dbList";
+    }
+}
+
+$output = "";
+$today = date('Y-m-d');
+#endregion
+
+#region main
+    $leaves=0;
+    $lQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' $viewStatement";
+    $leaveStmt=$conn->query($lQ);
+    $arrLeave=$leaveStmt->fetchAll();
+    if(count($arrLeave)>0){
+        foreach($arrLeave as $leav){
+            $l_eid=$leav['l_eid'];
+            $lstat=$leav['l_status'];
+            $reason = $leav['l_reason'];
+            $groupNiyaQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$l_eid'";
+            $groupNiyaStmt=$connkdt->query($groupNiyaQ);
+            $groupNiya=$groupNiyaStmt->fetchColumn();
+            //CHECK PAG OKAY NA
+            // if(!checkApprove()){
+            //     continue;
+            // }
+            $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum=$l_eid";
+            $grpStmt=$connkdt->query($grpQ);
+            $fldGrp=$grpStmt->fetchAll();
+            foreach($fldGrp AS $maingrp){
+                $groupniya=$maingrp['fldGroup'];
+                
+            }
+            $sdate=strtotime($leav['l_sdate']);
+            $edate=strtotime($leav['l_edate']);
+            $tDay=date("Y-m-d");
+            if($tDay>=$leav['l_sdate'] && $tDay<=$leav['l_edate']){
+                $l_ename = $leav['l_ename'];
+                $l_type = $leav['l_type'];
+                if ($l_type == 'vleave') {
+                    $l_type = 'Vacation Leave';
+                }
+                if($l_type == 'sleave') {
+                    $l_type = 'Sick Leave';
+                }
+                if($l_type == 'eleave') {
+                    $l_type = 'Emergency Leave';
+                }
+                if($l_type == 'mleave') {
+                    $l_type = 'Maternity Leave';
+                }
+                if($l_type == 'pleave') {
+                    $l_type = 'Paternity Leave';
+                }
+                if($l_type == 'sleave') {
+                    $l_type = 'Sick Leave';
+                }
+                
+                $output .= "<tr title='Reason: $reason'>
+                <td class='col-1'>
+                    <div class='imgBx'><img src='images/user.png'></div>
+                </td>
+                <td class='col-11 text-start info'>
+                    <h4>" . $l_ename . "<br><span>" . $groupniya . " - " . $l_type . "</span></h4>
+                </td>
+                </tr>";
+                $leaves++;
+            }
+        }
+    }
+    if($leaves==0){
+        $output="<tr>
+            <td class='justify-content-center text-center'>
+            <i class='bx bx-happy' style='font-size:50px;  '></i>
+            <p class='fw-700'>No ones on leave today</p>
+                                </td>
+        </tr>";
+    }
+#endregion
+
+#region function
+function checkApprove($grp,$stt){
+    GLOBAL $connkdt;
+    $vool=FALSE;
+    $chkRoleQ="SELECT * FROM formspic WHERE fldRole>2 AND fldGroups LIKE '%$grp%'";
+    $chkRoleStmt=$connkdt->query($chkRoleQ);
+    $chkRoleArr=$chkRoleStmt->fetchAll();
+    foreach($chkRoleArr AS $chks){
+        $chkr=$chks['fldEmployeeNum'];
+        if(substr_count($stt,"1_$chkr")>0){
+            $vool=TRUE;
+            break;
+        }
+    }
+    return $vool;
+}
+#endregion
+echo $output;
+?>

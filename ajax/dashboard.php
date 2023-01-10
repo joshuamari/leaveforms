@@ -27,13 +27,22 @@ if (isset($_REQUEST['card'])) {
 $statusStatement='';
 switch ($card){
     case "pending":
-        $statusStatement=" AND l_status NOT LIKE '%$eNum%'"; 
+        // $statusStatement=" AND l_status NOT LIKE '%$eNum%'"; 
+        $statusStatement = <<<EOD
+        AND l_status NOT LIKE '%$eNum"%'
+        EOD;
         break;
     case "accepted":
-        $statusStatement=" AND l_status LIKE '%1_$eNum%'"; 
+        // $statusStatement=" AND l_status LIKE '%1_$eNum%'"; 
+        $statusStatement = <<<EOD
+        AND l_status LIKE '%1_$eNum"%'
+        EOD;
         break;
     case "rejected":
-        $statusStatement=" AND l_status LIKE '%0_$eNum%'"; 
+        // $statusStatement=" AND l_status LIKE '%0_$eNum%'"; 
+        $statusStatement = <<<EOD
+        AND l_status LIKE '%0_$eNum"%'
+        EOD;
         break;
 }
 // $sort= '';
@@ -217,15 +226,13 @@ if($process=="right"){
             $l_eid=$leav['l_eid'];
             $lstat=$leav['l_status'];
             $reason = $leav['l_reason'];
-            // if(substr_count($lstat,"1_")<1){
-            //     continue;
-            // }
             $groupNiyaQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$l_eid'";
             $groupNiyaStmt=$connkdt->query($groupNiyaQ);
             $groupNiya=$groupNiyaStmt->fetchColumn();
-            if(!checkApprove($groupNiya,$lstat)){
-                continue;
-            }
+            //CHECK PAG OKAY NA
+            // if(!checkApprove()){
+            //     continue;
+            // }
             $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum=$l_eid";
             $grpStmt=$connkdt->query($grpQ);
             $fldGrp=$grpStmt->fetchAll();
@@ -267,6 +274,7 @@ if($process=="right"){
                 </td>
                 </tr>";
                 $leaves++;
+                echo "tanginamo";
             }
         }
     }
