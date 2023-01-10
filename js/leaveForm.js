@@ -99,14 +99,14 @@ if (isloadedLeaveForm != "load") {
       $("#selectDay").addClass(".border border-danger");
       errorCheck++;
     }
-
-    if (selectedDay == 'hday') {
-      if(shiftSel == null){
-        $("#p9").text("Please select Shift type");
-        $("#selectShift").addClass(".border border-danger");
-        errorCheck++;
-      }
-    }
+    //UNCOMMENT KAPAG OK N AM PM
+    // if (selectedDay == 'hday') {
+    //   if(shiftSel == null){
+    //     $("#p9").text("Please select Shift type");
+    //     $("#selectShift").addClass(".border border-danger");
+    //     errorCheck++;
+    //   }
+    // }
 
     // if (duration > 14) {
     //   $("#p8").text("Maximum leave is 14 days");

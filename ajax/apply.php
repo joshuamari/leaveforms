@@ -43,7 +43,7 @@
     if($resultDoc){
         echo "Success";
         require "uploadAttachment.php";
-        require "applyEmailNotif.php";
+        // require "applyEmailNotif.php";
     }
     else{
         echo "Fail";

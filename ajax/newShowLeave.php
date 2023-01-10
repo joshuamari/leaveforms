@@ -125,10 +125,10 @@ function checkStatus($lid){
         $stat=$linfo['fldAccept'];
         switch($stat){
             case "0":
-                $deny+=$stat;
+                $deny++;
                 break;
             case "1":
-                $accpt+=$stat;
+                $accpt++;
                 break;
         }
     }
