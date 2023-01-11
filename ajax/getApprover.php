@@ -33,7 +33,7 @@ if(count($arrApprover)>0){
     }
 }
 else{
-    $approvers='446';
+    $approvers=$kdtPresident;
 }
 
 echo $approvers;

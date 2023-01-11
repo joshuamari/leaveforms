@@ -94,7 +94,7 @@ if(count($memArr)>0){
                 }
             }
             else{
-                $P='446';
+                $P=$kdtPresident;
             }
 
             $aCountQ="SELECT COUNT(DISTINCT fldRole) FROM formspic WHERE fldGroups LIKE '%$empGroup%' $statement";

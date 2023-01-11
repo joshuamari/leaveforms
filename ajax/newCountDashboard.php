@@ -152,10 +152,10 @@ function checkTier(){
     GLOBAL $empRole;
     GLOBAL $roleStatement;
     GLOBAL $kdtPresident;
-    $roleStatement= " AND fldRole IN ('1','2')";
+    $roleStatement= " AND fldRole='1'";
     if($eNum!=$kdtPresident){
-        if($empRole>2){
-            $roleStatement= " AND fldRole IN ('3','4')";
+        if($empRole>1){
+            $roleStatement= " AND fldRole IN ('2','3','4')";
         }
     }
 }
