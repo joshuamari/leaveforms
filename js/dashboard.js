@@ -98,7 +98,8 @@ if (isloaded != "load") {
   });
   $(document).on("click", ".reject-btn", function () {
     stat = "0";
-    idGlobal = $(this).attr("data-sid");console.log("pinindto")
+    idGlobal = $(this).attr("data-sid");
+    // console.log("pinindto")
   });
   $(document).on("click", ".reject-confirm", function () {//BAGO DITOOOOOOOOOOOOOOOOOOOOO
     var empId = empDetails["empNum"];
@@ -368,7 +369,7 @@ function getData() {
       search: search,
     },
     function (data) {
-      console.log(data)
+      // console.log(data)
       $(".leaveApp-body").html(data);
       
     }
