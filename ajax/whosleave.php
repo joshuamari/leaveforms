@@ -68,7 +68,7 @@ $today = date('Y-m-d');
 
 #region main
     $leaves=0;
-    $lQ="SELECT * FROM leave_info WHERE l_sdate >='$today' AND l_eid<>'$eNum' $viewStatement";
+    $lQ="SELECT * FROM leave_info WHERE (DATE(NOW()) between l_sdate and l_edate) AND l_eid<>'$eNum' $viewStatement";
     $leaveStmt=$conn->query($lQ);
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){
@@ -93,7 +93,6 @@ $today = date('Y-m-d');
             $sdate=strtotime($leav['l_sdate']);
             $edate=strtotime($leav['l_edate']);
             $tDay=date("Y-m-d");
-            if($tDay>=$leav['l_sdate'] && $tDay<=$leav['l_edate']){
                 $l_ename = $leav['l_ename'];
                 $l_type = $leav['l_type'];
                 if ($l_type == 'vleave') {
@@ -124,7 +123,7 @@ $today = date('Y-m-d');
                 </td>
                 </tr>";
                 $leaves++;
-            }
+            
         }
     }
     if($leaves==0){
