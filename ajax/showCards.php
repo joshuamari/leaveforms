@@ -12,6 +12,10 @@ $empNum= '';
 if (isset($_REQUEST['empNum'])) {
     $empNum = $_REQUEST['empNum'];
 }
+$empRole= '';
+if (isset($_REQUEST['empRole'])) {
+    $empRole = $_REQUEST['empRole'];
+}
 // $empNum= '10';
 $homeCard= 'all';
 if (isset($_REQUEST['homeCard'])) {
@@ -262,14 +266,20 @@ if(count($memArr)>0){
                     $p4Name=$p4NameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P4'>
-                        <p class='m-0 text-light'>$P4</p>
-                    </div>";
+                            $test="<span class='bg-danger d-flex
+                                    justify-content-center align-items-center'
+                                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='$remarks' 
+                                    style='height: 40px; width: 40px; border-radius: 50%'>
+                                    <p class='m-0 fw-semibold text-light'>$P4</p>
+                                    </span>";
                             break;
                         case "1":
-                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P4'>
-                        <p class='m-0 text-light'>$P4</p>
-                    </div>";
+                            $test="<span class='bg-success d-flex
+                                    justify-content-center align-items-center'
+                                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $p4Name' 
+                                    style='height: 40px; width: 40px; border-radius: 50%'>
+                                    <p class='m-0 fw-semibold text-light'>$P4</p>
+                                    </span>";
                             break;
                     }
                     $countP4++;
@@ -299,14 +309,20 @@ if(count($memArr)>0){
                     $pName=$pNameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P'>
-                        <p class='m-0 text-light'>$P</p>
-                    </div>";
+                            $test="<span class='bg-danger d-flex
+                                    justify-content-center align-items-center'
+                                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='$remarks' 
+                                    style='height: 40px; width: 40px; border-radius: 50%'>
+                                    <p class='m-0 fw-semibold text-light'>$P</p>
+                                    </span>";
                             break;
                         case "1":
-                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P'>
-                        <p class='m-0 text-light'>$P</p>
-                    </div>";
+                            $test="<span class='bg-success d-flex
+                                    justify-content-center align-items-center'
+                                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $pName' 
+                                    style='height: 40px; width: 40px; border-radius: 50%'>
+                                    <p class='m-0 fw-semibold text-light'>$P</p>
+                                    </span>";
                             break;
                     }
                 }

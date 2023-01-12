@@ -76,13 +76,14 @@ $today = date('Y-m-d');
             $l_eid=$leav['l_eid'];
             $lstat=$leav['l_status'];
             $reason = $leav['l_reason'];
+            $l_dtype=$leav['l_dtype'];
+            $hd="";
+            if($l_dtype!="0"){
+                $hd="(Half Day $l_dtype)";
+            }
             $groupNiyaQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$l_eid'";
             $groupNiyaStmt=$connkdt->query($groupNiyaQ);
             $groupNiya=$groupNiyaStmt->fetchColumn();
-            //CHECK PAG OKAY NA
-            // if(!checkApprove()){
-            //     continue;
-            // }
             $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum=$l_eid";
             $grpStmt=$connkdt->query($grpQ);
             $fldGrp=$grpStmt->fetchAll();
@@ -119,7 +120,7 @@ $today = date('Y-m-d');
                     <div class='imgBx'><img src='images/user.png'></div>
                 </td>
                 <td class='col-11 text-start info'>
-                    <h4>" . $l_ename . "<br><span>" . $groupniya . " - " . $l_type . "</span></h4>
+                    <h4>" . $l_ename . "<br><span>" . $groupniya . " - " . $l_type .$hd."</span></h4>
                 </td>
                 </tr>";
                 $leaves++;

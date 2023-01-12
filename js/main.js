@@ -334,7 +334,7 @@ function showCards(){ //ETO GAGAWEN
       empNum: empNum,
       homeCard: homeCard,
       approvers: approvers,
-
+      empRole:empDetails['empRole']
     },
     function (data) {
   

@@ -90,12 +90,12 @@
                     $p1Name=$p1NameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='$remarks'>
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='$remarks'>
                         <p class='m-0 text-light'>$p1Name</p>
                     </div>";
                             break;
                         case "1":
-                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P1'>
+                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Accepted by $P1'>
                         <p class='m-0 text-light'>$p1Name</p>
                     </div>";
                             break;
@@ -127,12 +127,12 @@
                     $p2Name=$p2NameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P2'>
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Rejected by $P2'>
                         <p class='m-0 text-light'>$p2Name</p>
                     </div>";
                             break;
                         case "1":
-                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P2'>
+                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Accepted by $P2'>
                         <p class='m-0 text-light'>$p2Name</p>
                     </div>";
                             break;
@@ -164,12 +164,12 @@
                     $p3Name=$p3NameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P3'>
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Rejected by $P3'>
                         <p class='m-0 text-light'>$p3Name</p>
                     </div>";
                             break;
                         case "1":
-                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P3'>
+                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Accepted by $P3'>
                         <p class='m-0 text-light'>$p3Name</p>
                     </div>";
                             break;
@@ -201,12 +201,12 @@
                     $p4Name=$p4NameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P4'>
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Rejected by $P4'>
                         <p class='m-0 text-light'>$p4Name</p>
                     </div>";
                             break;
                         case "1":
-                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P4'>
+                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Accepted by $P4'>
                         <p class='m-0 text-light'>$p4Name</p>
                     </div>";
                             break;
@@ -236,12 +236,12 @@
                     $pName=$pNameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P'>
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Rejected by $P'>
                         <p class='m-0 text-light'>$pName</p>
                     </div>";
                             break;
                         case "1":
-                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P'>
+                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width:100%; border-radius: 8px' title='Accepted by $P'>
                         <p class='m-0 text-light'>$pName</p>
                     </div>";
                             break;

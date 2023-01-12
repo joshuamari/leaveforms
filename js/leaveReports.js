@@ -375,7 +375,7 @@ mgaentry.forEach(iVal => {
           leavetype="sl";
           break;
         case "lwop":
-          leavetype="lwop";
+          leavetype="warning";
           break;
         default:
           leavetype="others";
@@ -409,7 +409,7 @@ mgaentry.forEach(iVal => {
       getYungmgaOthers.forEach(element => {
         otherstot += parseFloat($(element).text());
       });
-      var getYungmgaLwop = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-lwop"))
+      var getYungmgaLwop = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-warning"))
       getYungmgaLwop.length -= 3
       getYungmgaLwop.forEach(element => {
         lwoptot += parseFloat($(element).text());
