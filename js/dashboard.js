@@ -386,7 +386,7 @@ function leaveToday() {
       eNum: eNum,
     },
     function (data) {
-      console.log(data);
+      // console.log(data);
       $(".leavetoday").html(data);
     }
   );

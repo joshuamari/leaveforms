@@ -553,7 +553,7 @@ tbody tr {
 .br-wrapper {
     box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
     background: #ffff;
-    height:450px;
+    height:470px;
     transition: 1s ease-in;
     
 }
@@ -628,9 +628,8 @@ max-height: 650px;
 
 .right-title {
     display: flex;
-    justify-content: space-between;
+    /* justify-content: space-between; */
     align-items: flex-start;
-
 }
 
 .right-title h4 {
@@ -644,7 +643,7 @@ max-height: 650px;
     overflow: auto;
     width: 100%;
     min-height: 300px;
-    max-height: 320px;
+    max-height: 300px;
    
 
 }

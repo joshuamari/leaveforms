@@ -100,10 +100,21 @@ if ($insertStmt->rowCount() > 0) {
         //         $status = "<span class='badge bg-danger' data-sid='$l_id'>Rejected</span>";
         //     } 
         // }
-        
-        $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
+
+        if($l_duration == 0.5){
+            $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "- AM/PM</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
         <td>".$status."</td><td>".$l_remarks."</td>
         </tr>";
+        }
+        else{
+            $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
+        <td>".$status."</td><td>".$l_remarks."</td>
+        </tr>";
+        }
+        
+        // $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
+        // <td>".$status."</td><td>".$l_remarks."</td>
+        // </tr>";
     }
 } else {
     $output = "<tr class='.text-uppercase'><td colspan='12' class='p-5'><h4>No data found</h4></td></tr>";
