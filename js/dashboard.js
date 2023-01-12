@@ -102,10 +102,11 @@ if (isloaded != "load") {
     // console.log("pinindto")
   });
   $(document).on("click", ".reject-confirm", function () {//BAGO DITOOOOOOOOOOOOOOOOOOOOO
-    var spinner = `<div class="spinner-border sp1" role="status">
+    var spinner = `<div class="spinner-border" id="spinah" role="status">
     <span class="visually-hidden">Loading...</span>
     </div> Please wait..`;
     $(this).attr("disabled", true);
+    $('#cancel-reject').attr("disabled", true);
     var empId = empDetails["empNum"];
     var rejectReason = $('#rejectReasondashboard').val();
     var errorCheck = 0;
@@ -125,6 +126,7 @@ if (isloaded != "load") {
   
   if (errorCheck > 0) {
     $(this).attr("disabled", false);
+    $('#cancel-reject').attr("disabled", false);
       return;
     }
   else {
@@ -143,6 +145,8 @@ if (isloaded != "load") {
         countDashboard();
         $('#rejectReasondashboard').val("");
         $(this).attr("disabled", false);
+        $('#cancel-reject').attr("disabled", false);
+        
         $(".btn-close").click();
         $("#closeview").click();
       });
