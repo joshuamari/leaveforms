@@ -105,6 +105,7 @@ if (isloaded != "load") {
     var spinner = `<div class="spinner-border sp1" role="status">
     <span class="visually-hidden">Loading...</span>
     </div> Please wait..`;
+    $(this).attr("disabled", true);
     var empId = empDetails["empNum"];
     var rejectReason = $('#rejectReasondashboard').val();
     var errorCheck = 0;
@@ -123,6 +124,7 @@ if (isloaded != "load") {
   dat.append("stat", stat);
   
   if (errorCheck > 0) {
+    $(this).attr("disabled", false);
       return;
     }
   else {
@@ -140,6 +142,7 @@ if (isloaded != "load") {
         leaveToday();
         countDashboard();
         $('#rejectReasondashboard').val("");
+        $(this).attr("disabled", false);
         $(".btn-close").click();
         $("#closeview").click();
       });

@@ -89,7 +89,7 @@ if (isloadedMemberForm != "load") {
   </div> Please wait..`;
   
     $(this).attr("disabled", true);
-    console.log("button clicked");
+    // console.log("button clicked");
     var selectedEmp = $("#selectEmp").val();
     var eid = $("#enum").val();
     var selectedLeave = $("#selectLeave1").val();
