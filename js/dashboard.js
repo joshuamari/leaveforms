@@ -102,6 +102,9 @@ if (isloaded != "load") {
     // console.log("pinindto")
   });
   $(document).on("click", ".reject-confirm", function () {//BAGO DITOOOOOOOOOOOOOOOOOOOOO
+    var spinner = `<div class="spinner-border sp1" role="status">
+    <span class="visually-hidden">Loading...</span>
+    </div> Please wait..`;
     var empId = empDetails["empNum"];
     var rejectReason = $('#rejectReasondashboard').val();
     var errorCheck = 0;
@@ -112,29 +115,34 @@ if (isloaded != "load") {
       $('#rejectReasondashboard').addClass(".border border-danger");
       errorCheck++;
   }
+
+  var dat = new FormData();
+  dat.append("empId", empId);
+  dat.append("sid", idGlobal);
+  dat.append("rejectReason",rejectReason);
+  dat.append("stat", stat);
   
   if (errorCheck > 0) {
       return;
     }
   else {
-    $.post(
-      "ajax/newStatus.php",
-      {
-        empId: empId,
-        sid: idGlobal,
-        rejectReason: rejectReason, //wala pa to sa php
-        stat: stat,
-      },
-      function (data) {
-        
+    $(this).html(spinner);
+    $.ajax({
+      url: "ajax/newStatus.php",
+      method: "POST",
+      data: dat,
+        contentType: false,
+        cache: false,
+        processData: false,        
+      }).done((Response)=>{
+        $(this).text('Apply');
         getData();
         leaveToday();
         countDashboard();
         $('#rejectReasondashboard').val("");
         $(".btn-close").click();
         $("#closeview").click();
-      }
-    );
+      });
     }
   });
 
