@@ -239,6 +239,25 @@ if (isloadedMemberForm != "load") {
     fd.append("shift", shiftSel);//bago to shift type lagay sa php
 
     console.log(errorCheck);
+    $.ajaxSetup({async: false});
+    var conflict=0;
+      $.post("ajax/checkConflict.php",
+      {
+        empNum: eid,
+        sDate: sDate,
+        eDate: eDate
+      },
+        function (data) {
+          conflict=data.trim();
+          console.log(conflict)
+        }
+      );
+      if(conflict!="0"){
+        alert(conflict);
+        $(this).attr("disabled", false);
+        return;
+      }
+    $.ajaxSetup({async: true});
     if (errorCheck > 0) {
       $(this).attr("disabled", false);
       return;
