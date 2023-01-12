@@ -85,38 +85,47 @@ if (isloadedLeaveConfirm != "load") {
         idGlobal = $(this).attr('data-sid');
     });
 
-    $(document).on('click', '.rjct-confirm', function () { //////////// ajax dito
-        var empId = empDetails['empNum'];
+    $(document).on('click', '.rjct-confirm', function () {
+      var spinner = `<div class="spinner-border" id="spinah" role="status">
+      <span class="visually-hidden">Loading...</span>
+      </div> Please wait..`;
+
+      $(this).attr("disabled", true);
+      $('#cancel').attr("disabled", true);
+      var empId = empDetails['empNum'];
      
-        var rejectReason = $('#rejectReason').val();
-        var errorCheck = 0;
+      var rejectReason = $('#rejectReason').val();
+      var errorCheck = 0;
 
-        
-        if (rejectReason == '' || Number.isInteger(parseFloat(rejectReason))){
-            $('#p5').text('Please input valid reason');
-            $('#rejectReason').addClass(".border border-danger");
-            errorCheck++;
+      
+      if (rejectReason == '' || Number.isInteger(parseFloat(rejectReason))){
+          $('#p5').text('Please input valid reason');
+          $('#rejectReason').addClass(".border border-danger");
+          errorCheck++;
+      }
+      
+      if (errorCheck > 0) {
+        $(this).attr("disabled", false);
+        $('#cancel').attr("disabled", false);
+          return;
         }
-        
-        if (errorCheck > 0) {
-            return;
-          }
-        else {
-
-            $.post('ajax/confirmationAccepted.php', {
-                empName:empDetails['empFName'],
-                remarks: rejectReason,
-                sid: idGlobal,
-            }, function (data) {
-              console.log(data)
-                getData();
-                leaveConfirmCount();
-    
-                $('.btn-close').click();
-                $("#closeview").click();
-                leaveToday();
-            });
-        }
+      else {
+        $(this).html(spinner);
+          $.post('ajax/confirmationAccepted.php', {
+              empName:empDetails['empFName'],
+              remarks: rejectReason,
+              sid: idGlobal,
+          }, function (data) {
+            // console.log(data)
+              getData();
+              leaveConfirmCount();
+              $(this).attr("disabled", false);
+              $('#cancel').attr("disabled", false);
+              $('.btn-close').click();
+              $("#closeview").click();
+              leaveToday();
+          });
+      }
     });
 
     $(document).on("click", "#view-attachment", function () {
