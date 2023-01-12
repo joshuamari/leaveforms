@@ -241,7 +241,6 @@ function tablecont(){//content / tbody
     memSel:dataIDArr
   },
     function (data) {
-      console.log(data)
       dataArray=$.parseJSON(data);
       getWeekends();
       placeEntries(dataArray);

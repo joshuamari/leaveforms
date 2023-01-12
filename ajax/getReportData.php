@@ -14,15 +14,17 @@ if(isset($_REQUEST['ymSel'])){
 $firstDay=date("Y-m-01",strtotime($ymSel));
 $lastDay=date("Y-m-16",strtotime($ymSel));
 $cutOff="First Half";
-$dateCompare="l_edate >= '$firstDay' AND l_sdate<'$lastDay'";
 if(isset($_REQUEST['cutOff'])){
     $cutOff=$_REQUEST['cutOff'];
 }
 if($cutOff=="Second Half"){
     $lastDay=date('Y-m-d',strtotime($firstDay.'+ 1 month'));
     $firstDay=date("Y-m-16",strtotime($ymSel));
-    $dateCompare="l_edate >= '$firstDay' AND l_sdate<'$lastDay'";
 }
+if($cutOff=="Monthly"){
+    $lastDay=date('Y-m-d',strtotime($firstDay.'+ 1 month')); 
+}
+$dateCompare="l_edate >= '$firstDay' AND l_sdate<'$lastDay'";
 
 $memSel=array();
 if(isset($_REQUEST['memSel'])){
