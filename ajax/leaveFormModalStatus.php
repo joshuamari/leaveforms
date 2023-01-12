@@ -302,34 +302,12 @@ $statement='';
         $addString.=$test;
     }
     if(!empty($P)){
-        $test=`<div
+        $test='<div
                 class="border border-warning d-flex justify-content-center align-items-center"
-                style='height: 35px; width: 300px; border-radius: 8px'
+                style="height: 35px; width: 300px; border-radius: 8px"
               >
               <p class="m-0 fw-semibold fs-5">?</p>
-              </div>`;
-        // $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P%' AND l_id='$inpId'";
-        // $checkStmt=$conn->query($checkQ);
-        // if($checkStmt->rowCount()>0){
-        //     $pNameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P'";
-        //     $pNameStmt=$connkdt->query($pNameQ);
-        //     $pName=$pNameStmt->fetchColumn();
-        //     $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P'>
-        //             <p class='m-0 text-light'>$pName</p>
-        //           </div>";
-        
-        // }
-        // $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P%' AND l_id='$inpId'";
-        // $denyStmt=$conn->query($denyQ);
-        // if($denyStmt->rowCount()>0){
-        //     $pNameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P'";
-        //     $pNameStmt=$connkdt->query($pNameQ);
-        //     $pName=$pNameStmt->fetchColumn();
-        //     $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P'>
-        //             <p class='m-0 text-light'>$pName</p>
-        //           </div>";
-        
-        // }
+              </div>';
         $statQ="SELECT fldAccept FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P'";
         $statStmt=$conn->query($statQ);
         if($statStmt->rowCount()>0){
@@ -350,8 +328,7 @@ $statement='';
                     break;
             }
         }
-
-    $addString.=$test;    
+        $addString.=$test;    
     }
     
     echo $addString;
