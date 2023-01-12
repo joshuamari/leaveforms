@@ -86,7 +86,7 @@ if (isloadedLeaveConfirm != "load") {
     });
 
     $(document).on('click', '.rjct-confirm', function () {
-      var spinner = `<div class="spinner-border" id="spinah" role="status">
+      var spinner = `<div class="spinner-border" style="height:12px;width:12px; role="status">
       <span class="visually-hidden">Loading...</span>
       </div> Please wait..`;
 

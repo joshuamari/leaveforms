@@ -102,7 +102,7 @@ if (isloaded != "load") {
     // console.log("pinindto")
   });
   $(document).on("click", ".reject-confirm", function () {//BAGO DITOOOOOOOOOOOOOOOOOOOOO
-    var spinner = `<div class="spinner-border" id="spinah" role="status">
+    var spinner = `<div class="spinner-border" role="status" style="height:12px;width:12px;">
     <span class="visually-hidden">Loading...</span>
     </div> Please wait..`;
     $(this).attr("disabled", true);

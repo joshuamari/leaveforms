@@ -71,7 +71,10 @@ if (isloadedLeaveForm != "load") {
     var spinner = `<div class="spinner-border" role="status">
     <span class="visually-hidden">Loading...</span>
     </div> Please wait..`;
-    // console.log("button clicked");
+
+    $(this).attr("disabled", true);
+    $("#btn-clear").attr("disabled", true);
+
     var selectedEmp = $("#ename").val();
     var eid = $("#eid").val();
     var selectedLeave = $("#selectLeave").val();
@@ -85,7 +88,6 @@ if (isloadedLeaveForm != "load") {
     var upload = $("#fileUpload").val();
     var extension = upload.split("/").pop().split(".")[1];
     var shiftSel = $('#selectShift').val();
-    var d, today, month, output, day;
     var errorCheck = 0;
 
     if (selectedLeave == null) {
@@ -106,14 +108,6 @@ if (isloadedLeaveForm != "load") {
         errorCheck++;
       }
     }
-
-    // if (duration > 14) {
-    //   $("#p8").text("Maximum leave is 14 days");
-    //   $("#duration").addClass(".border border-danger");
-    //   $("#startDate").addClass(".border border-danger");
-    //   $("#endDate").addClass(".border border-danger");
-    //   errorCheck++;
-    // }
 
     if (sDate == "") {
       $("#p3").text("Please input start date");
@@ -200,25 +194,6 @@ if (isloadedLeaveForm != "load") {
       }
     }
 
-    // d = new Date();
-
-    // month = d.getMonth()+1;
-    // day = d.getDate();
-
-    // today = day + '/' +
-    // (month<10 ? '0' : '') + month + '/' +
-    // (day<10 ? '0' : '') + d.getFullYear();
-
-    // output = getBusinessDatesCount(sDate,today);
-
-    // if(output<duration){
-    //   $("#duration").addClass(".border border-danger");
-    //   $("#startDate").addClass(".border border-danger");
-    //   $("#endDate").addClass(".border border-danger");
-    //   $("#p8").text("Please select "+duration+" days before your start date");
-    //   errorCheck++;
-    // }
-
     var fd = new FormData();
     fd.append("fPath", fPath);
     fd.append("selectedEmp", selectedEmp);
@@ -230,7 +205,7 @@ if (isloadedLeaveForm != "load") {
     fd.append("eDate", eDate);
     fd.append("reason", reason);
     fd.append("selSvId", selSvId);
-    fd.append("shift", shiftSel);//bago to shift type lagay sa php
+    fd.append("shift", shiftSel);
     console.log(errorCheck);
     $.ajaxSetup({async: false});
     var conflict=0;
@@ -247,10 +222,14 @@ if (isloadedLeaveForm != "load") {
       );
       if(conflict!="0"){
         alert(conflict);
+        $(this).attr("disabled", false);
+        $("#btn-clear").attr("disabled", false);
         return;
       }
     $.ajaxSetup({async: true});
     if (errorCheck > 0) {
+      $("#btn-clear").attr("disabled", false);
+      $(this).attr("disabled", false);
       return;
     } else {
       $(this).html(spinner);
@@ -269,18 +248,10 @@ if (isloadedLeaveForm != "load") {
           showLeave();
           SickLeave();
           $("#btn-clear").click();
+          $("#btn-clear").attr("disabled", false);
+          $(this).attr("disabled", false);
           $('#hdSelection').addClass('d-none');
         })
-        // success: function (data) {
-        //   // VacLeave();
-        //   showLeave();
-        //   // SickLeave();
-        //   $("#btn-clear").click();
-        // },
-        // error: function () {
-        //   alert("Error occured please try again");
-        // },
-      //});
     }
   });
   //Clear button

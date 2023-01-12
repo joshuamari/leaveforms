@@ -28,7 +28,9 @@ foreach($durArr AS $lDetails){
     $l_remarks=$lDetails['l_remarks'];
     $lwop=$lDetails['l_lwop'];
     $l_file=$lDetails['l_file'];
-    checkForHoliday();
+    if($l_type!="mleave"){
+        checkForHoliday();
+    }
 }
 
 $clmn="";
