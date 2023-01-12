@@ -36,7 +36,7 @@ $dataArray=array();
 foreach($memSel AS $mems){
     $daItem="$mems||";
     $dateLeave=array();
-    $leaveQuery="SELECT * FROM leave_info WHERE l_eid=:mems AND $dateCompare ORDER BY l_sdate";
+    $leaveQuery="SELECT * FROM leave_info WHERE l_eid=:mems AND $dateCompare AND l_remarks=1 ORDER BY l_sdate";
     $leaveStatement=$conn->prepare($leaveQuery);
     $leaveStatement->execute([":mems"=>$mems]);
     $memLArr=$leaveStatement->fetchAll();
@@ -46,11 +46,19 @@ foreach($memSel AS $mems){
         $lDuration=$memLeaves['l_duration'];
         $lStartDate=$memLeaves['l_sdate'];
         $lEndDate=$memLeaves['l_edate'];
+        $lwop=$memLeaves['l_lwop'];
+        $lwopCount=0;
         if($lDuration>1){
             while(strtotime($lStartDate)<=strtotime($lEndDate)){
                 if(!in_array($lStartDate,$dateLeave) && isWorkDay($lStartDate) && (strtotime($lastDay)>strtotime($lStartDate))){
                     array_push($dateLeave,$lStartDate);
                     $dday=date("d",strtotime($lStartDate));
+                    if($lwop!=0){
+                        $lwopCount++;
+                        if($lwopCount!=$lwop){
+                            $lType="lwop";
+                        }
+                    }
                     $daItem.=$lType."_".$dday."_".$lDayType.",";
                 }
                 $lStartDate=date("Y-m-d",strtotime($lStartDate."+ 1 day"));

@@ -160,6 +160,8 @@ function getMembers(){ //get member per grp, di pa ayos DI PA NAGAGAMIT DATESEL!
 function getGroups(){ //get groups for dropdown
   $.post("ajax/getGroups.php",
   {
+    mode:1,
+    empNum:empDetails['empNum']
   },function(data,status){
     
     $('#grp').html(data);
@@ -241,7 +243,6 @@ function tablecont(){//content / tbody
     function (data) {
       console.log(data)
       dataArray=$.parseJSON(data);
-      console.log(dataArray)
       getWeekends();
       placeEntries(dataArray);
     }
@@ -373,6 +374,9 @@ mgaentry.forEach(iVal => {
         case "sleave":
           leavetype="sl";
           break;
+        case "lwop":
+          leavetype="lwop";
+          break;
         default:
           leavetype="others";
           break;
@@ -385,8 +389,8 @@ mgaentry.forEach(iVal => {
       $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).removeClass("bg-secondary");
       $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).addClass("bg-"+leavetype);
       $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text("1");
-      if(daytype=="1"){
-        $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(0.5);
+      if(daytype!="0"){
+        $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(0.5+"("+daytype+")");
       }
       
     });    
@@ -405,9 +409,9 @@ mgaentry.forEach(iVal => {
       getYungmgaOthers.forEach(element => {
         otherstot += parseFloat($(element).text());
       });
-      var getYungmgaOthers = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-warning"))
-      getYungmgaOthers.length -= 3
-      getYungmgaOthers.forEach(element => {
+      var getYungmgaLwop = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-lwop"))
+      getYungmgaLwop.length -= 3
+      getYungmgaLwop.forEach(element => {
         lwoptot += parseFloat($(element).text());
       });
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.vltotal')).text(vltot);

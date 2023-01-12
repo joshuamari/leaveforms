@@ -11,6 +11,7 @@
     $eDate =  $_REQUEST['eDate'];
     $reason =  $_REQUEST['reason'];
     $selSvId = null;
+    $shift =  $_REQUEST['shift'];
     if(isset($_REQUEST['selSvId'])){
          $selSvId =  $_REQUEST['selSvId'];
     }
@@ -28,7 +29,7 @@
         $selDay = 0;
     }
     if ($selDay == 'hday'){
-        $selDay = 1;
+        $selDay = $shift;
     }
     
 

@@ -382,7 +382,7 @@ if (isloadedMemberForm != "load") {
         $(".startgroup").removeClass("col-6").addClass("col-12");
         $("#p3").removeClass("col-6").addClass("col-12");
         $("#duration1").val(0.5);
-        // $('#hdSelection1').removeClass('d-none');uncomment pag ayos na yung sa db
+        $('#hdSelection1').removeClass('d-none');
       }
       BusinessDate();
     }

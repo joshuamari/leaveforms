@@ -39,15 +39,8 @@ if(count($memArr)>0){
             $l_file=$mem['l_file'];
             $inpId=$mem['l_id'];
             
-            $status = "<span class='badge bg-warning' data-sid='$empNum'>Pending</span>";
-            if(!empty($l_stat)){
-                if(strpos($l_stat,"1_$approvers")){
-                    $status ="<span class='badge bg-success' data-sid='$empNum'>Accepted</span>";
-                }
-                if(strpos($l_stat,"0_$approvers")){
-                    $status = "<span class='badge bg-danger' data-sid='$empNum'>Rejected</span>";
-                }    
-            }
+            $status = "";
+            checkStatus($inpId);
 
 
 
@@ -115,32 +108,38 @@ if(count($memArr)>0){
                         style='height: 40px; width: 40px; border-radius: 50%'>
                         <p class='m-0 fw-semibold'>?</p>
                     </span>";
-                        $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P1%' AND l_id='$inpId'";
-                        $checkStmt=$conn->query($checkQ);
-                        if($checkStmt->rowCount()>0){
+                        $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P1'";
+                        $statStmt=$conn->query($statQ);
+                        if($statStmt->rowCount()>0){
+                            $statArr=$statStmt->fetchAll();
+                            $stat="";
+                            $remarks=NULL;
+                            foreach($statArr AS $statInfo){
+                                $stat=$statInfo['fldAccept'];
+                                $remarks=$statInfo['fldRemarks'];
+                            }
                             $p1NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P1'";
                             $p1NameStmt=$connkdt->query($p1NameQ);
                             $p1Name=$p1NameStmt->fetchColumn();
-                            $test="<span class='bg-success d-flex
-                            justify-content-center align-items-center'
-                            data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $p1Name' 
-                            style='height: 40px; width: 40px; border-radius: 50%'>
-                            <p class='m-0 fw-semibold text-light'>$P1</p>
-                            </span>";
-                            $countP1++;
-                        }
-                        $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P1%' AND l_id='$inpId'";
-                        $denyStmt=$conn->query($denyQ);
-                        if($denyStmt->rowCount()>0){
-                            $p1NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P1'";
-                            $p1NameStmt=$connkdt->query($p1NameQ);
-                            $p1Name=$p1NameStmt->fetchColumn();
-                            $test="<span class='bg-danger d-flex
-                            justify-content-center align-items-center'
-                            data-bs-toggle='tooltip' data-bs-placement='bottom' title='Rejected by $p1Name' 
-                            style='height: 40px; width: 40px; border-radius: 50%'>
-                            <p class='m-0 fw-semibold text-light'>$P1</p>
-                            </span>";
+                            switch($stat){
+                                case "0":
+                                    $test="<span class='bg-danger d-flex
+                                             justify-content-center align-items-center'
+                                             data-bs-toggle='tooltip' data-bs-placement='bottom' title='$remarks' 
+                                             style='height: 40px; width: 40px; border-radius: 50%'>
+                                             <p class='m-0 fw-semibold text-light'>$P1</p>
+                                             </span>";
+                                    break;
+                                case "1":
+                                    $test="<span class='bg-success d-flex
+                                             justify-content-center align-items-center'
+                                             data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $p1Name' 
+                                             style='height: 40px; width: 40px; border-radius: 50%'>
+                                             <p class='m-0 fw-semibold text-light'>$P1</p>
+                                             </span>";
+                                    break;
+                                
+                            }
                             $countP1++;
                         }
                     }
@@ -156,34 +155,39 @@ if(count($memArr)>0){
                         style='height: 40px; width: 40px; border-radius: 50%'>
                         <p class='m-0 fw-semibold'>?</p>
                     </span>";
-                        $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P2%' AND l_id='$inpId'";
-                        $checkStmt=$conn->query($checkQ);
-                        if($checkStmt->rowCount()>0){
-                            $p2NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P2'";
-                            $p2NameStmt=$connkdt->query($p2NameQ);
-                            $p2Name=$p2NameStmt->fetchColumn();
-                            $test="<span class='bg-success d-flex
-                            justify-content-center align-items-center'
-                            data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $p2Name' 
-                            style='height: 40px; width: 40px; border-radius: 50%'>
-                            <p class='m-0 fw-semibold text-light'>$P2</p>
-                            </span>";
-                            $countP2++;
-                        }
-                        $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P2%' AND l_id='$inpId'";
-                        $denyStmt=$conn->query($denyQ);
-                        if($denyStmt->rowCount()>0){
-                            $p2NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P2'";
-                            $p2NameStmt=$connkdt->query($p2NameQ);
-                            $p2Name=$p2NameStmt->fetchColumn();
+                        $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P2'";
+                $statStmt=$conn->query($statQ);
+                if($statStmt->rowCount()>0){
+                    $statArr=$statStmt->fetchAll();
+                    $stat="";
+                    $remarks=NULL;
+                    foreach($statArr AS $statInfo){
+                        $stat=$statInfo['fldAccept'];
+                        $remarks=$statInfo['fldRemarks'];
+                    }
+                    $p2NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P2'";
+                    $p2NameStmt=$connkdt->query($p2NameQ);
+                    $p2Name=$p2NameStmt->fetchColumn();
+                    switch($stat){
+                        case "0":
                             $test="<span class='bg-danger d-flex
-                            justify-content-center align-items-center'
-                            data-bs-toggle='tooltip' data-bs-placement='bottom' title='Rejected by $p2Name' 
-                            style='height: 40px; width: 40px; border-radius: 50%'>
-                            <p class='m-0 fw-semibold text-light'>$P2</p>
-                            </span>";
-                            $countP2++;
-                        }
+                                    justify-content-center align-items-center'
+                                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='$remarks' 
+                                    style='height: 40px; width: 40px; border-radius: 50%'>
+                                    <p class='m-0 fw-semibold text-light'>$P2</p>
+                                    </span>";
+                            break;
+                        case "1":
+                            $test="<span class='bg-success d-flex
+                                    justify-content-center align-items-center'
+                                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $p2Name' 
+                                    style='height: 40px; width: 40px; border-radius: 50%'>
+                                    <p class='m-0 fw-semibold text-light'>$P2</p>
+                                    </span>";
+                            break;
+                    }
+                    $countP2++;
+                }
                     }
                 }
                 $addString.=$test;
@@ -197,34 +201,39 @@ if(count($memArr)>0){
                         style='height: 40px; width: 40px; border-radius: 50%'>
                         <p class='m-0 fw-semibold'>?</p>
                     </span>";
-                        $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P3%' AND l_id='$inpId'";
-                        $checkStmt=$conn->query($checkQ);
-                        if($checkStmt->rowCount()>0){
-                            $p3NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P3'";
-                            $p3NameStmt=$connkdt->query($p3NameQ);
-                            $p3Name=$p3NameStmt->fetchColumn();
-                            $test="<span class='bg-success d-flex
-                            justify-content-center align-items-center'
-                            data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $p3Name' 
-                            style='height: 40px; width: 40px; border-radius: 50%'>
-                            <p class='m-0 fw-semibold text-light'>$P3</p>
-                            </span>";
-                            $countP3++;
-                        }
-                        $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P3%' AND l_id='$inpId'";
-                        $denyStmt=$conn->query($denyQ);
-                        if($denyStmt->rowCount()>0){
-                            $p3NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P3'";
-                            $p3NameStmt=$connkdt->query($p3NameQ);
-                            $p3Name=$p3NameStmt->fetchColumn();
+                        $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P3'";
+                $statStmt=$conn->query($statQ);
+                if($statStmt->rowCount()>0){
+                    $statArr=$statStmt->fetchAll();
+                    $stat="";
+                    $remarks=NULL;
+                    foreach($statArr AS $statInfo){
+                        $stat=$statInfo['fldAccept'];
+                        $remarks=$statInfo['fldRemarks'];
+                    }
+                    $p3NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P3'";
+                    $p3NameStmt=$connkdt->query($p3NameQ);
+                    $p3Name=$p3NameStmt->fetchColumn();
+                    switch($stat){
+                        case "0":
                             $test="<span class='bg-danger d-flex
-                            justify-content-center align-items-center'
-                            data-bs-toggle='tooltip' data-bs-placement='bottom' title='Rejected by $p3Name' 
-                            style='height: 40px; width: 40px; border-radius: 50%'>
-                            <p class='m-0 fw-semibold text-light'>$P3</p>
-                            </span>";
-                            $countP3++;
-                        }
+                                    justify-content-center align-items-center'
+                                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='$remarks' 
+                                    style='height: 40px; width: 40px; border-radius: 50%'>
+                                    <p class='m-0 fw-semibold text-light'>$P3</p>
+                                    </span>";
+                            break;
+                        case "1":
+                            $test="<span class='bg-success d-flex
+                                    justify-content-center align-items-center'
+                                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $p3Name' 
+                                    style='height: 40px; width: 40px; border-radius: 50%'>
+                                    <p class='m-0 fw-semibold text-light'>$P3</p>
+                                    </span>";
+                            break;
+                    }
+                    $countP3++;
+                }
                     }
                 }
                 $addString.=$test;
@@ -238,34 +247,33 @@ if(count($memArr)>0){
                         style='height: 40px; width: 40px; border-radius: 50%'>
                         <p class='m-0 fw-semibold'>?</p>
                     </span>";
-                        $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P4%' AND l_id='$inpId'";
-                        $checkStmt=$conn->query($checkQ);
-                        if($checkStmt->rowCount()>0){
-                            $p4NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P4'";
-                            $p4NameStmt=$connkdt->query($p4NameQ);
-                            $p4Name=$p4NameStmt->fetchColumn();
-                            $test="<span class='bg-success d-flex
-                            justify-content-center align-items-center'
-                            data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $p4Name' 
-                            style='height: 40px; width: 40px; border-radius: 50%'>
-                            <p class='m-0 fw-semibold text-light'>$P4</p>
-                            </span>";
-                            $countP4++;
-                        }
-                        $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P4%' AND l_id='$inpId'";
-                        $denyStmt=$conn->query($denyQ);
-                        if($denyStmt->rowCount()>0){
-                            $p4NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P4'";
-                            $p4NameStmt=$connkdt->query($p4NameQ);
-                            $p4Name=$p4NameStmt->fetchColumn();
-                            $test="<span class='bg-danger d-flex
-                            justify-content-center align-items-center'
-                            data-bs-toggle='tooltip' data-bs-placement='bottom' title='Rejected by $p4Name' 
-                            style='height: 40px; width: 40px; border-radius: 50%'>
-                            <p class='m-0 fw-semibold text-light'>$P4</p>
-                            </span>";
-                            $countP4++;
-                        }
+                        $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P4'";
+                $statStmt=$conn->query($statQ);
+                if($statStmt->rowCount()>0){
+                    $statArr=$statStmt->fetchAll();
+                    $stat="";
+                    $remarks=NULL;
+                    foreach($statArr AS $statInfo){
+                        $stat=$statInfo['fldAccept'];
+                        $remarks=$statInfo['fldRemarks'];
+                    }
+                    $p4NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P4'";
+                    $p4NameStmt=$connkdt->query($p4NameQ);
+                    $p4Name=$p4NameStmt->fetchColumn();
+                    switch($stat){
+                        case "0":
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P4'>
+                        <p class='m-0 text-light'>$P4</p>
+                    </div>";
+                            break;
+                        case "1":
+                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P4'>
+                        <p class='m-0 text-light'>$P4</p>
+                    </div>";
+                            break;
+                    }
+                    $countP4++;
+                }
                     }
                 }
                 $addString.=$test;
@@ -275,37 +283,35 @@ if(count($memArr)>0){
                 justify-content-center align-items-center'
                 style='height: 40px; width: 40px; border-radius: 50%'>
                 <p class='m-0 fw-semibold'>?</p>
-            </span>";
-                $checkQ="SELECT * FROM leave_info WHERE l_status LIKE '%1_$P%' AND l_id='$inpId'";
-                $checkStmt=$conn->query($checkQ);
-                if($checkStmt->rowCount()>0){
+                </span>";
+                $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P'";
+                $statStmt=$conn->query($statQ);
+                if($statStmt->rowCount()>0){
+                    $statArr=$statStmt->fetchAll();
+                    $stat="";
+                    $remarks=NULL;
+                    foreach($statArr AS $statInfo){
+                        $stat=$statInfo['fldAccept'];
+                        $remarks=$statInfo['fldRemarks'];
+                    }
                     $pNameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P'";
                     $pNameStmt=$connkdt->query($pNameQ);
                     $pName=$pNameStmt->fetchColumn();
-                    $test="<span class='bg-success d-flex
-                    justify-content-center align-items-center'
-                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='Accepted by $pName' 
-                    style='height: 40px; width: 40px; border-radius: 50%'>
-                    <p class='m-0 fw-semibold text-light'>$P</p>
-                    </span>";
-                
-                }
-                $denyQ="SELECT * FROM leave_info WHERE l_status LIKE '%0_$P%' AND l_id='$inpId'";
-                $denyStmt=$conn->query($denyQ);
-                if($denyStmt->rowCount()>0){
-                    $pNameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P'";
-                    $pNameStmt=$connkdt->query($pNameQ);
-                    $pName=$pNameStmt->fetchColumn();
-                    $test="<span class='bg-danger d-flex
-                    justify-content-center align-items-center'
-                    data-bs-toggle='tooltip' data-bs-placement='bottom' title='Rejected by $pName' 
-                    style='height: 40px; width: 40px; border-radius: 50%'>
-                    <p class='m-0 fw-semibold text-light'>$P</p>
-                    </span>";
-                
+                    switch($stat){
+                        case "0":
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P'>
+                        <p class='m-0 text-light'>$P</p>
+                    </div>";
+                            break;
+                        case "1":
+                            $test="<div class='bg-success d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Accepted by $P'>
+                        <p class='m-0 text-light'>$P</p>
+                    </div>";
+                            break;
+                    }
                 }
 
-            $addString.=$test;    
+                $addString.=$test;    
             }
 
 
@@ -337,4 +343,43 @@ if(count($memArr)>0){
     echo $output;
  
 
+#endregion
+#region function
+function checkStatus($lid){
+    GLOBAL $status;
+    GLOBAL $conn;
+    $status = "<span class='badge bg-warning'>Pending</span>";
+    $accpt=0;
+    $deny=0;
+    $req=getRequired();
+    $accptQ="SELECT * FROM leave_accept WHERE fldLeaveID='$lid'";
+    $accptStmt=$conn->query($accptQ);
+    $arr=$accptStmt->fetchAll();
+    foreach($arr AS $linfo){
+        $stat=$linfo['fldAccept'];
+        switch($stat){
+            case "0":
+                $deny++;
+                break;
+            case "1":
+                $accpt++;
+                break;
+        }
+    }
+    if($deny==$req){
+        $status = "<span class='badge bg-danger'>Rejected</span>";
+    } 
+    if($accpt==$req){
+        $status ="<span class='badge bg-success'>Accepted</span>";
+    }   
+}
+function getRequired(){
+    GLOBAL $empRole;
+    $mgaOne=["2","3","4"];
+    $required=2;
+    if(in_array($empRole,$mgaOne)){
+        $required=1;
+    }
+    return $required;
+}
 #endregion

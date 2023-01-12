@@ -51,7 +51,12 @@ if ($insertStmt->rowCount() > 0) {
         $l_type = $rowShow['l_type'];
         $l_sdate = $rowShow['l_sdate'];
         $l_edate = $rowShow['l_edate'];
+        $l_dtype = $rowShow['l_dtype'];
         $l_duration = $rowShow['l_duration'];
+        $duration=$l_duration;
+        if($l_dtype!='0'){
+            $duration=$l_duration."($l_dtype)";
+        }
         $l_reason = $rowShow['l_reason'];
         $todate = $rowShow['l_file'];
         $l_remarks = $rowShow['l_remarks'];
@@ -101,16 +106,19 @@ if ($insertStmt->rowCount() > 0) {
         //     } 
         // }
 
-        if($l_duration == 0.5){
-            $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "- AM/PM</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
+        // if($l_duration == 0.5){
+        //     $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "- AM/PM</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
+        // <td>".$status."</td><td>".$l_remarks."</td>
+        // </tr>";
+        // }
+        // else{
+        //     $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
+        // <td>".$status."</td><td>".$l_remarks."</td>
+        // </tr>";
+        // }
+        $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
         <td>".$status."</td><td>".$l_remarks."</td>
         </tr>";
-        }
-        else{
-            $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
-        <td>".$status."</td><td>".$l_remarks."</td>
-        </tr>";
-        }
         
         // $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
         // <td>".$status."</td><td>".$l_remarks."</td>

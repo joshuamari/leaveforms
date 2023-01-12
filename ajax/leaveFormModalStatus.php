@@ -159,16 +159,22 @@ $statement='';
                 //   </div>";
                 //     $countP2++;
                 // }
-                $statQ="SELECT fldAccept FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P2'";
+                $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P2'";
                 $statStmt=$conn->query($statQ);
                 if($statStmt->rowCount()>0){
-                    $stat=$statStmt->fetchColumn();
+                    $statArr=$statStmt->fetchAll();
+                    $stat="";
+                    $remarks=NULL;
+                    foreach($statArr AS $statInfo){
+                        $stat=$statInfo['fldAccept'];
+                        $remarks=$statInfo['fldRemarks'];
+                    }
                     $p2NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P2'";
                     $p2NameStmt=$connkdt->query($p2NameQ);
                     $p2Name=$p2NameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P2'>
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='$remarks'>
                         <p class='m-0 text-light'>$p2Name</p>
                     </div>";
                             break;
@@ -219,16 +225,22 @@ $statement='';
                 //   </div>";
                 //     $countP3++;
                 // }
-                $statQ="SELECT fldAccept FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P3'";
+                $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P3'";
                 $statStmt=$conn->query($statQ);
                 if($statStmt->rowCount()>0){
-                    $stat=$statStmt->fetchColumn();
+                    $statArr=$statStmt->fetchAll();
+                    $stat="";
+                    $remarks=NULL;
+                    foreach($statArr AS $statInfo){
+                        $stat=$statInfo['fldAccept'];
+                        $remarks=$statInfo['fldRemarks'];
+                    }
                     $p3NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P3'";
                     $p3NameStmt=$connkdt->query($p3NameQ);
                     $p3Name=$p3NameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P3'>
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='$remarks'>
                         <p class='m-0 text-light'>$p3Name</p>
                     </div>";
                             break;
@@ -276,16 +288,22 @@ $statement='';
                 //   </div>";
                 //     $countP4++;
                 // }
-                $statQ="SELECT fldAccept FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P4'";
+                $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P4'";
                 $statStmt=$conn->query($statQ);
                 if($statStmt->rowCount()>0){
-                    $stat=$statStmt->fetchColumn();
+                    $statArr=$statStmt->fetchAll();
+                    $stat="";
+                    $remarks=NULL;
+                    foreach($statArr AS $statInfo){
+                        $stat=$statInfo['fldAccept'];
+                        $remarks=$statInfo['fldRemarks'];
+                    }
                     $p4NameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P4'";
                     $p4NameStmt=$connkdt->query($p4NameQ);
                     $p4Name=$p4NameStmt->fetchColumn();
                     switch($stat){
                         case "0":
-                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P4'>
+                            $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='$remarks'>
                         <p class='m-0 text-light'>$p4Name</p>
                     </div>";
                             break;
@@ -308,16 +326,22 @@ $statement='';
               >
               <p class="m-0 fw-semibold fs-5">?</p>
               </div>';
-        $statQ="SELECT fldAccept FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P'";
+        $statQ="SELECT fldAccept,fldRemarks FROM leave_accept WHERE fldLeaveID='$inpId' AND fldEmployeeNum='$P'";
         $statStmt=$conn->query($statQ);
         if($statStmt->rowCount()>0){
-            $stat=$statStmt->fetchColumn();
+            $statArr=$statStmt->fetchAll();
+            $stat="";
+            $remarks=NULL;
+            foreach($statArr AS $statInfo){
+                $stat=$statInfo['fldAccept'];
+                $remarks=$statInfo['fldRemarks'];
+            }
             $pNameQ="SELECT CONCAT(fldFirstname,' ',fldSurname) AS ename FROM emp_prof WHERE fldEmployeeNum='$P'";
             $pNameStmt=$connkdt->query($pNameQ);
             $pName=$pNameStmt->fetchColumn();
             switch($stat){
                 case "0":
-                    $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='Rejected by $P'>
+                    $test="<div class='bg-danger d-flex justify-content-center align-items-center' style='height: 35px; width: 300px; border-radius: 8px' title='$remarks'>
                 <p class='m-0 text-light'>$pName</p>
             </div>";
                     break;

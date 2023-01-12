@@ -99,14 +99,13 @@ if (isloadedLeaveForm != "load") {
       $("#selectDay").addClass(".border border-danger");
       errorCheck++;
     }
-    //UNCOMMENT KAPAG OK N AM PM
-    // if (selectedDay == 'hday') {
-    //   if(shiftSel == null){
-    //     $("#p9").text("Please select Shift type");
-    //     $("#selectShift").addClass(".border border-danger");
-    //     errorCheck++;
-    //   }
-    // }
+    if (selectedDay == 'hday') {
+      if(shiftSel == null){
+        $("#p9").text("Please select Shift type");
+        $("#selectShift").addClass(".border border-danger");
+        errorCheck++;
+      }
+    }
 
     // if (duration > 14) {
     //   $("#p8").text("Maximum leave is 14 days");
@@ -348,7 +347,7 @@ if (isloadedLeaveForm != "load") {
         $(".startgroup").removeClass("col-6").addClass("col-12");
         $("#p3").removeClass("col-6").addClass("col-12");
         $("#duration").val(0.5);
-        // $('#hdSelection').removeClass('d-none'); babalik to pag ayos na duration
+        $('#hdSelection').removeClass('d-none'); 
       }
       BusinessDate();
     }

@@ -336,6 +336,7 @@ function getData() {
       card: card1
     },
     function (data) {
+      console.log(data)
       $(".leaveApp-bodylc").html(data);
       
     }

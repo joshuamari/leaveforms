@@ -25,6 +25,7 @@ $countQuery = "SELECT * FROM leave_info $statusStatement";
 $countStmt=$conn->query($countQuery);
 $countArr=$countStmt->fetchAll();
 foreach($countArr AS $cnts){
+    $l_id = $cnts['l_id'];
     $leid=$cnts['l_eid'];
     $stat=$cnts['l_status'];
     $groupNiyaQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$leid'";
@@ -33,7 +34,7 @@ foreach($countArr AS $cnts){
     // if(substr_count($cnts['l_status'],"1_")<2){
     //     continue;
     // }
-    if(!checkApprove($groupNiya,$stat)){
+    if(!checkApprove($l_id,$leid)){
         continue;
     }
     $output++;
@@ -41,21 +42,33 @@ foreach($countArr AS $cnts){
 #endregion
 
 #region function
-function checkApprove($grp,$stt){
-    GLOBAL $connkdt;
-    $vool=FALSE;
-    $chkRoleQ="SELECT * FROM formspic WHERE fldRole>2 AND fldGroups LIKE '%$grp%'";
-    $chkRoleStmt=$connkdt->query($chkRoleQ);
-    $chkRoleArr=$chkRoleStmt->fetchAll();
-    foreach($chkRoleArr AS $chks){
-        $chkr=$chks['fldEmployeeNum'];
-        if(substr_count($stt,"1_$chkr")>0){
-            $vool=TRUE;
-            break;
-        }
+function checkApprove($lid,$eid){
+    GLOBAL $conn;
+    $req=getRequired($eid);
+    $vool=TRUE;
+    $checkQ="SELECT COUNT(*) FROM leave_accept WHERE fldLeaveID='$lid' AND fldAccept=1";
+    $checkStmt=$conn->query($checkQ);
+    $checkCount=$checkStmt->fetchColumn();
+    if($checkCount!=$req){
+        $vool=FALSE;
     }
     return $vool;
 
+}
+function getRequired($empid){
+    GLOBAL $connkdt;
+    $role="0";
+    $roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empid'";
+    $roleStmt=$connkdt->query($roleQ);
+    if($roleStmt->rowCount()>0){
+        $role=$roleStmt->fetchColumn();
+    }
+    $mgaOne=["2","3","4"];
+    $required=2;
+    if(in_array($role,$mgaOne)){
+        $required=1;
+    }
+    return $required;
 }
 #endregion
 echo $output;

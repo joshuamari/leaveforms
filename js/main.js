@@ -229,7 +229,7 @@ function checkNotif() {
   var top = "2";
   var eNum = empDetails["empNum"];
   $.post(
-    "ajax/countDashboard.php",
+    "ajax/newCountDashboard.php",
     {
       top: top,
       eNum: eNum,

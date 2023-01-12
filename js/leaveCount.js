@@ -168,6 +168,8 @@ $(document).ready(function () {
   function getGroups(){
     $.post("ajax/getGroups.php",
     {
+      mode:0,
+      empNum:empDetails['empNum']
     },function(data,status){
       
       $('#group-select').html('<option value="All" selected>Select Group</option>');
