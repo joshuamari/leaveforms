@@ -302,8 +302,11 @@ if (isloadedLeaveConfirm != "load") {
                 return false;
             }
         }
-   
-});
+  
+    });
+    $(document).on('change', '#cutofffilter', function(){
+      getData();
+  });
 }
 isloadedLeaveConfirm = "load";
 
@@ -311,6 +314,7 @@ function getData() {
   var search = $("#searchbarlc").val();
   var selectLeave = $("#leave_select").val();
   var dateFilter = $("#filterDatelc").val();
+  var cutoff = $("#cutofffilter").val();
   var eNum = empDetails["empNum"];
 
   if ($("#orderByDateLC").hasClass("desc")) {
@@ -342,7 +346,8 @@ function getData() {
       sort: sort,
       eNum: eNum,
       search: search,
-      card: card1
+      card: card1,
+      cOff: cutoff,
     },
     function (data) {
       console.log(data)
