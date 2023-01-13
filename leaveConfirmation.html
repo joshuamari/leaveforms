@@ -243,23 +243,39 @@
                         </div>
                     </div>
                     <div class="left-addfilter row">
-                        <div class="search position-relative d-flex align-items-center rounded col-sm-12 col-lg-8 my-3">
+                        <div class="search position-relative d-flex align-items-center rounded col-12 ">
                             <label class="position-relative">
                                 <input type="search" class="form-control" id="searchbarlc" placeholder="Search Employee">
                                 <i class='bx bx-search'></i>
                             </label>
                         </div>
-                        <div class="datefilter d-flex rounded col-sm-12 col-lg-4 my-3 ">
+                        <div class="datefilter d-flex rounded col-sm-12 col-lg-6 my-3 ">
                             <label class="position-relative d-flex align-items-center m-0" style="white-space: nowrap;">
-                                <p class="m-0 p-1">Start Date</p>
+                                <p class="m-0 p-1">Start Month</p>
                             </label>
-                            <input
+                            
+                              <input
                                 type="month"
                                 class="form-control"
                                 id="filterDatelc"
                                 required
                             />
+                            
+                            
                         </div>
+                        <div class="cutofffilter d-flex rounded col-sm-12 col-lg-6 my-3 ">
+                          <label class="position-relative d-flex align-items-center m-0" style="white-space: nowrap;">
+                            <p class="m-0 p-1">Cut-off</p>
+                          </label>
+                        
+                            <select class="form-select" id="cutofffilter" required>
+                              <option value="" disabled selected>Select Cut-off</option>
+                              <option>First Half</option>
+                              <option>Second Half</option>
+                            </select>
+                       
+                        </div>
+
                     </div>
                     
 
