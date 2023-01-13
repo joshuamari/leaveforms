@@ -1029,6 +1029,17 @@ max-height: 650px;
 .nodisp{
     opacity:0.2;
 }
+#howto{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #009688;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    
+}
 
 
 
