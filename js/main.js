@@ -289,10 +289,11 @@ function adminCheck() {
       adGroup = $.parseJSON(data);
       if (adGroup.length < 1) {
         $("#dashboard").hide();
-        
+        $("#howto").hide();
       } else {
         checkNotif();
         $("#leavereport").show();
+        
       }
     }
   ); 
