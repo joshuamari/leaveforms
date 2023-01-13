@@ -382,10 +382,10 @@ function checkStatus($lid){
                 break;
         }
     }
-    if($deny==$req){
+    if($deny>=$req){
         $status = "<span class='badge bg-danger'>Rejected</span>";
     } 
-    if($accpt==$req){
+    if($accpt>=$req){
         $status ="<span class='badge bg-success'>Accepted</span>";
     }   
 }
