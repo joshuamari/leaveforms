@@ -350,9 +350,7 @@ function getData() {
       cOff: cutoff,
     },
     function (data) {
-      console.log(data)
       $(".leaveApp-bodylc").html(data);
-      
     }
   );
   

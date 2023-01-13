@@ -28,13 +28,33 @@ if (isset($_REQUEST['eNum'])) {
     $eNum = $_REQUEST['eNum'];
 }
 $datefilter='';
-$dateF= '';
-if (isset($_REQUEST['dateF'])) {
-    $dateF = $_REQUEST['dateF'];
-    if ($dateF != ''){
-        $datefilter = "AND l_sdate LIKE '%$dateF%'";
+$firstDay=date("Y-m-01");
+$lastDay=date("Y-m-16");
+$dateF=$firstDay;
+    if(!empty($_POST['dateF'])){
+        $dateF=$_REQUEST['dateF'];
     }
+$firstDay=date("Y-m-01",strtotime($dateF));
+$lastDay=date("Y-m-16",strtotime($dateF));
+$cOff="First Half";
+if (isset($_REQUEST['cOff'])) {
+    $cOff = $_REQUEST['cOff'];
 }
+switch($cOff){
+    case "First Half":
+        $firstDay=date("Y-m-01",strtotime($dateF));
+        $lastDay=date("Y-m-16",strtotime($dateF));
+        break;
+    case "Second Half":
+        $lastDay=date('Y-m-d',strtotime($firstDay.'+ 1 month'));
+        $firstDay=date("Y-m-16",strtotime($dateF));
+        break;
+    default:
+        $lastDay=date('Y-m-d',strtotime($firstDay.'+ 1 month')); 
+        break;
+}
+$datefilter=" AND l_edate >= '$firstDay' AND l_sdate<'$lastDay'";
+// $datefilter = "AND l_sdate LIKE '%$dateF%'";
 $sort= '';
 if (isset($_REQUEST['sort'])) {
     $sort = $_REQUEST['sort'];

@@ -583,7 +583,7 @@ max-height: 650px;
 .tbl-cont {
 
     min-height: 300px;
-    max-height: 500px;
+    max-height: 400px;
     overflow: auto; 
 }
 
