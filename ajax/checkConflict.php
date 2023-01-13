@@ -12,12 +12,15 @@ date_default_timezone_set('Asia/Manila');
 $empNum=$_POST['empNum'];
 $sDate=$_POST['sDate'];
 $eDate=$_POST['eDate'];
+// $empNum="488";
+// $sDate="2023-01-16";
+// $eDate="2023-05-15";
 $sDay=$sDate;
 $conflict=0;
 #endregion
 
 #region main
-do{
+while($sDay<=$eDate){
     $conflictQ="SELECT * FROM `leave_info` WHERE l_eid='$empNum' AND (l_sdate<='$sDay' AND l_edate>='$sDay')";
     $conflictStmt=$conn->query($conflictQ);
     if($conflictStmt->rowCount()>0){
@@ -26,7 +29,6 @@ do{
     }
     $sDay=date('Y-m-d',strtotime($sDay."+1 day"));
 }
-while($sDate!=$eDate);
 #endregion
 
 #region function

@@ -9,7 +9,7 @@ foreach($empArr AS $mem){
     $member=$mem['fldFirstname']." ".$mem['fldSurname'];
     $empGroup=$mem['fldGroup'];
 }
-
+$statement="";
 $roleQ="SELECT * FROM formspic WHERE fldEmployeeNum='$eid'";
 $roleStmt=$connkdt->query($roleQ);
 $arrRole=$roleStmt->fetchAll();
@@ -38,8 +38,10 @@ if(count($arrApprover)>0){
             foreach($deetsArr AS $deets){
                 // $userFN=$deets['fldFirstName'];
                 // $userOL=$deets['fldOutlook'];
-                $userFN="Collene Keith";
-                $userOL="medrano_c-kdt@corp.khi.co.jp";
+                // $userFN="Collene Keith";
+                // $userOL="medrano_c-kdt@corp.khi.co.jp";
+                $userFN="Joshua Mari";
+                $userOL="coquia-kdt@corp.khi.co.jp";
             }
         sendPending($userOL,$userFN,$member,$todate,$sDate,$reason);
         // foreach($memArr AS $mem){
@@ -53,7 +55,7 @@ if(count($arrApprover)>0){
         //     }
         //     $to=$userOL;
         // }
-
+        break;//comment pag di na testing
     }
 }
 else{

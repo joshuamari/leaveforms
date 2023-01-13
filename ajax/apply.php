@@ -43,8 +43,11 @@
 
     if($resultDoc){
         echo "Success";
-        require "uploadAttachment.php";
-        // require "applyEmailNotif.php";
+        if(isset($_FILES['fPath']['name'])){
+            require "uploadAttachment.php";
+            echo "may upload";
+        }
+        require "applyEmailNotif.php";
     }
     else{
         echo "Fail";

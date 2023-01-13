@@ -32,15 +32,15 @@ $(document).ready(function () {
       if (empDetails.length < 1) {
         window.location.href = rootFolder + "/welcome"; //if result is 0, redirect to log in page
       } else {
-        console.log(empDetails);
-        console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
-        console.log(
-          "logged in : firstname" +
-            empDetails["empFName"] +
-            " " +
-            empDetails["empSName"]
-        );
-        console.log("logged in: group " + empDetails["empGroup"]);
+        // console.log(empDetails);
+        // console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
+        // console.log(
+        //   "logged in : firstname" +
+        //     empDetails["empFName"] +
+        //     " " +
+        //     empDetails["empSName"]
+        // );
+        // console.log("logged in: group " + empDetails["empGroup"]);
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
 
@@ -217,7 +217,6 @@ if (isloadedLeaveForm != "load") {
       },
         function (data) {
           conflict=data.trim();
-          console.log(conflict)
         }
       );
       if(conflict!="0"){
@@ -233,25 +232,24 @@ if (isloadedLeaveForm != "load") {
       return;
     } else {
       $(this).html(spinner);
-
-      $.ajax({
-        url: "ajax/apply.php",
-        method: "POST",
-        data: fd,
-        contentType: false,
-        cache: false,
-        processData: false,
-
-        }).done((Response)=>{
-          $(this).text('Apply');
-          VacLeave();
-          showLeave();
-          SickLeave();
-          $("#btn-clear").click();
-          $("#btn-clear").attr("disabled", false);
-          $(this).attr("disabled", false);
-          $('#hdSelection').addClass('d-none');
-        })
+        $.ajax({
+          url: "ajax/apply.php",
+          method: "POST",
+          data: fd,
+          contentType: false,
+          cache: false,
+          processData: false,
+          success: function (data) {
+            VacLeave();
+            showLeave();
+            SickLeave();
+            $("#btn-clear").attr("disabled", false);
+            $("#btn-apply").attr("disabled", false);
+            $("#btn-apply").text('Apply');
+            $('#hdSelection').addClass('d-none');
+            $("#btn-clear").click();
+          }
+        });
     }
   });
   //Clear button
@@ -491,7 +489,6 @@ if (isloadedLeaveForm != "load") {
         dtEnd: endDate,
       },
       function (data) {
-        console.log(data);
         $("#duration").val(data);
       }
     );
