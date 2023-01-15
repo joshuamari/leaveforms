@@ -8,19 +8,23 @@ date_default_timezone_set('Asia/Manila');
 #endregion
 
 #region initialize variables
-$click=0;
+$output=array();
 #endregion
 
 #region main
-$clickQ="SELECT fldClick FROM leave_click";
+$clickQ="SELECT * FROM leave_click";
 $clickStmt=$conn->query($clickQ);
 if($clickStmt->rowCount()>0){
-    $click=$clickStmt->fetchColumn();
+    $clickArr=$clickStmt->fetchAll();
+    foreach($clickArr AS $clck){
+        $output+=["clickVal"=>$clck['fldClick']];
+        $output+=["clickLog"=>$clck['fldLog']];
+    }
 }
 #endregion
 
 #region function
 
 #endregion
-echo $click;
+echo json_encode($output);
 ?>

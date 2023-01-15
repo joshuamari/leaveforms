@@ -42,6 +42,7 @@ if ($hiredStmt->rowCount() > 0) {
         } 
     }
 }  
+require_once "clickAccumulation.php";
 // $hiredQuery = "SELECT fldEmployeeNum FROM emp_prof WHERE DATEDIFF(CURDATE(),fldDateHired)=365";
 // $hiredStmt=$connkdt->query($hiredQuery);
 // if ($hiredStmt->rowCount() > 0) {

@@ -15,7 +15,7 @@ $dt=date('Y-m-d');
 $clickQ="SELECT fldClick FROM leave_click";
 $clickStmt=$conn->query($clickQ);
 if($clickStmt->rowCount()>0){
-    $updateQ="UPDATE leave_click SET fldClick='1' WHERE fldID='1'";
+    $updateQ="UPDATE leave_click SET fldClick='1',fldLog='$dt' WHERE fldID='1'";
     $updateStmt=$conn->query($updateQ);
 }
 else{

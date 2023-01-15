@@ -1,3 +1,4 @@
+var clickDetails = [];
 $(document).ready(function () {
     $.ajax({
       url: "Includes/checkLogin.php",
@@ -21,6 +22,7 @@ $(document).ready(function () {
           $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
           getGroups();
           getData();
+          checkClick();
           
         }
       },
@@ -109,7 +111,17 @@ $(document).ready(function () {
   });
 
   $(document).on('click', '#cancelCredit', function(){
-    $('.addCredits').modal('hide');
+    $('#addCredits').modal('hide');
+  })
+  $(document).on('click', '#creditBtn', function(){
+    $.ajax({
+      url: "ajax/leaveAccumulation.php",
+      success: function () {
+        $('#cancelCredit').click();
+        checkClick();
+        getData();
+      }
+    });
   })
   
   $(document).on('search', '#searchbar', function(){
@@ -176,6 +188,17 @@ $(document).ready(function () {
       $('#group-select').html('<option value="All" selected>Select Group</option>');
       $('#group-select').append(data);
       $('#group-select').prop('selectedIndex',0);
+    });
+  }
+  function checkClick(){
+    $.ajax({
+      url: "ajax/clickAccumulationCheck.php",
+      success: function (data) {
+        clickDetails=$.parseJSON(data);
+        if(clickDetails['clickVal']==1){
+          $('#credit').attr('disabled',true);
+        }
+      }
     });
   }
   
