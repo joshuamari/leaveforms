@@ -96,20 +96,21 @@ $(document).ready(function () {
 
     $(document).on('click','.cancel-btn', function(){
       getData();
-    
     })
 
     $(document).on('click','.delete-btn', function(){ //kulang pa
       $('#rejectModal').modal('show');
     })
   
-      
   
   $(document).on('click', '#orderByEmpNum', function(){  
       $(this).toggleClass('desc');
       getData();
-      
   });
+
+  $(document).on('click', '#cancelCredit', function(){
+    $('.addCredits').modal('hide');
+  })
   
   $(document).on('search', '#searchbar', function(){
       getData();

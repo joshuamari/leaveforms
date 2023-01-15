@@ -61,21 +61,21 @@
     </div>
 
 
-    <div class="modal fade" id="acceptModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-        aria-labelledby="acceptModal" aria-hidden="true">
+    <div class="modal fade" id="addCredits" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="addCredits" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="acceptModalLabel">Accept Leave</h5>
+                    <h5 class="modal-title" id="addCreditsLabel"></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <h5>Accept leave application?</h5>
+                    <h5>Add Monthly Leave Credits?</h5>
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="accept-confirm btn btn-danger">Accept</button>
-                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="addCredits btn btn-danger">Add</button>
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal" id="cancelCredit">Cancel</button>
                 </div>
             </div>
         </div>
@@ -86,7 +86,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="rejectModalLabel">Delete Emplyee</h5>
+                    <h5 class="modal-title" id="rejectModalLabel">Delete Employee</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="cancel1"></button>
                 </div>
                 <div class="modal-body">
@@ -120,9 +120,13 @@
             </ol>
 
         </div>
+
+        <div class="mx-3 px-3 position-relative d-flex justify-content-end align-items-center">
+          <button class="btn btn-danger" data-bs-toggle='modal' data-bs-target='#addCredits' title="Add Credits">Add Monthly Leave Credit</button>
+      </div>
         
 
-        <div class="bot row py-4 mx-0 px-3 align-center justify-content-center">
+        <div class="bot row py-4 mx-0 px-3 d-flex align-items-center justify-content-center">
             <div class="left col-12   p-0 ">
                 <div class="table-wrapper-count position-relative mx-lg-3 mx-0 px-3  ">
                     <div class="left-title">
@@ -164,29 +168,12 @@
                                
                             </tbody>
                         </table>
+                        
                     </div>
+                    
                 </div>
-            </div>
-
-
-            <!-- <div class="right col-12 col-xl-3 p-0    ">
                 
-                <div class="position-relative br-wrapper mx-md-3 p-2   bg-body">
-                    <div class="right-title">
-
-                        <div class="col-sm-12 my-3 mx-2 flex justify-content-start">
-                            <h3 class="m-0 ">Who's on Leave Today</h3>
-                        </div>
-                    </div>
-                    <div class="right-content overflow-auto mb-3">
-                        <table class="table table-hover  text-center table-condensed">
-                            <tbody class="leavetoday">
-
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div> -->
+            </div>
 
         </div>
 
