@@ -23,7 +23,7 @@ $msg="
 <title>Leave Application</title>
 </head>
 <body>
-Dear $userFN-san,<br><br>Good day!<br><br>Your leave application filed on \"<b>$l_file</b>\" <br><br>has been cancelled due to:<br><br><b>$remarks</b><br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
+Dear $userFN-san,<br><br>Good day!<br><br>Your leave application filed on \"<b>$l_file</b>\" <br><br>has been <b>CANCELLED</b> due to:<br><br><b>$remarks</b><br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
 </body>
 </html>
 ";

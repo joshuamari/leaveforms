@@ -724,6 +724,13 @@ max-height: 650px;
     border: none;
     border-radius: 5px;
 }
+.reject-btn:disabled{
+    background: #950e07;
+    color: rgb(197, 197, 197);
+}
+.reject-btn:disabled:hover{
+    background: #950e07;
+}
 
 .reject-btn:hover, .rjct-btn:hover {
     background: #c1362c;
@@ -735,6 +742,13 @@ max-height: 650px;
     color: #fff;
     border: none;
     border-radius: 5px;
+}
+.accept-btn:disabled{
+    background: #1b8a09e6;
+    color: rgb(197, 197, 197);
+}
+.accept-btn:disabled:hover{
+    background: #1b8a09e6;
 }
 
 .accept-btn:hover {
