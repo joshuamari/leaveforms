@@ -10,7 +10,7 @@ foreach($deetsArr AS $deets){
     $userOL=$deets['fldOutlook'];
 }
 $to=$userOL;
-
+// $to="coquia-kdt@corp.khi.co.jp";
 //email code start
 
 $headers = "MIME-Version: 1.0" . "\r\n";

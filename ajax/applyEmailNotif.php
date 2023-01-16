@@ -83,7 +83,7 @@ function sendPending($toEmail,$toName,$fromName,$fileDate,$startDate,$reasonLeav
     <title>Leave Application</title>
     </head>
     <body>
-    Dear $toName-san,<br><br>Good day!<br><br>Your member $fromName filed a leave on $fileDate starting from $startDate due to $reasonLeave.<br><br>
+    Dear $toName-san,<br><br>Good day!<br><br>Your member $fromName filed a leave on $fileDate starting from $startDate due to:<br><br><b>$reasonLeave</b><br><br>
     Please access http://kdt-ph/forms to take action.<br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
     </body>
     </html>
