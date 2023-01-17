@@ -12,6 +12,12 @@ date_default_timezone_set('Asia/Manila');
 $empNum=$_POST['empNum'];
 $sDate=$_POST['sDate'];
 $eDate=$_POST['eDate'];
+$empRole='';
+$roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empNum'";
+$roleStmt=$connkdt->query($roleQ);
+if($roleStmt->rowCount()>0){
+    $empRole=$roleStmt->fetchColumn();
+}
 // $empNum="488";
 // $sDate="2023-01-16";
 // $eDate="2023-05-15";
@@ -21,18 +27,61 @@ $conflict=0;
 
 #region main
 while($sDay<=$eDate){
-    $conflictQ="SELECT * FROM `leave_info` WHERE l_eid='$empNum' AND (l_sdate<='$sDay' AND l_edate>='$sDay')";
+    $conflictQ="SELECT l_id FROM `leave_info` WHERE l_eid='$empNum' AND (l_sdate<='$sDay' AND l_edate>='$sDay')";
     $conflictStmt=$conn->query($conflictQ);
     if($conflictStmt->rowCount()>0){
-        $conflict="There is a conflict on your application. Please check your booked leaves";
-        break;
+        $l_id=$conflictStmt->fetchColumn();
+        if(!checkReject($l_id)){
+            $conflict="There is a conflict on your application. Please check your booked leaves";
+            break;
+        }
     }
     $sDay=date('Y-m-d',strtotime($sDay."+1 day"));
 }
 #endregion
 
 #region function
-
+function checkReject($lid){
+    GLOBAL $status;
+    GLOBAL $conn;
+    $vool = FALSE;
+    $accpt=0;
+    $deny=0;
+    $req=getRequired();
+    $accptQ="SELECT * FROM leave_accept WHERE fldLeaveID='$lid'";
+    $accptStmt=$conn->query($accptQ);
+    if($accptStmt->rowCount()>0){
+        $arr=$accptStmt->fetchAll();
+        foreach($arr AS $linfo){
+            $stat=$linfo['fldAccept'];
+            switch($stat){
+                case "0":
+                    $deny++;
+                    break;
+                case "1":
+                    $accpt++;
+                    break;
+            }
+        }
+        if($deny>=$req){
+            $vool=TRUE;
+        } 
+        if($accpt>=$req){
+            $vool=FALSE;
+        }
+    }
+    
+    return $vool;   
+}
+function getRequired(){
+    GLOBAL $empRole;
+    $mgaOne=["2","3","4"];
+    $required=2;
+    if(in_array($empRole,$mgaOne)){
+        $required=1;
+    }
+    return $required;
+}
 #endregion
 echo $conflict;
 ?>

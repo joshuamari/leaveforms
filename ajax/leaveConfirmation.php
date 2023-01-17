@@ -169,7 +169,7 @@ function checkApprove($lid,$eid){
     $checkQ="SELECT COUNT(*) FROM leave_accept WHERE fldLeaveID='$lid' AND fldAccept=1";
     $checkStmt=$conn->query($checkQ);
     $checkCount=$checkStmt->fetchColumn();
-    if($checkCount!=$req){
+    if($checkCount<$req){
         $vool=FALSE;
     }
     return $vool;
