@@ -13,7 +13,7 @@ date_default_timezone_set('Asia/Manila');
 #endregion
 
 #region main
-$insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%2023%'";
+$insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%2022%'";
     $insertStmt=$conn->query($insertQuery);
     $arr = $insertStmt->fetchAll();
     if ($insertStmt->rowCount() > 0) {
