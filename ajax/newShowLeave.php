@@ -11,7 +11,7 @@ date_default_timezone_set('Asia/Manila');
 #region initialize variables
 $datefil= '';
 $dFilter="";
-if($_POST['datefil']!=""){
+if(!empty($_POST['datefil'])){
     $datefil= $_POST['datefil'];
     $dFilter=" AND l_sdate LIKE '%$datefil%'";
 }
