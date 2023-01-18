@@ -40,7 +40,7 @@ $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%20
                     case "lc_vl":
                         $leave_remain=$vl;
                         break;
-                    case "lc_vl":
+                    case "lc_sl":
                         $leave_remain=$sl;
                         break;
                     }

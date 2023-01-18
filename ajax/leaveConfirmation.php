@@ -177,18 +177,40 @@ function checkApprove($lid,$eid){
 }
 function getRequired($empid){
     GLOBAL $connkdt;
+    #region temporary condition
     $role="0";
     $roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empid'";
     $roleStmt=$connkdt->query($roleQ);
     if($roleStmt->rowCount()>0){
         $role=$roleStmt->fetchColumn();
     }
-    $mgaOne=["2","3","4"];
+    $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
+    if(in_array($empGroup,$nonP3)){
+        $mgaOne=["1","2","3","4"];
+    }
+    else{
+        $mgaOne=["2","3","4"];
+    }
     $required=2;
     if(in_array($role,$mgaOne)){
         $required=1;
     }
     return $required;
+    #endregion
+    #region revert original
+    // $role="0";
+    // $roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empid'";
+    // $roleStmt=$connkdt->query($roleQ);
+    // if($roleStmt->rowCount()>0){
+    //     $role=$roleStmt->fetchColumn();
+    // }
+    // $mgaOne=["2","3","4"];
+    // $required=2;
+    // if(in_array($role,$mgaOne)){
+    //     $required=1;
+    // }
+    // return $required;
+    #endregion
 }
 #endregion
 ?>

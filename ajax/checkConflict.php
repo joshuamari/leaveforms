@@ -75,12 +75,33 @@ function checkReject($lid){
 }
 function getRequired(){
     GLOBAL $empRole;
-    $mgaOne=["2","3","4"];
+    GLOBAL $empNum;
+    GLOBAL $connkdt;
+    #region temporary condition
+    $grpQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$empNum'";
+    $grpStmt=$connkdt->query($grpQ);
+    $grp=$grpStmt->fetchColumn();
+    $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
+    if(in_array($grp,$nonP3)){
+        $mgaOne=["1","2","3","4"];
+    }
+    else{
+        $mgaOne=["2","3","4"];
+    }
     $required=2;
     if(in_array($empRole,$mgaOne)){
         $required=1;
     }
     return $required;
+    #endregion
+    #region revert original
+    // $mgaOne=["2","3","4"];
+    // $required=2;
+    // if(in_array($empRole,$mgaOne)){
+    //     $required=1;
+    // }
+    // return $required;
+    #endregion
 }
 #endregion
 echo $conflict;

@@ -391,11 +391,28 @@ function checkStatus($lid){
 }
 function getRequired(){
     GLOBAL $empRole;
-    $mgaOne=["2","3","4"];
+    GLOBAL $empGroup
+    #region temporary condition
+    $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
+    if(in_array($empGroup,$nonP3)){
+        $mgaOne=["1","2","3","4"];
+    }
+    else{
+        $mgaOne=["2","3","4"];
+    }
     $required=2;
     if(in_array($empRole,$mgaOne)){
         $required=1;
     }
+    #endregion
+    #region revert original
+    // $mgaOne=["2","3","4"];
+    // $required=2;
+    // if(in_array($empRole,$mgaOne)){
+    //     $required=1;
+    // }
+    // return $required;
+    #endregion
     return $required;
 }
 #endregion

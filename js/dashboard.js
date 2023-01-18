@@ -60,7 +60,6 @@ if (isloaded != "load") {
         sid: id,
       },
       function (data) {
-        console.log(data)
         $(".modal-body-view").html(data);
         getData();
         leaveToday();

@@ -78,7 +78,7 @@ $entryCount=0;
             $sameRoleList="('$kdtPresident')";
             if($eNum!=$kdtPresident){
                 $roleStatement="";
-                checkTier();
+                checkTier($group);
                 $sameRoleList="(";
                 $sameRoleQ="SELECT * FROM formspic WHERE fldGroups LIKE '%$group%' $roleStatement";
                 $sameRoleStmt=$connkdt->query($sameRoleQ);
@@ -146,18 +146,39 @@ function checkSamePIC($sid,$srl,$tp){
             }
         }
 }
-function checkTier(){
+function checkTier($grp){
     GLOBAL $connkdt;
     GLOBAL $eNum;
     GLOBAL $empRole;
     GLOBAL $roleStatement;
     GLOBAL $kdtPresident;
-    $roleStatement= " AND fldRole IN ('1','2')";
-    if($eNum!=$kdtPresident){
-        if($empRole>2){
-            $roleStatement= " AND fldRole IN ('3','4')";
+    #region revert original
+    // $roleStatement= " AND fldRole IN ('1','2')";
+    //     if($eNum!=$kdtPresident){
+    //         if($empRole>2){
+    //             $roleStatement= " AND fldRole IN ('3','4')";
+    //         }
+    //     }
+    #endregion
+    #region temporary condition
+    $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
+    if(in_array($grp,$nonP3)){
+        $roleStatement= " AND fldRole='1'";
+        if($eNum!=$kdtPresident){
+            if($empRole>1){
+                $roleStatement= " AND fldRole IN ('2','3','4')";
+            }
+        }        
+    }
+    else{
+        $roleStatement= " AND fldRole IN ('1','2')";
+        if($eNum!=$kdtPresident){
+            if($empRole>2){
+                $roleStatement= " AND fldRole IN ('3','4')";
+            }
         }
     }
+    #endregion
 }
 #endregion
 
