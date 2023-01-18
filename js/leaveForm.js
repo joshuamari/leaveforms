@@ -456,6 +456,10 @@ if (isloadedLeaveForm != "load") {
       }
     );
   });
+  // $(document).on("change","#filterDate1", function(){
+  //   showLeave();
+  // });
+
   $(document).on("click", "#fileUpload", function () {
     $("#pe").text("");
     $("#fileUpload").removeClass(".border border-danger");
@@ -561,8 +565,9 @@ function dateValidation(iVal) {
 }
 function showLeave() {
   var eid = $("#eid").val();
-  var selectLeave = $("#leave_select").val(); //////////////////pakipasok sa php for sorting
+  var selectLeave = $("#leave_select").val();
   var empGroup = empDetails["empGroup"];
+  // var datefil = $("#fiterDate1").val();
   if ($("#orderByDate").hasClass("desc")) {
     sort = 0;
   } else {
