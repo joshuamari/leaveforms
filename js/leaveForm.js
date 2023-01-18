@@ -456,9 +456,9 @@ if (isloadedLeaveForm != "load") {
       }
     );
   });
-  // $(document).on("change","#filterDate1", function(){
-  //   showLeave();
-  // });
+  $(document).on("change","#filterDate1", function(){
+    showLeave();
+  });
 
   $(document).on("click", "#fileUpload", function () {
     $("#pe").text("");
@@ -567,7 +567,7 @@ function showLeave() {
   var eid = $("#eid").val();
   var selectLeave = $("#leave_select").val();
   var empGroup = empDetails["empGroup"];
-  // var datefil = $("#fiterDate1").val();
+  var datefil = $("#filterDate1").val();
   if ($("#orderByDate").hasClass("desc")) {
     sort = 0;
   } else {
@@ -600,6 +600,7 @@ function showLeave() {
       empRole:empDetails['empRole'],
       empGroup: empGroup,
       leave: selectLeave,
+      datefil:datefil
     },
     function (data) {
       $("tbody").html(data);

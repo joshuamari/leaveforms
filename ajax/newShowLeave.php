@@ -9,6 +9,12 @@ date_default_timezone_set('Asia/Manila');
 #endregion
 
 #region initialize variables
+$datefil= '';
+$dFilter="";
+if($_POST['datefil']!=""){
+    $datefil= $_POST['datefil'];
+    $dFilter=" AND l_sdate LIKE '%$datefil%'";
+}
 $sort= '';
 if (isset($_REQUEST['sort'])) {
     $sort = $_REQUEST['sort'];
@@ -41,7 +47,7 @@ if($sort == 1){
 #endregion
 
 #region main
-$insertQuery = "SELECT * FROM leave_info WHERE l_eid=:eid $leaveStmt ORDER BY l_file $sortdate";
+$insertQuery = "SELECT * FROM leave_info WHERE l_eid=:eid $leaveStmt $dFilter ORDER BY l_file $sortdate";
 $insertStmt=$conn->prepare($insertQuery);
 $insertStmt->execute([':eid'=>$eid]);
 
@@ -161,7 +167,7 @@ function checkStatus($lid){
 }
 function getRequired(){
     GLOBAL $empRole;
-    GLOBAL $empGroup
+    GLOBAL $empGroup;
     #region temporary condition
     $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
     if(in_array($empGroup,$nonP3)){

@@ -391,7 +391,7 @@ function checkStatus($lid){
 }
 function getRequired(){
     GLOBAL $empRole;
-    GLOBAL $empGroup
+    GLOBAL $empGroup;
     #region temporary condition
     $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
     if(in_array($empGroup,$nonP3)){
