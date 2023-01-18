@@ -32,18 +32,18 @@ if(count($arrApprover)>0){
         // $empStmt=$connkdt->query($employeeNameQ);
         // $empArr=$empStmt->fetchAll();
         $appNum=$app['fldEmployeeNum'];
-        $deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum='$appNum'";
+        $deetsQ="SELECT ep.fldSurname,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum='$appNum'";
             $deetsStmt=$connkdt->query($deetsQ);
             $deetsArr=$deetsStmt->fetchAll();
             foreach($deetsArr AS $deets){
-                // $userFN=$deets['fldFirstName'];
+                // $userSN=$deets['fldSurname'];
                 // $userOL=$deets['fldOutlook'];
                 // $userFN="Collene Keith";
                 // $userOL="medrano_c-kdt@corp.khi.co.jp";
-                $userFN="Joshua Mari";
+                $userSN="Joshua Mari";
                 $userOL="coquia-kdt@corp.khi.co.jp";
             }
-        sendPending($userOL,$userFN,$member,$todate,$sDate,$reason);
+        sendPending($userOL,$userSN,$member,$todate,$sDate,$reason);
         // foreach($memArr AS $mem){
         //     $useFN=$mem['fldFirstname'];
         //     $deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum=$approvers";
@@ -59,14 +59,14 @@ if(count($arrApprover)>0){
     }
 }
 else{
-    $deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum='$kdtPresident' ORDER BY ep.fldID DESC";
+    $deetsQ="SELECT ep.fldSurname,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum='$kdtPresident' ORDER BY ep.fldID DESC";
             $deetsStmt=$connkdt->query($deetsQ);
             $deetsArr=$deetsStmt->fetchAll();
             foreach($deetsArr AS $deets){
-                $userFN=$deets['fldFirstName'];
+                $userSN=$deets['fldSurname'];
                 $userOL=$deets['fldOutlook'];
             }
-    sendPending($userOL,$userFN,$member,$todate,$sDate,$reason);
+    sendPending($userOL,$userSN,$member,$todate,$sDate,$reason);
 }
 
 

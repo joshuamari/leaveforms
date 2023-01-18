@@ -2,15 +2,15 @@
 require_once '../Includes/dbconnectkdtph.php';
 date_default_timezone_set("Asia/Manila");
 
-$deetsQ="SELECT ep.fldFirstName,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum=$l_eid";
+$deetsQ="SELECT ep.fldSurname,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum=$l_eid";
 $deetsStmt=$connkdt->query($deetsQ);
 $deetsArr=$deetsStmt->fetchAll();
 foreach($deetsArr AS $deets){
-    $userFN=$deets['fldFirstName'];
+    $userSN=$deets['fldSurname'];
     $userOL=$deets['fldOutlook'];
 }
-$to=$userOL;
-// $to="coquia-kdt@corp.khi.co.jp";
+// $to=$userOL;
+$to="coquia-kdt@corp.khi.co.jp";
 //email code start
 
 $headers = "MIME-Version: 1.0" . "\r\n";
@@ -23,7 +23,7 @@ $msg="
 <title>Leave Application</title>
 </head>
 <body>
-Dear $userFN-san,<br><br>Good day!<br><br>Your leave application filed on \"<b>$l_file</b>\" <br><br>has been <b>CANCELLED</b> due to:<br><br><b>$remarks</b><br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
+Dear $userSN-san,<br><br>Good day!<br><br>Your leave application filed on \"<b>$l_file</b>\" <br><br>has been <b>CANCELLED</b> due to:<br><br><b>$remarks</b><br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
 </body>
 </html>
 ";

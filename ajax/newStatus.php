@@ -40,9 +40,9 @@ if($stat=="0"){
         $l_file=$linfo['l_file'];
         $remarks=$rejectReason;
     }
-    $picQ="SELECT fldFirstname FROM emp_prof WHERE fldEmployeeNum='$empId'";
+    $picQ="SELECT fldSurname FROM emp_prof WHERE fldEmployeeNum='$empId'";
     $picStmt=$connkdt->query($picQ);
-    $picFN=$picStmt->fetchColumn();
+    $picSN=$picStmt->fetchColumn();
     include "denyNotif.php";
 }
 #endregion
