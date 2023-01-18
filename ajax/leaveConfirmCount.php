@@ -56,21 +56,11 @@ function checkApprove($lid,$eid){
 
 }
 function getRequired($empid){
-    GLOBAL $conn;
-    $req=getRequired($eid);
-    $vool=TRUE;
-    $checkQ="SELECT COUNT(*) FROM leave_accept WHERE fldLeaveID='$lid' AND fldAccept=1";
-    $checkStmt=$conn->query($checkQ);
-    $checkCount=$checkStmt->fetchColumn();
-    if($checkCount<$req){
-        $vool=FALSE;
-    }
-    return $vool;
-
-}
-function getRequired($empid){
     GLOBAL $connkdt;
     #region temporary condition
+    $grpQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$empid'";
+    $grpStmt=$connkdt->query($grpQ);
+    $grp=$grpStmt->fetchColumn();
     $role="0";
     $roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empid'";
     $roleStmt=$connkdt->query($roleQ);
@@ -78,7 +68,7 @@ function getRequired($empid){
         $role=$roleStmt->fetchColumn();
     }
     $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
-    if(in_array($empGroup,$nonP3)){
+    if(in_array($grp,$nonP3)){
         $mgaOne=["1","2","3","4"];
     }
     else{
