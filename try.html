@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>KDT Leave Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/w3-kawasaki.css" />
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css" />
+    <link rel="stylesheet" href="css/neoBootstrap.css" />
+
+    <link rel="stylesheet" href="css/leaveForm.css" />
+    <link rel="stylesheet" href="css/boxicons.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.inview.min.js"></script>
+    <script src="js/neoBootstrap.js"></script>
+    <script src="js/popper.js"></script>
+    <!--#region BUSTER CALL  -->
+    <script>
+      // $.ajax({
+      //   url: "ajax/getVersion.php",
+      //   success: function (result) {
+      //     var script = document.createElement("script");
+      //     script.src = "js/leaveForm.js?version=" + result;
+      //     $("head").append(script);
+      //     console.log("version: " + result);
+      //   },
+      // });
+      var busterCall = ["js/main.js","css/index.css","css/bootstrap.min.css"];
+        $.post("ajax/getVersion.php", {
+            busterCall : busterCall,
+            titleName: "KDT Leave Form"
+        },
+            function (data) {
+            $('head').html(data);
+            }
+        );
+    </script>
+    <!--#endregion -->
+  </head>
+
+  <body>
+    <!--modaaaaaaaaaal start-->
+    <div
+      class="modal fade"
+      id="statusModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="statusModalLabel">Leave Status</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div
+            class="modal-body position-relative p-0 d-flex align-items-center justify-content-center"
+          >
+            <div
+              class="px-4 py-3 position-relative"
+              style="display: grid; gap: 20px"
+              id="lfModalStatus"
+            >
+              
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div class="d-flex flex-row me-auto" style="vertical-align: middle;">
+              <i class='bx bxs-info-circle text-secondary' style="font-size: 21px;"></i>
+              <small class="m-0 text-secondary">Hover rejected to see reason</small>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="closeview"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--modaaaaaaaaaal end-->
+
+    <div class="home-content-leaveform pb-5 position-relative">
+      <div class="breadcrumbar text-start p-2">
+        <h5 class="page-title pt-3">Leave Form</h5>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a
+              href="index.html"
+              style="
+                color: #009688;
+                font-weight: 500;
+                text-decoration: none;
+                cursor: pointer;
+              "
+              >Home</a
+            >
+          </li>
+          <li class="breadcrumb-item active">Leave</li>
+          <li class="breadcrumb-item active" aria-current="page">Form</li>
+        </ol>
+      </div>
+
+      <div class="row position-relative mx-3 h-100">
+        <div
+          class="left position-relative col-xl-7 col-md-12 col-sm-12 col-lg-12 p-0 aligns-items-center justify-content-center" style="width: 100%;"
+        >
+          
+
+            <br />
+
+            <div class="bottom-left col-12 p-3 mb-3 try shadow" style="width: 100%;">
+              <div class="mx-2 mt-3 mb-1 row">
+                <div class="col-12 col-lg-8">
+                  <h3 class="m-0 ">My Booked Leaves</h3>
+                  <div
+                    class="d-flex flex-row me-auto position-relative mt-1  overflow-hidden"
+                    style="vertical-align: bottom;">
+                      <i class="bx bxs-info-circle text-secondary"style="font-size: 21px"></i>
+                      <small class="m-0 text-secondary">Click each status to see more information</small>
+                  </div>
+                </div>
+                
+                <div class="col-12 col-lg-4">
+                  <div class="datefilter1 d-flex rounded  my-3">
+                    <label
+                      class="position-relative d-flex align-items-center m-0"
+                      style="white-space: nowrap"
+                    >
+                      <p class="m-0 p-1">Start Date</p>
+                    </label>
+                    <input
+                      type="month"
+                      class="form-control"
+                      id="filterDate1"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+              
+
+              <div class="bot-left col-12 my-3" style="width: 100%;">
+                <!-- <table class="table table-hover text-center table-condensed">
+                  <thead class="header sticky-top">
+                    <th rowspan="2" class="border">Month</th>
+                    <th rowspan="2" class="border">Date filed</th>
+                    <th rowspan="2" class="border">Date of Leave</th>
+                    <th class="border px-0 pt-2 pb-0">Vacation Leave
+                        <table style="width: 100%;">
+                            <tr>
+                                <th class="border  py-2 " width="75px">Credit</th>
+                                <th class="border  py-2 " width="75px">Used</th>
+                                <th class="border  py-2 " width="75px">Balance</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th class="border px-0 pt-2 pb-0">Sick Leave
+                        <table style="width: 100%;">
+                          <tr >
+                            <th class="border py-2 " width="75px">Credit</th>
+                            <th class="border py-2 " width="75px">Used</th>
+                            <th class="border py-2 " width="75px">Balance</th>
+                        </tr>
+                        </table>
+                    </th>
+                    <th class="border px-0 pt-2 pb-0">Others
+                      <table style="width: 100%;">
+                        <tr>
+                            <th class="border py-2 " width="75px">EL</th>
+                            <th class="border py-2 " width="75px">ML/PL</th>
+                            <th class="border py-2 " width="75px">TL</th>
+                        </tr>
+                    </table>
+                    </th>
+                    <th rowspan="2" class="border">Reason</th>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="border" >January</td>
+                      <td class="border">2023-01-06</td>
+                      <td class="border">2023-01-05</td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   p-2" width="75px">1.25</th>
+                              <td class="border   p-2" width="75px">0</th>
+                              <td class="border   p-2" width="75px">10</th>
+                          </tr>
+                      </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr >
+                              <td class="border   py-2 " width="75px">Credit</th>
+                              <td class="border   py-2 " width="75px">Used</th>
+                              <td class="border   py-2 " width="75px">Balance</th>
+                          </tr>
+                      </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                          </tr>
+                      </table>
+                      </td>
+                      <td class="border">LBM</td>
+                      
+                    </tr>
+
+                    
+
+                    <tr>
+                      <td class="border">February</td>
+                      <td class="border"></td>
+                      <td class="border"></td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   p-2" width="75px">1.25</th>
+                              <td class="border   p-2" width="75px">0</th>
+                              <td class="border   p-2" width="75px">10</th>
+                          </tr>
+                      </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr >
+                              <td class="border   py-2 " width="75px">Credit</th>
+                              <td class="border   py-2 " width="75px">Used</th>
+                              <td class="border   py-2 " width="75px">Balance</th>
+                          </tr>
+                      </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                          </tr>
+                        </table>
+                      </td>
+                      <td class="border"></td>
+                      
+                    </tr>
+                    <tr id="dulona">
+                      <td colspan="3" class="border">Year End total</td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border bg-kdtteal  py-2 " width="75px">11.25</th>
+                          </tr>
+                        </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border bg-kdtteal  py-2 " width="75px">0</th>
+                          </tr>
+                        </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table> -->
+
+                <table class="table table-hover text-center table-condensed">
+                  <thead class="header sticky-top">
+                    <th rowspan="2" class="border">Month</th>
+                    <th class="border px-0 pt-2 pb-0">Vacation Leave
+                        <table style="width: 100%;">
+                            <tr>
+                                <th class="border  py-2 " width="75px">Used</th>
+                                <th class="border  py-2 " width="75px">Balance</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th class="border px-0 pt-2 pb-0">Sick Leave
+                        <table style="width: 100%;">
+                          <tr >
+                            <th class="border py-2 " width="75px">Used</th>
+                            <th class="border py-2 " width="75px">Balance</th>
+                        </tr>
+                        </table>
+                    </th>
+                    <th class="border px-0 pt-2 pb-0">Others
+                      <table style="width: 100%;">
+                        <tr>
+                            <th class="border py-2 " width="75px">EL</th>
+                            <th class="border py-2 " width="75px">ML/PL</th>
+                            <th class="border py-2 " width="75px">TL</th>
+                        </tr>
+                    </table>
+                    </th>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="border" >January</td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   p-2" width="75px">0</th>
+                              <td class="border   p-2" width="75px">10</th>
+                          </tr>
+                      </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr >
+                              <td class="border   py-2 " width="75px">Used</th>
+                              <td class="border   py-2 " width="75px">Balance</th>
+                          </tr>
+                      </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                          </tr>
+                      </table>
+                      </td>
+                      
+                    </tr>
+
+                    
+
+                    
+                    <tr id="dulona">
+                      <td class="border">Year End total</td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border bg-kdtteal  py-2 " width="75px">11.25</th>
+                          </tr>
+                        </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border bg-kdtteal  py-2 " width="75px">0</th>
+                          </tr>
+                        </table>
+                      </td>
+                      <td class="border p-0">
+                        <table style="width: 100%;">
+                          <tr>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                              <td class="border   py-2 " width="75px">0</th>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </body>
+</html>
+
