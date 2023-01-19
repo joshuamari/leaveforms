@@ -13,7 +13,7 @@ date_default_timezone_set('Asia/Manila');
 #endregion
 
 #region main
-$insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%2022%'";
+$insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%2023%'";
     $insertStmt=$conn->query($insertQuery);
     $arr = $insertStmt->fetchAll();
     if ($insertStmt->rowCount() > 0) {
@@ -22,9 +22,9 @@ $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%20
                 $leid = $entries['l_eid'];
                 $l_type = $entries['l_type'];
                 $l_duration = $entries['l_duration'];
-                if(!checkApprove($l_id,$leid)){
-                    continue;
-                }
+                // if(!checkApprove($l_id,$leid)){
+                //     continue;
+                // }
                 $clmn="";
                 switch($l_type){
                     case "vleave":
@@ -67,34 +67,34 @@ $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%20
 #endregion
 
 #region function
-function checkApprove($lid,$eid){
-    GLOBAL $conn;
-    $req=getRequired($eid);
-    $vool=TRUE;
-    $checkQ="SELECT COUNT(*) FROM leave_accept WHERE fldLeaveID='$lid' AND fldAccept=1";
-    $checkStmt=$conn->query($checkQ);
-    $checkCount=$checkStmt->fetchColumn();
-    if($checkCount<$req){
-        $vool=FALSE;
-    }
-    return $vool;
+// function checkApprove($lid,$eid){
+//     GLOBAL $conn;
+//     $req=getRequired($eid);
+//     $vool=TRUE;
+//     $checkQ="SELECT COUNT(*) FROM leave_accept WHERE fldLeaveID='$lid' AND fldAccept=1";
+//     $checkStmt=$conn->query($checkQ);
+//     $checkCount=$checkStmt->fetchColumn();
+//     if($checkCount<$req){
+//         $vool=FALSE;
+//     }
+//     return $vool;
 
-}
-function getRequired($empid){
-    GLOBAL $connkdt;
-    $role="0";
-    $roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empid'";
-    $roleStmt=$connkdt->query($roleQ);
-    if($roleStmt->rowCount()>0){
-        $role=$roleStmt->fetchColumn();
-    }
-    $mgaOne=["2","3","4"];
-    $required=2;
-    if(in_array($role,$mgaOne)){
-        $required=1;
-    }
-    return $required;
-}
+// }
+// function getRequired($empid){
+//     GLOBAL $connkdt;
+//     $role="0";
+//     $roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empid'";
+//     $roleStmt=$connkdt->query($roleQ);
+//     if($roleStmt->rowCount()>0){
+//         $role=$roleStmt->fetchColumn();
+//     }
+//     $mgaOne=["2","3","4"];
+//     $required=2;
+//     if(in_array($role,$mgaOne)){
+//         $required=1;
+//     }
+//     return $required;
+// }
 function getLeave($typ,$eid){
     GLOBAL $conn;
     $leave_remain=0;
