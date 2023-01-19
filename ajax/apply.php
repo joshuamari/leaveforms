@@ -20,6 +20,7 @@
         
         $fRawPath = $_FILES['fPath']['name'];
     }
+    $upPath="$sDate/$fRawPath";
 
     $todate =  date('Y-m-d');
     $adGroup = 'null';
@@ -59,9 +60,9 @@
     if($insert){
         $resultDoc = $insertStmt->execute([':ename'=>$selectedEmp,':eid'=>$eid, ':todate'=>$todate,
          ':selLeave'=>$selLeave, ':selDay'=>$selDay, ':duration'=>$duration,
-         ':sDate'=>$sDate, ':eDate'=>$eDate, ':reason'=>$reason, ':filepath'=>$fRawPath, ':selSvId'=>$selSvId ]);
+         ':sDate'=>$sDate, ':eDate'=>$eDate, ':reason'=>$reason, ':filepath'=>$upPath, ':selSvId'=>$selSvId ]);
          
-        require "applyEmailNotif.php";
+        // require "applyEmailNotif.php";
     }
     #endregion
 ?>
