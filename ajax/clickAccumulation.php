@@ -27,5 +27,5 @@ else{
 #region function
 
 #endregion
-echo $click;
+// echo $click;
 ?>
