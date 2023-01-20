@@ -122,6 +122,9 @@ if ($insertStmt->rowCount() > 0) {
         // <td>".$status."</td><td>".$l_remarks."</td>
         // </tr>";
         // }
+        if(strpos($status,'Rejected')!==FALSE){
+            $l_remarks="Rejected by leaders";
+        }
         $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
         <td>".$status."</td><td>".$l_remarks."</td>
         </tr>";

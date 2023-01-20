@@ -44,7 +44,6 @@ if(count($memArr)>0){
             $inpId=$mem['l_id'];
             
             $status = "";
-            checkStatus($inpId);
 
 
 
@@ -53,6 +52,7 @@ if(count($memArr)>0){
         $grpStmt = $connkdt->prepare($grpQ);
         $grpStmt->execute([':empNum' => $empNum]);
         $empGroup=$grpStmt->fetchColumn();//get group nung nagleave
+        checkStatus($inpId);
             
         $P1Arr=array();
         $P2Arr=array();
