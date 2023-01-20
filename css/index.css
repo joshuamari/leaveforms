@@ -724,7 +724,7 @@ max-height: 650px;
     border: none;
     border-radius: 5px;
 }
-.reject-btn:disabled{
+.reject-btn:disabled, .rjct-btn:disabled{
     background: #950e07;
     color: rgb(197, 197, 197);
 }
