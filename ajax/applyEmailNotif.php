@@ -36,11 +36,11 @@ if(count($arrApprover)>0){
             $deetsStmt=$connkdt->query($deetsQ);
             $deetsArr=$deetsStmt->fetchAll();
             foreach($deetsArr AS $deets){
-                // $userSN=$deets['fldSurname'];
+                $userSN=$deets['fldSurname'];
                 // $userOL=$deets['fldOutlook'];
                 // $userFN="Collene Keith";
                 // $userOL="medrano_c-kdt@corp.khi.co.jp";
-                $userSN="Joshua Mari";
+                // $userSN="Joshua Mari";
                 $userOL="coquia-kdt@corp.khi.co.jp";
             }
         sendPending($userOL,$userSN,$member,$todate,$sDate,$reason);

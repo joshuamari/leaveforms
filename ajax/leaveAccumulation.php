@@ -5,7 +5,7 @@
 
     $currentDate = strtotime(Date("Y-m-01"));
 
-$hiredQuery = "SELECT fldEmployeeNum,fldDateHired FROM emp_prof WHERE fldActive=1 AND fldNick<>''";
+$hiredQuery = "SELECT fldEmployeeNum,fldDateHired FROM emp_prof WHERE fldActive=1 AND fldNick<>'' AND fldEmployeeNum NOT IN ('2001','2002')";
 $hiredStmt=$connkdt->query($hiredQuery);
 if ($hiredStmt->rowCount() > 0) {
     while ($rowShow = $hiredStmt->fetch()) {
@@ -43,89 +43,88 @@ if ($hiredStmt->rowCount() > 0) {
     }
 }  
 require_once "clickAccumulation.php";
-// $hiredQuery = "SELECT fldEmployeeNum FROM emp_prof WHERE DATEDIFF(CURDATE(),fldDateHired)=365";
-// $hiredStmt=$connkdt->query($hiredQuery);
-// if ($hiredStmt->rowCount() > 0) {
+?>
+<!-- $hiredQuery = "SELECT fldEmployeeNum FROM emp_prof WHERE DATEDIFF(CURDATE(),fldDateHired)=365";
+$hiredStmt=$connkdt->query($hiredQuery);
+if ($hiredStmt->rowCount() > 0) {
 
-//     while ($rowShow = $hiredStmt->fetch()) {
+    while ($rowShow = $hiredStmt->fetch()) {
         
-//         $eNum = $rowShow['fldEmployeeNum'];
+        $eNum = $rowShow['fldEmployeeNum'];
 
-//         $getQuery="SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
-//         $getStmt=$conn->query($getQuery);
-//         if ($getStmt->rowCount() > 0) {
-//             while ($rowShow = $getStmt->fetch()) {
-//                 $vlcount = $rowShow['lc_vl'];
-//                 $slcount = $rowShow['lc_sl'];
+        $getQuery="SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
+        $getStmt=$conn->query($getQuery);
+        if ($getStmt->rowCount() > 0) {
+            while ($rowShow = $getStmt->fetch()) {
+                $vlcount = $rowShow['lc_vl'];
+                $slcount = $rowShow['lc_sl'];
 
-//                 $vlcount+=3.75;
-//                 $slcount+=3.75;
-//                 $insertQuery="UPDATE leave_confirmation SET lc_vl =$vlcount, lc_sl=$slcount WHERE lc_eid = $eNum";
-//                 $insertStmt=$conn->query($insertQuery);
-//             }
-//         } 
-//     }
-// }
-// $hiredQuery = "SELECT fldEmployeeNum FROM emp_prof WHERE DATEDIFF(CURDATE(),fldDateHired)>273.75 AND DATEDIFF(CURDATE(),fldDateHired)<=1095";
-// $hiredStmt=$connkdt->query($hiredQuery);
-// if ($hiredStmt->rowCount() > 0) {
+                $vlcount+=3.75;
+                $slcount+=3.75;
+                $insertQuery="UPDATE leave_confirmation SET lc_vl =$vlcount, lc_sl=$slcount WHERE lc_eid = $eNum";
+                $insertStmt=$conn->query($insertQuery);
+            }
+        } 
+    }
+}
+$hiredQuery = "SELECT fldEmployeeNum FROM emp_prof WHERE DATEDIFF(CURDATE(),fldDateHired)>273.75 AND DATEDIFF(CURDATE(),fldDateHired)<=1095";
+$hiredStmt=$connkdt->query($hiredQuery);
+if ($hiredStmt->rowCount() > 0) {
 
-//     while ($rowShow = $hiredStmt->fetch()) {
+    while ($rowShow = $hiredStmt->fetch()) {
         
-//         $eNum = $rowShow['fldEmployeeNum'];
+        $eNum = $rowShow['fldEmployeeNum'];
 
-//         $getQuery="SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
-//         $getStmt=$conn->query($getQuery);
-//         if ($getStmt->rowCount() > 0) {
-//             while ($rowShow = $getStmt->fetch()) {
-//                 $vlcount = $rowShow['lc_vl'];
-//                 $slcount = $rowShow['lc_sl'];
+        $getQuery="SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
+        $getStmt=$conn->query($getQuery);
+        if ($getStmt->rowCount() > 0) {
+            while ($rowShow = $getStmt->fetch()) {
+                $vlcount = $rowShow['lc_vl'];
+                $slcount = $rowShow['lc_sl'];
 
-//                 $vlcount+=1.25;
-//                 $slcount+=1.25;
-//                 $insertQuery="UPDATE leave_confirmation SET lc_vl =$vlcount, lc_sl=$slcount WHERE lc_eid = $eNum";
-//                 $insertStmt=$conn->query($insertQuery);
-//             }
-//         } 
-//     }
-// }
+                $vlcount+=1.25;
+                $slcount+=1.25;
+                $insertQuery="UPDATE leave_confirmation SET lc_vl =$vlcount, lc_sl=$slcount WHERE lc_eid = $eNum";
+                $insertStmt=$conn->query($insertQuery);
+            }
+        } 
+    }
+}
 
-// $hiredQuery = "SELECT fldEmployeeNum FROM emp_prof WHERE DATEDIFF(CURDATE(),fldDateHired)>1095";
-// $hiredStmt=$connkdt->query($hiredQuery);
-// if ($hiredStmt->rowCount() > 0) {
+$hiredQuery = "SELECT fldEmployeeNum FROM emp_prof WHERE DATEDIFF(CURDATE(),fldDateHired)>1095";
+$hiredStmt=$connkdt->query($hiredQuery);
+if ($hiredStmt->rowCount() > 0) {
 
-//     while ($rowShow = $hiredStmt->fetch()) {
+    while ($rowShow = $hiredStmt->fetch()) {
         
-//         $eNum = $rowShow['fldEmployeeNum'];
+        $eNum = $rowShow['fldEmployeeNum'];
 
-//         $getQuery="SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
-//         $getStmt=$conn->query($getQuery);
-//         if ($getStmt->rowCount() > 0) {
-//             while ($rowShow = $getStmt->fetch()) {
-//                 $vlcount = $rowShow['lc_vl'];
-//                 $slcount = $rowShow['lc_sl'];
+        $getQuery="SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
+        $getStmt=$conn->query($getQuery);
+        if ($getStmt->rowCount() > 0) {
+            while ($rowShow = $getStmt->fetch()) {
+                $vlcount = $rowShow['lc_vl'];
+                $slcount = $rowShow['lc_sl'];
 
-//                 $vlcount+=1.25;
-//                 $slcount+=1.5;
-//                 $insertQuery="UPDATE leave_confirmation SET lc_vl =$vlcount, lc_sl=$slcount WHERE lc_eid = $eNum";
-//                 $insertStmt=$conn->query($insertQuery);
-//             }
-//         } 
-//     }
-// }
+                $vlcount+=1.25;
+                $slcount+=1.5;
+                $insertQuery="UPDATE leave_confirmation SET lc_vl =$vlcount, lc_sl=$slcount WHERE lc_eid = $eNum";
+                $insertStmt=$conn->query($insertQuery);
+            }
+        } 
+    }
+}
         
-//         $tryQuery="SELECT * FROM leave_confirmation WHERE lc_eid=487";
-//         $tryStmt=$conn->query($tryQuery);
-//         if ($tryStmt->rowCount() > 0) {
-//             while ($rowShow = $tryStmt->fetch()) {
-//                 $vlcount = $rowShow['lc_vl'];
-//                 $slcount = $rowShow['lc_sl'];
+        $tryQuery="SELECT * FROM leave_confirmation WHERE lc_eid=487";
+        $tryStmt=$conn->query($tryQuery);
+        if ($tryStmt->rowCount() > 0) {
+            while ($rowShow = $tryStmt->fetch()) {
+                $vlcount = $rowShow['lc_vl'];
+                $slcount = $rowShow['lc_sl'];
 
-//                 $output .= "<div>".$vlcount." ".$slcount."</div>";
-//             }
-//         }
+                $output .= "<div>".$vlcount." ".$slcount."</div>";
+            }
+        }
     
 
-// echo $output;
-
-?>
+echo $output; -->
