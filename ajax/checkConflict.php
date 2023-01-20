@@ -82,7 +82,8 @@ function getRequired(){
     $grpStmt=$connkdt->query($grpQ);
     $grp=$grpStmt->fetchColumn();
     $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
-    if(in_array($grp,$nonP3)){
+    $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
+    if(in_array($grp,$nonP3) || in_array($grp,$nonP2)){
         $mgaOne=["1","2","3","4"];
     }
     else{

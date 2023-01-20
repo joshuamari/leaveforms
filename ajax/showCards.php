@@ -394,7 +394,8 @@ function getRequired(){
     GLOBAL $empGroup;
     #region temporary condition
     $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
-    if(in_array($empGroup,$nonP3)){
+    $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
+    if(in_array($empGroup,$nonP3) || in_array($empGroup,$nonP2)){
         $mgaOne=["1","2","3","4"];
     }
     else{

@@ -258,7 +258,8 @@ function checkTier($grp){
     #endregion
     #region temporary condition
     $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
-    if(in_array($grp,$nonP3)){
+    $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
+    if(in_array($grp,$nonP3) || in_array($grp,$nonP2)){
         $roleStatement= " AND fldRole='1'";
         if($eNum!=$kdtPresident){
             if($empRole>1){
