@@ -16,9 +16,10 @@ $rejectReason = $_REQUEST['rejectReason'];
 if($stat=="1"){
     $rejectReason==NULL;
 }
-$insertQ="INSERT INTO leave_accept(fldLeaveID,fldEmployeeNum,fldAccept,fldRemarks) VALUES(:l_id,:l_empNum,:l_accept,:l_remarks)";
+$tStamp=date("Y-m-d H:i:s");
+$insertQ="INSERT INTO leave_accept(fldLeaveID,fldEmployeeNum,fldAccept,fldRemarks) VALUES(:l_id,:l_empNum,:l_accept,:l_remarks,:tStamp)";
 $insertStmt=$conn->prepare($insertQ);
-$modifyQ="UPDATE leave_accept SET fldAccept=:l_accept,fldRemarks=:l_remarks WHERE fldLeaveID='$sid' AND fldEmployeeNum='$empId'";
+$modifyQ="UPDATE leave_accept SET fldAccept=:l_accept,fldRemarks=:l_remarks,fldTime=:tStamp WHERE fldLeaveID='$sid' AND fldEmployeeNum='$empId'";
 $modifyStmt=$conn->prepare($modifyQ);
 #endregion
 
@@ -26,10 +27,10 @@ $modifyStmt=$conn->prepare($modifyQ);
 $statusQ="SELECT * FROM leave_accept WHERE fldLeaveID='$sid' AND fldEmployeeNum='$empId'";
 $statusStmt=$conn->query($statusQ);
 if($statusStmt->rowCount()>0){
-    $modifyStmt->execute([":l_accept"=>$stat,":l_remarks"=>$rejectReason]);
+    $modifyStmt->execute([":l_accept"=>$stat,":l_remarks"=>$rejectReason,":tStamp"=>$tStamp]);
 }
 else{
-    $insertStmt->execute([":l_id"=>$sid,":l_empNum"=>$empId,":l_accept"=>$stat,":l_remarks"=>$rejectReason]);
+    $insertStmt->execute([":l_id"=>$sid,":l_empNum"=>$empId,":l_accept"=>$stat,":l_remarks"=>$rejectReason,":tStamp"=>$tStamp]);
 }
 if($stat=="0"){
     $idQ="SELECT * FROM leave_info WHERE l_id='$sid'";

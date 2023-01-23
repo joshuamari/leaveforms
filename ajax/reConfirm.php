@@ -211,7 +211,14 @@ $revertQ="INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl`,
 (189, 2002, 0, 0, 0, 0)";
 $revertStmt=$conn->query($revertQ);
 //
-$yrs=['2022','2023'];
+$startMonth="2022-12-01";
+$currentMonth=date("Y-m-01");
+$yrs=array();
+while($startMonth<=$currentMonth){
+    $yearLike=substr($startMonth,0,7);
+    array_push($yrs,$yearLike);
+    $startMonth=date("Y-m-01",strtotime($startMonth."+ 1 month"));
+}
 $count=1;
 foreach($yrs AS $yr){
     $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%$yr%'";
@@ -269,7 +276,6 @@ foreach($yrs AS $yr){
                     $updatelcQ="UPDATE leave_confirmation SET $clmn=0 WHERE lc_eid=:l_eid";
                     $updatelcStmt=$conn->prepare($updatelcQ);
                     $updatelcStmt->execute([":l_eid"=>$leid]);
-
                     $updateliQ="UPDATE leave_info SET l_lwop=:x WHERE l_id=:leaveID";
                     $updateliStmt=$conn->prepare($updateliQ);
                     $updateliStmt->execute([":x"=>$x,":leaveID"=>$l_id]);
