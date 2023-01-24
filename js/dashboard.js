@@ -216,20 +216,27 @@ if (isloaded != "load") {
   });
 
   $(document).on("click", "#view-attachment", function () {
-
-    $("#attachment").modal("show");
-    $("#viewModal").modal("hide");
-
     var getBody = $(this).parents()[2];
     id_attachment = $(getBody).attr("data-sid");
-
+    var ext='';
     $.post(
       "ajax/viewAttachment.php",
       {
         sid: id_attachment,
       },
       function (data) {
-        $("#loaded-attachment").attr("src", data);
+        // $("#loaded-attachment").attr("src", data);
+        ext=(data.trim()).split('.')[1];
+        switch(ext){
+          case "pdf":
+            window.open(data);
+            break;
+          default:
+            $("#attachment").modal("show");
+            $("#viewModal").modal("hide");
+            $("#loaded-attachment").attr("src", data);
+            break;
+        }
       }
     );
   });

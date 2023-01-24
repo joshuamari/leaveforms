@@ -12,12 +12,15 @@ date_default_timezone_set('Asia/Manila');
 $empId = $_REQUEST['empId'];
 $stat = $_REQUEST['stat'];
 $sid = $_REQUEST['sid'];
-$rejectReason = $_REQUEST['rejectReason'];
+$rejectReason==NULL;
+if(isset($_REQUEST['rejectReason'])){
+    $rejectReason = $_REQUEST['rejectReason'];
+}
 if($stat=="1"){
     $rejectReason==NULL;
 }
 $tStamp=date("Y-m-d H:i:s");
-$insertQ="INSERT INTO leave_accept(fldLeaveID,fldEmployeeNum,fldAccept,fldRemarks) VALUES(:l_id,:l_empNum,:l_accept,:l_remarks,:tStamp)";
+$insertQ="INSERT INTO leave_accept(fldLeaveID,fldEmployeeNum,fldAccept,fldRemarks,fldTime) VALUES(:l_id,:l_empNum,:l_accept,:l_remarks,:tStamp)";
 $insertStmt=$conn->prepare($insertQ);
 $modifyQ="UPDATE leave_accept SET fldAccept=:l_accept,fldRemarks=:l_remarks,fldTime=:tStamp WHERE fldLeaveID='$sid' AND fldEmployeeNum='$empId'";
 $modifyStmt=$conn->prepare($modifyQ);
