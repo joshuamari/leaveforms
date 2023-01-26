@@ -29,5 +29,10 @@ $itArr=$itStmt->fetchAll();
 foreach($itArr AS $its){
   array_push($itMembers,$its['fldEmployeeNum']);
 }
+$allAccess=array();
+$allAccess=array_merge($devs,$itMembers);
+array_push($allAccess,$kdtAdmin);
+array_push($allAccess,$kdtPresident);
+// var_dump($allAccess);
 ?>
 

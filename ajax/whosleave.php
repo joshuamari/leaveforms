@@ -22,7 +22,7 @@ $viewMode="0";
 if (isset($_REQUEST['viewMode'])) {
     $viewMode = $_REQUEST['viewMode'];
 }
-if($viewMode=="0"){
+if(!in_array($eNum,$allAccess)){
     $groupsKo=array();
     $myGroups="(";
     $myGroupsQ="SELECT fldGroups FROM formspic WHERE fldEmployeeNum='$eNum'";
@@ -57,9 +57,9 @@ if($viewMode=="0"){
     }
     $dbList=rtrim($dbList,",");
     $dbList.=")";
-    if($viewMode=="0"){
+    // if($viewMode=="0"){
         $viewStatement="AND l_eid IN $dbList";
-    }
+    // }
 }
 
 $output = "";
