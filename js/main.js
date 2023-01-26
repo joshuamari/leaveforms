@@ -277,7 +277,7 @@ function adminCheck() {
   // var process = '0';
   var admin = "";
   var empId = empDetails["empNum"];
-
+  var devs=['464','465','487'];
  
 
     $.post(
@@ -293,7 +293,9 @@ function adminCheck() {
       } else {
         checkNotif();
         $("#leavereport").show();
-        
+      }
+      if(devs.includes(empId)){
+        $("#leavereport").show();
       }
     }
   ); 
