@@ -20,7 +20,7 @@ $kdtPresident=$kdtPresidentStmt->fetchColumn();
 
 $kdtAdmin="121"; //MAAM ARLENE SA NGAYON
 
-$devs=["464","465","487"];
+$devs=["464","465","487","10"];
 
 $itMembers=array();
 $itQ="SELECT fldEmployeeNum FROM emp_prof WHERE fldGroup='IT' AND fldActive=1";
