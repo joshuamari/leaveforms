@@ -27,7 +27,7 @@ $conflict=0;
 
 #region main
 while($sDay<=$eDate){
-    $conflictQ="SELECT l_id FROM `leave_info` WHERE l_eid='$empNum' AND (l_sdate<='$sDay' AND l_edate>='$sDay') AND l_remarks IS NOT NULL";
+    $conflictQ="SELECT l_id FROM `leave_info` WHERE l_eid='$empNum' AND (l_sdate<='$sDay' AND l_edate>='$sDay') AND (l_remarks IS NULL OR l_remarks=1)";
     $conflictStmt=$conn->query($conflictQ);
     if($conflictStmt->rowCount()>0){
         $l_id=$conflictStmt->fetchColumn();
