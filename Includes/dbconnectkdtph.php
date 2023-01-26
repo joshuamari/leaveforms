@@ -19,5 +19,15 @@ $kdtPresidentStmt=$connkdt->query($kdtPresidentQ);
 $kdtPresident=$kdtPresidentStmt->fetchColumn();
 
 $kdtAdmin="121"; //MAAM ARLENE SA NGAYON
+
+$devs=["464","465","487"];
+
+$itMembers=array();
+$itQ="SELECT fldEmployeeNum FROM emp_prof WHERE fldGroup='IT' AND fldActive=1";
+$itStmt=$connkdt->query($itQ);
+$itArr=$itStmt->fetchAll();
+foreach($itArr AS $its){
+  array_push($itMembers,$its['fldEmployeeNum']);
+}
 ?>
 
