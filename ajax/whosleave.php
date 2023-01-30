@@ -73,6 +73,7 @@ $today = date('Y-m-d');
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){
         foreach($arrLeave as $leav){
+            $l_id=$leav['l_id'];
             $l_eid=$leav['l_eid'];
             $lstat=$leav['l_status'];
             $reason = $leav['l_reason'];
@@ -90,6 +91,9 @@ $today = date('Y-m-d');
             foreach($fldGrp AS $maingrp){
                 $groupniya=$maingrp['fldGroup'];
                 
+            }
+            if(!checkApprove($l_id,$leid)){
+                continue;
             }
             $sdate=strtotime($leav['l_sdate']);
             $edate=strtotime($leav['l_edate']);
@@ -138,20 +142,59 @@ $today = date('Y-m-d');
 #endregion
 
 #region function
-function checkApprove($grp,$stt){
-    GLOBAL $connkdt;
-    $vool=FALSE;
-    $chkRoleQ="SELECT * FROM formspic WHERE fldRole>2 AND fldGroups LIKE '%$grp%'";
-    $chkRoleStmt=$connkdt->query($chkRoleQ);
-    $chkRoleArr=$chkRoleStmt->fetchAll();
-    foreach($chkRoleArr AS $chks){
-        $chkr=$chks['fldEmployeeNum'];
-        if(substr_count($stt,"1_$chkr")>0){
-            $vool=TRUE;
-            break;
-        }
+function checkApprove($lid,$eid){
+    GLOBAL $conn;
+    $req=getRequired($eid);
+    $vool=TRUE;
+    $checkQ="SELECT COUNT(*) FROM leave_accept WHERE fldLeaveID='$lid' AND fldAccept=1";
+    $checkStmt=$conn->query($checkQ);
+    $checkCount=$checkStmt->fetchColumn();
+    if($checkCount<$req){
+        $vool=FALSE;
     }
     return $vool;
+
+}
+function getRequired($empid){
+    GLOBAL $connkdt;
+    #region temporary condition
+    $grpQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$empid'";
+    $grpStmt=$connkdt->query($grpQ);
+    $grp=$grpStmt->fetchColumn();
+    $role="0";
+    $roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empid'";
+    $roleStmt=$connkdt->query($roleQ);
+    if($roleStmt->rowCount()>0){
+        $role=$roleStmt->fetchColumn();
+    }
+    $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
+    $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
+    if(in_array($grp,$nonP3) || in_array($grp,$nonP2)){
+        $mgaOne=["1","2","3","4"];
+    }
+    else{
+        $mgaOne=["2","3","4"];
+    }
+    $required=2;
+    if(in_array($role,$mgaOne)){
+        $required=1;
+    }
+    return $required;
+    #endregion
+    #region revert original
+    // $role="0";
+    // $roleQ="SELECT fldRole FROM formspic WHERE fldEmployeeNum='$empid'";
+    // $roleStmt=$connkdt->query($roleQ);
+    // if($roleStmt->rowCount()>0){
+    //     $role=$roleStmt->fetchColumn();
+    // }
+    // $mgaOne=["2","3","4"];
+    // $required=2;
+    // if(in_array($role,$mgaOne)){
+    //     $required=1;
+    // }
+    // return $required;
+    #endregion
 }
 #endregion
 echo $output;
