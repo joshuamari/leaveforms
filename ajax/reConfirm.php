@@ -221,7 +221,7 @@ while($startMonth<=$currentMonth){
 }
 $count=1;
 foreach($yrs AS $yr){
-    $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_sdate LIKE '%$yr%'";
+    $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_type IN ('vleave','sleave') AND l_sdate LIKE '%$yr%'";
     $insertStmt=$conn->query($insertQuery);
     $arr = $insertStmt->fetchAll();
     if ($insertStmt->rowCount() > 0) {
@@ -229,7 +229,13 @@ foreach($yrs AS $yr){
                 $l_id = $entries['l_id'];
                 $leid = $entries['l_eid'];
                 $l_type = $entries['l_type'];
-                $l_duration = $entries['l_duration'];
+                $l_sdate=$entries['l_sdate'];
+                $l_edate=$entries['l_edate'];
+                $l_dtype=$entries['l_dtype'];
+                $l_duration=0.5;
+                if($l_dtype==0){
+                    $l_duration = getDuration($l_sdate,$l_edate);
+                }
                 $clmn="";
                 switch($l_type){
                     case "vleave":
@@ -271,8 +277,6 @@ foreach($yrs AS $yr){
                 if($leaveCount<0){
                     $x=abs($leaveCount);
                     echo $x;
-                    echo "<br>$leid<br>";
-                    echo "<br>$l_id<br>";
                     $updatelcQ="UPDATE leave_confirmation SET $clmn=0 WHERE lc_eid=:l_eid";
                     $updatelcStmt=$conn->prepare($updatelcQ);
                     $updatelcStmt->execute([":l_eid"=>$leid]);
@@ -293,7 +297,6 @@ foreach($yrs AS $yr){
             }
         }
         if($count<count($yrs)){
-            // echo "ting";
             require "leaveAccumulation.php";
         }
         $count++;
@@ -312,6 +315,38 @@ function getLeave($typ,$eid){
     $leave_remainStmt->execute([":l_eid"=>$eid]);
     $leave_remain=$leave_remainStmt->fetchColumn();
     return $leave_remain;
+}
+function getDuration($sdate,$edate){
+    $countDur=0;
+    if(!empty($sdate)){
+        while($sdate<=$edate){
+            if(isWorkDay($sdate)){
+                $countDur++;
+            }
+            $sdate = date("Y-m-d",strtotime($sdate."+1 day"));
+        }
+    }
+    return $countDur;
+}
+function isWorkDay($selDate){
+    GLOBAL $connkdt;
+    $isWorkday=TRUE;
+    if(date('N', strtotime($selDate)) >= 6){
+        $isWorkday=FALSE;
+    }
+    $workDayQ="SELECT fldHolidayType FROM kdtholiday WHERE fldDate=:selDate";
+    $workDayStmt=$connkdt->prepare($workDayQ);
+    $workDayStmt->execute([":selDate"=>$selDate]);
+    $workDayType=$workDayStmt->fetchColumn();
+    if($workDayStmt->rowCount()>0){
+        if($workDayType!="2"){
+            $isWorkday=FALSE;
+        }
+        else{
+            $isWorkday=TRUE;
+        }
+    }
+    return $isWorkday;
 }
 #endregion
 ?>

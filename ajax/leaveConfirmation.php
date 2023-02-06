@@ -81,7 +81,7 @@ $counts="0";
 #endregion
 
 #region main
-        $insertQuery = "SELECT * FROM leave_info WHERE l_ename LIKE :search $leaveStmt $statusStatement $datefilter
+        $insertQuery = "SELECT * FROM leave_info WHERE DATE(l_sdate)<=DATE(NOW()) AND l_ename LIKE :search $leaveStmt $statusStatement $datefilter
     ORDER BY l_file $sortdate ";
     $insertStmt=$conn->prepare($insertQuery);
     $insertStmt->execute([':search'=>'%'.$search.'%']);

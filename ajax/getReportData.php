@@ -45,9 +45,9 @@ foreach($memSel AS $mems){
     foreach($memLArr AS $memLeaves){
         $lDayType=$memLeaves['l_dtype'];
         $lType=$memLeaves['l_type'];
-        $lDuration=$memLeaves['l_duration'];
         $lStartDate=$memLeaves['l_sdate'];
         $lEndDate=$memLeaves['l_edate'];
+        $lDuration = getDuration($lStartDate,$lEndDate);
         $lwop=$memLeaves['l_lwop'];
         $lwopCount=$lDuration;
         if($lDuration>1){
@@ -60,6 +60,7 @@ foreach($memSel AS $mems){
                     }
                     $daItem.=$lType."_".$dday."_".$lDayType.",";
                     $lwopCount--;
+                    echo $lwopCount;
                 }
                 $lStartDate=date("Y-m-d",strtotime($lStartDate."+ 1 day"));
             }
@@ -81,6 +82,18 @@ foreach($memSel AS $mems){
 #endregion
 
 #region Functions
+function getDuration($sdate,$edate){
+    $countDur=0;
+    if(!empty($sdate)){
+        while($sdate<=$edate){
+            if(isWorkDay($sdate)){
+                $countDur++;
+            }
+            $sdate = date("Y-m-d",strtotime($sdate."+1 day"));
+        }
+    }
+    return $countDur;
+}
 function isWorkDay($selDate){
     GLOBAL $connkdt;
     $isWorkday=TRUE;

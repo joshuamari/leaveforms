@@ -8,20 +8,20 @@ $top = $_REQUEST['top'];
 $statusStatement='';
 switch ($top){
     case "1":
-        $statusStatement="WHERE l_remarks='1'"; 
+        $statusStatement="AND l_remarks='1'"; 
         break;
     case "0":
-        $statusStatement="WHERE l_remarks<>'1'"; 
+        $statusStatement="AND l_remarks<>'1'"; 
         break;
     case "2":
-        $statusStatement="WHERE l_remarks IS NULL"; 
+        $statusStatement="AND l_remarks IS NULL"; 
         break;
 }
 $output = 0;
 
 #endregion
 #region Query Count
-$countQuery = "SELECT * FROM leave_info $statusStatement";
+$countQuery = "SELECT * FROM leave_info WHERE DATE(l_sdate)<=DATE(NOW()) $statusStatement";
 $countStmt=$conn->query($countQuery);
 $countArr=$countStmt->fetchAll();
 foreach($countArr AS $cnts){

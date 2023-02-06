@@ -92,7 +92,7 @@ $today = date('Y-m-d');
                 $groupniya=$maingrp['fldGroup'];
                 
             }
-            if(!checkApprove($l_id,$leid)){
+            if(!checkApprove($l_id,$l_eid)){
                 continue;
             }
             $sdate=strtotime($leav['l_sdate']);

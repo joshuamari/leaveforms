@@ -380,7 +380,7 @@ mgaentry.forEach(iVal => {
           leavetype="others";
           break;
       }
-      var leaveday = parseInt(xVal.split('_')[1]);
+      var leaveday = parseFloat(xVal.split('_')[1]);
       if(coff=="Second Half"){
         leaveday-=15;
       }

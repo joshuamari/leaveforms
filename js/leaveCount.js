@@ -115,7 +115,7 @@ $(document).ready(function () {
   })
   $(document).on('click', '#creditBtn', function(){
     $.ajax({
-      url: "ajax/leaveAccumulation.php",
+      url: "ajax/reConfirm.php",
       success: function () {
         $('#cancelCredit').click();
         checkClick();
