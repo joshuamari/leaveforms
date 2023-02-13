@@ -10513,6 +10513,18 @@ fieldset:disabled .btn {
   color: #fff !important;
   background-color: RGBA(	220, 53, 69, var(--bs-bg-opacity, 1)) !important;
 }
+.bg-warning-vl {
+  color: #000 !important;
+  background-color: RGBA(255, 193, 7, var(--bs-bg-opacity, 1)) !important;
+}
+.bg-warning-sl {
+  color: #000 !important;
+  background-color: RGBA(255, 193, 7, var(--bs-bg-opacity, 1)) !important;
+}
+.bg-warning-others {
+  color: #000 !important;
+  background-color: RGBA(255, 193, 7, var(--bs-bg-opacity, 1)) !important;
+}
 
 .text-bg-kdtteal{
   color: #fff !important;

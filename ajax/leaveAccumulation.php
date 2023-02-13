@@ -4,8 +4,17 @@
     
 
     $currentDate = strtotime(Date("Y-m-01"));
+    $rehire=array();
+    $rehireQ="SELECT * FROM `emp_prof` WHERE fldEmployeeNum NOT IN ('2001','2002','446') GROUP BY fldName HAVING COUNT(fldName)>1";
+    $rehireStmt=$connkdt->query($rehireQ);
+    if($rehireStmt->rowCount()>0){
+        $rehireArr=$rehireStmt->fetchAll();
+        foreach($rehireArr AS $rh){
+            array_push($rehire,$rh['fldName']);
+        }
+    }
 
-$hiredQuery = "SELECT fldEmployeeNum,fldDateHired FROM emp_prof WHERE fldActive=1 AND fldNick<>'' AND fldEmployeeNum NOT IN ('2001','2002')";
+$hiredQuery = "SELECT fldEmployeeNum,fldDateHired,fldName FROM emp_prof WHERE fldActive=1 AND fldNick<>'' AND fldEmployeeNum NOT IN ('2001','2002')";
 $hiredStmt=$connkdt->query($hiredQuery);
 if ($hiredStmt->rowCount() > 0) {
     while ($rowShow = $hiredStmt->fetch()) {
@@ -13,13 +22,19 @@ if ($hiredStmt->rowCount() > 0) {
         $vladd=0;
         $eNum = $rowShow['fldEmployeeNum'];
         $dateHired = $rowShow['fldDateHired'];
+        $ename=$rowShow['fldName'];
         $ninemonthsDate=strtotime(date("Y-m-01",strtotime($dateHired."+ 9 months")));
         $threeyearsDate=strtotime(date("Y-m-01",strtotime($dateHired."+ 3 years")));
+        $startmonthDate=strtotime(date("Y-m-01",strtotime($dateHired."+ 1 month")));
+        $startEarnDate=$ninemonthsDate;
+        if(in_array($ename,$rehire)){
+            $startEarnDate=$startmonthDate;
+        }
         if($currentDate==$ninemonthsDate){
             $sladd=3.75;
             $vladd=3.75;
         }
-        if($currentDate>$ninemonthsDate && $currentDate<=$threeyearsDate){
+        if($currentDate>$startEarnDate && $currentDate<=$threeyearsDate){
             $sladd=1.25; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
             $vladd=1.25; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
         }

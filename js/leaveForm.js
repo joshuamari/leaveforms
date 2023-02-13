@@ -53,6 +53,7 @@ $(document).ready(function () {
         $("#startDate").prop("disabled", true);
         $("#endDate").prop("disabled", true);
         $("#reason").prop("disabled", true);
+        checkContractual();
       }
     },
   });
@@ -679,9 +680,9 @@ function EmergencyLeave() {
               el = "";
             }
 
-            start += 0.25;
+            start += 0.125;
           }
-        }, 40);
+        }, 10);
       }
     }
   );
@@ -755,7 +756,7 @@ function MaternityLeave() {
               ml = "";
             }
 
-            start += 0.25;
+            start += 0.125;
           }
         }, 10);
       }
@@ -822,7 +823,7 @@ function PaternityLeave() {
             value.textContent = `${start}`;
 
             progressCircular.style.background = `conic-gradient(#3f51b5 ${
-              start * 40
+              start * 51
             }deg, #d8d8d8 0deg)`;
 
             if (start == pl) {
@@ -830,9 +831,9 @@ function PaternityLeave() {
               pl = "";
             }
 
-            start += 0.25;
+            start += 0.125;
           }
-        }, 40);
+        }, 10);
       }
     }
   );
@@ -876,16 +877,16 @@ function SickLeave() {
             value.textContent = `${start}`;
 
             progressCircular.style.background = `conic-gradient(rgb(0,150,136) ${
-              start * 24
+              start * 12
             }deg, #d8d8d8 0deg)`;
 
             if (start == booked) {
               clearInterval(progress);
               booked = "";
             }
-            start += 0.25;
+            start += 0.125;
           }
-        }, 40);
+        }, 10);
       }
     }
   );
@@ -987,16 +988,16 @@ function VacLeave() {
             value.textContent = `${start}`;
 
             progressCircular.style.background = `conic-gradient(rgb(0,150,136) ${
-              start * 24
+              start * 12
             }deg, #d8d8d8 0deg )`;
 
             if (start == taken) {
               clearInterval(progress);
               taken = "";
             }
-            start += 0.25;
+            start += 0.125;
           }
-        }, 40);
+        }, 10);
       }
     }
   );
@@ -1079,4 +1080,13 @@ function getDigitToFormat(val) {
   }
 
   return val.toString();
+}
+function checkContractual(){
+  var ctrls=['2001','2002'];
+  if(ctrls.includes(empDetails['empNum'])){
+    $("select option[value*='sleave']").prop('disabled',true);
+    $("select option[value*='eleave']").prop('disabled',true);
+    $("select option[value*='pleave']").prop('disabled',true);
+    $("select option[value*='mleave']").prop('disabled',true);
+  }
 }

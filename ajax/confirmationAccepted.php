@@ -29,7 +29,7 @@ foreach($durArr AS $lDetails){
     $lwop=$lDetails['l_lwop'];
     $l_file=$lDetails['l_file'];
     if($l_type!="mleave"){
-        checkForHoliday();
+        // checkForHoliday();
     }
 }
 

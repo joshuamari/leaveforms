@@ -278,6 +278,7 @@ function adminCheck() {
   var admin = "";
   var empId = empDetails["empNum"];
   var devs=['464','465','487'];
+  var acts=['55','243','391'];
  
 
     $.post(
@@ -295,6 +296,9 @@ function adminCheck() {
         $("#leavereport").show();
       }
       if(devs.includes(empId)){
+        $("#leavereport").show();
+      }
+      if(acts.includes(empId)){
         $("#leavereport").show();
       }
     }

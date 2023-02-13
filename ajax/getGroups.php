@@ -29,7 +29,7 @@ $groupsQuery= "SELECT * FROM kdtbu WHERE fldDepartment<>'' AND fldBU<>'SHI' ORDE
 $groupsStmt = $connkdt->query($groupsQuery);
 while($rowgrp = $groupsStmt->fetch()){
     $grp=$rowgrp['fldBU'];
-    if($mode=="1" && $empNum!=$kdtAdmin && !in_array($grp,$myGroups) && !in_array($empNum,$devs)&& !in_array($empNum,$itMembers)){
+    if($mode=="1" && !in_array($grp,$myGroups) && !in_array($empNum,$allAccess)){
         continue;
     }
     $output.='<option>'.$rowgrp['fldBU'].'</option>';

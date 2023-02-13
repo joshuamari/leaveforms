@@ -24,7 +24,7 @@ $(document).ready(function () {
       if (empDetails.length < 1) {
         window.location.href = rootFolder + "/welcome"; //if result is 0, redirect to log in page
       } else {
-        console.log(empDetails);
+        // console.log(empDetails);
         console.log("logged in: employee#" + empDetails["empRole"]);
         console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
         console.log(
@@ -207,8 +207,8 @@ function createTH(iVal){//thead
   addString += `<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width="4.4%">Others</th>
   <th class="bg-warning text-center border border-dark" width="4.4%">LWOP</th>`;
   $("#trTop").append(addString);
-  $("#trBot").append(`<th class="bg-vl text-center border border-dark">VL</th><th class="bg-sl text-center border border-dark">SL</th><th class="bg-others text-center border border-dark" width='4.4%'>Others</th>
-  <th class="bg-warning text-center border border-dark" width="4.4%">LWOP</th>`);
+  $("#trBot").append(`<th class="bg-vl text-center border border-dark" title="Vacation Leave">VL</th><th class="bg-sl text-center border border-dark" title="Sick Leave">SL</th><th class="bg-others text-center border border-dark" width='4.4%' title="Emergency/Paternity/Maternity Leave">Others</th>
+  <th class="bg-warning text-center border border-dark" width="4.4%" title="Leave without Pay">LWOP</th>`);
 }
 
 
@@ -362,22 +362,23 @@ mgaentry.forEach(iVal => {
   var sltot=0;
   var otherstot=0;
   var lwoptot=0
-  var totalvl=0;
+  var lwopVl=0
+  var lwopSl=0
+  var lwopOthers=0
+  var lwopClass=``;
     leaveInfo.forEach(xVal => {
+      lwopClass=``;
       var rawleavetype = xVal.split('_')[0];
       var leavetype = "";
       switch (rawleavetype){
         case "vleave":
-          leavetype="vl";
+          leavetype="-vl";
           break;
         case "sleave":
-          leavetype="sl";
-          break;
-        case "lwop":
-          leavetype="warning";
+          leavetype="-sl";
           break;
         default:
-          leavetype="others";
+          leavetype="-others";
           break;
       }
       var leaveday = parseFloat(xVal.split('_')[1]);
@@ -385,9 +386,14 @@ mgaentry.forEach(iVal => {
         leaveday-=15;
       }
       var daytype = xVal.split('_')[2];
+      var leavedur = parseFloat(xVal.split('_')[3]);
+      if(leavedur<0){
+        lwopClass=`-warning`;
+        leavedur=-(leavedur);
+      }
       $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).removeClass("bg-secondary");
-      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).addClass("bg-"+leavetype);
-      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text("1");
+      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).addClass("bg"+lwopClass+leavetype);
+      $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(`${leavedur}`);
       if(daytype!="0"){
         $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(0.5+"("+daytype+")");
       }
@@ -408,11 +414,34 @@ mgaentry.forEach(iVal => {
       getYungmgaOthers.forEach(element => {
         otherstot += parseFloat($(element).text());
       });
-      var getYungmgaLwop = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-warning"))
-      getYungmgaLwop.length -= 3
-      getYungmgaLwop.forEach(element => {
-        lwoptot += parseFloat($(element).text());
+      var getYungmgaLwopVl = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-warning-vl"))
+      getYungmgaLwopVl.length -= 3
+      getYungmgaLwopVl.forEach(element => {
+        if(!$(element).text().includes("PM") && !$(element).text().includes("AM") && parseFloat($(element).text())<1){
+          lwopVl+=(1-parseFloat($(element).text()));
+        }
+        lwoptot+=parseFloat($(element).text());
       });
+      var getYungmgaLwopSl = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-warning-sl"))
+      getYungmgaLwopSl.length -= 3
+      getYungmgaLwopSl.forEach(element => {
+        if(!$(element).text().includes("PM") && !$(element).text().includes("AM") && parseFloat($(element).text())<1){
+          lwopSl+=(1-parseFloat($(element).text()));
+        }
+        lwoptot+=parseFloat($(element).text());
+      });
+      var getYungmgaLwopOthers = Object.values($(`td[dataid=${empID}]`).nextAll(".bg-warning-others"))
+      getYungmgaLwopOthers.length -= 3
+      getYungmgaLwopOthers.forEach(element => {
+        if(!$(element).text().includes("PM") && !$(element).text().includes("AM") && parseFloat($(element).text())<1){
+          lwopOthers+=(1-parseFloat($(element).text()));
+        }
+        lwoptot+=parseFloat($(element).text());
+      });
+      
+vltot=vltot+lwopVl;
+sltot=sltot+lwopSl;
+otherstot=otherstot+lwopOthers;
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.vltotal')).text(vltot);
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.sltotal')).text(sltot);
   $($(`.fromHere[dataid = ${empID}]`).nextAll('.otherstotal')).text(otherstot);

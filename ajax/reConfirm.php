@@ -207,8 +207,9 @@ $revertQ="INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl`,
 (185, 486, 0, 0, 0, 0),
 (186, 487, 0, 0, 0, 0),
 (187, 488, 0, 0, 0, 0),
-(188, 2001, 0, 0, 0, 0),
-(189, 2002, 0, 0, 0, 0)";
+(188, 2001, 9, 0, 0, 0),
+(189, 2002, 0, 0, 0, 0),
+(190, 489, 1.875, 1.875, 0, 0)";
 $revertStmt=$conn->query($revertQ);
 //
 $startMonth="2022-12-01";
@@ -221,7 +222,7 @@ while($startMonth<=$currentMonth){
 }
 $count=1;
 foreach($yrs AS $yr){
-    $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_type IN ('vleave','sleave') AND l_sdate LIKE '%$yr%'";
+    $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_type IN ('vleave','sleave') AND l_sdate LIKE '%$yr%' ORDER BY l_sdate ASC";
     $insertStmt=$conn->query($insertQuery);
     $arr = $insertStmt->fetchAll();
     if ($insertStmt->rowCount() > 0) {

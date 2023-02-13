@@ -37,7 +37,6 @@ $dataArray=array();
 #region Query
 foreach($memSel AS $mems){
     $daItem="$mems||";
-    $dateLeave=array();
     $leaveQuery="SELECT * FROM leave_info WHERE l_eid=:mems AND $dateCompare AND l_remarks=1 ORDER BY l_sdate";
     $leaveStatement=$conn->prepare($leaveQuery);
     $leaveStatement->execute([":mems"=>$mems]);
@@ -50,29 +49,40 @@ foreach($memSel AS $mems){
         $lDuration = getDuration($lStartDate,$lEndDate);
         $lwop=$memLeaves['l_lwop'];
         $lwopCount=$lDuration;
+        $remains=$lDuration-$lwop;
         if($lDuration>1){
             while(strtotime($lStartDate)<=strtotime($lEndDate)){
-                if(!in_array($lStartDate,$dateLeave) && isWorkDay($lStartDate) && (strtotime($lastDay)>strtotime($lStartDate))){
-                    array_push($dateLeave,$lStartDate);
+                $lCount=1;
+                if(isWorkDay($lStartDate)){
                     $dday=date("d",strtotime($lStartDate));
-                    if($lwop>=$lwopCount){
-                        $lType="lwop";
+                    if($remains<1){
+                        // $lType="lwop";
+                        if($remains>=0){
+                            $lCount=1-$remains;
+                        }
+                        $lCount=-($lCount);
                     }
-                    $daItem.=$lType."_".$dday."_".$lDayType.",";
-                    $lwopCount--;
-                    echo $lwopCount;
+                    $remains--;
+                    $daItem.=$lType."_".$dday."_".$lDayType."_".$lCount.",";
+                    // $dday=date("d",strtotime($lStartDate));
+                    // if($lwop>=$lwopCount){
+                    //     $lType="lwop";
+                    // }
+                    // $daItem.=$lType."_".$dday."_".$lDayType.",";
+                    // $lwopCount--;
                 }
                 $lStartDate=date("Y-m-d",strtotime($lStartDate."+ 1 day"));
             }
         }
         else{
-            if(!in_array($lStartDate,$dateLeave) && isWorkDay($lStartDate)){
-                array_push($dateLeave,$lStartDate);
+            if(isWorkDay($lStartDate)){
                 $dday=date("d",strtotime($lStartDate));
-                if($lwop>=$lwopCount){
-                    $lType="lwop";
+                $lCount=0.5;
+                if($lwop>=$lDuration){
+                    // $lType="lwop";
+                    $lCount=-($lCount);
                 }
-                $daItem.=$lType."_".$dday."_".$lDayType.",";
+                $daItem.=$lType."_".$dday."_".$lDayType."_".$lCount.",";
             }
         }
     }

@@ -29,8 +29,15 @@ $itArr=$itStmt->fetchAll();
 foreach($itArr AS $its){
   array_push($itMembers,$its['fldEmployeeNum']);
 }
+$actMembers=array();
+$actQ="SELECT fldEmployeeNum FROM emp_prof WHERE fldGroup='ACT' AND fldActive=1";
+$actStmt=$connkdt->query($actQ);
+$actArr=$actStmt->fetchAll();
+foreach($actArr AS $acts){
+  array_push($actMembers,$acts['fldEmployeeNum']);
+}
 $allAccess=array();
-$allAccess=array_merge($devs,$itMembers);
+$allAccess=array_merge($devs,$itMembers,$actMembers);
 array_push($allAccess,$kdtAdmin);
 array_push($allAccess,$kdtPresident);
 // var_dump($allAccess);
