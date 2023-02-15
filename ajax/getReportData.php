@@ -46,11 +46,14 @@ foreach($memSel AS $mems){
         $lType=$memLeaves['l_type'];
         $lStartDate=$memLeaves['l_sdate'];
         $lEndDate=$memLeaves['l_edate'];
-        $lDuration = getDuration($lStartDate,$lEndDate);
+        $lDuration=0.5;
+        if($lDayType=="0"){
+            $lDuration = getDuration($lStartDate,$lEndDate);
+        }
         $lwop=$memLeaves['l_lwop'];
         $lwopCount=$lDuration;
         $remains=$lDuration-$lwop;
-        if($lDuration>1){
+        if($lDuration>=1){
             while(strtotime($lStartDate)<=strtotime($lEndDate)){
                 $lCount=1;
                 if(isWorkDay($lStartDate)){
@@ -78,9 +81,9 @@ foreach($memSel AS $mems){
             if(isWorkDay($lStartDate)){
                 $dday=date("d",strtotime($lStartDate));
                 $lCount=0.5;
-                if($lwop>=$lDuration){
+                if($lwop>0){
                     // $lType="lwop";
-                    $lCount=-($lCount);
+                    $lCount=-($lwop);
                 }
                 $daItem.=$lType."_".$dday."_".$lDayType."_".$lCount.",";
             }
