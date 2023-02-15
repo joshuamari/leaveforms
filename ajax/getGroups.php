@@ -10,7 +10,7 @@ date_default_timezone_set('Asia/Manila');
 #region initialize variables
 $mode=$_POST['mode'];
 $empNum=$_POST['empNum'];
-$output='';
+$output='<option>ALL</option>';
 if($grp == ''){
   $grpStmt= "";
 }
@@ -39,7 +39,7 @@ while($rowgrp = $groupsStmt->fetch()){
     if($mode=="1" && !in_array($grp,$myGroups) && !in_array($empNum,$allAccess)){
         continue;
     }
-    $output.='<option>ALL</option><option>'.$rowgrp['fldBU'].'</option>';
+    $output.='<option>'.$rowgrp['fldBU'].'</option>';
 }
 #endregion
 
