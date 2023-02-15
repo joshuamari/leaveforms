@@ -8,7 +8,7 @@ date_default_timezone_set('Asia/Manila');
 #endregion
 #region Initizalize Variables
 
-$grpsel= '';
+$grpsel= 'ALL';
 if (isset($_REQUEST['grpsel'])) {
     $grpsel = $_REQUEST['grpsel'];
 }
@@ -17,11 +17,17 @@ $dateSel = explode('-',$datesel);
 $dateQ=$dateSel[0].$dateSel[1];
 $empDisplay=array();
 $output = '';
+if($grpsel == 'ALL'){
+    $grpStmt= "";
+  }
+  else{
+      $grpStmt="fldGroup='$grpsel' AND";
+  }
 
 #endregion
 
 #region Main
-$memQ = "SELECT * FROM emp_prof WHERE fldGroup='$grpsel' AND fldActive=1 AND fldNick<>''";
+$memQ = "SELECT * FROM emp_prof WHERE $grpStmt fldActive=1 AND fldNick<>''";
 $memStmt=$connkdt->query($memQ);
 $memArr=$memStmt->fetchAll();
 foreach($memArr AS $mem){

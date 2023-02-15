@@ -11,9 +11,16 @@ date_default_timezone_set('Asia/Manila');
 $mode=$_POST['mode'];
 $empNum=$_POST['empNum'];
 $output='';
+if($grp == ''){
+  $grpStmt= "";
+}
+else{
+    $grpStmt="ORDER BY fldBU";
+}
+
 $myGroups=array();
 if($mode=="1" && $empNum!=$kdtAdmin){
-    $groupsQ="SELECT * FROM formspic WHERE fldEmployeeNum='$empNum'";
+    $groupsQ="SELECT * FROM formspic WHERE fldEmployeeNum='$empNum' $grpStmt";
     $groupsStmt=$connkdt->query($groupsQ);
     $gArr=$groupsStmt->fetchAll();
     foreach($gArr AS $gInfo){
@@ -25,14 +32,14 @@ if($mode=="1" && $empNum!=$kdtAdmin){
 
 #region main
 
-$groupsQuery= "SELECT * FROM kdtbu WHERE fldDepartment<>'' AND fldBU<>'SHI' ORDER BY fldBU";
+$groupsQuery= "SELECT * FROM kdtbu WHERE fldDepartment<>'' AND fldBU<>'SHI' ";
 $groupsStmt = $connkdt->query($groupsQuery);
 while($rowgrp = $groupsStmt->fetch()){
     $grp=$rowgrp['fldBU'];
     if($mode=="1" && !in_array($grp,$myGroups) && !in_array($empNum,$allAccess)){
         continue;
     }
-    $output.='<option>'.$rowgrp['fldBU'].'</option>';
+    $output.='<option>ALL</option><option>'.$rowgrp['fldBU'].'</option>';
 }
 #endregion
 

@@ -158,6 +158,7 @@ function getMembers(){ //get member per grp, di pa ayos DI PA NAGAGAMIT DATESEL!
 }
 
 function getGroups(){ //get groups for dropdown
+
   $.post("ajax/getGroups.php",
   {
     mode:1,
