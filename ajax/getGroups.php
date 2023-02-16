@@ -10,7 +10,10 @@ date_default_timezone_set('Asia/Manila');
 #region initialize variables
 $mode=$_POST['mode'];
 $empNum=$_POST['empNum'];
-$output='<option>ALL</option>';
+$output='';
+if(in_array($empNum,$allAccess)){
+    $output='<option>ALL</option>';
+}
 
 $myGroups=array();
 if($mode=="1" && $empNum!=$kdtAdmin){
