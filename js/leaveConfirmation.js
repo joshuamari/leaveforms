@@ -147,7 +147,7 @@ if (isloadedLeaveConfirm != "load") {
             default:
               $("#attachment").modal("show");
               $("#viewModal").modal("hide");
-              $("#loaded-attachment").attr("src", "");
+              $("#loaded-attachment").attr("src", data);
               break;
           }
         }
