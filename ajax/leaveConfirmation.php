@@ -171,7 +171,14 @@ function checkApprove($lid,$eid){
     $checkCount=$checkStmt->fetchColumn();
     if($checkCount<$req){
         $vool=FALSE;
+    }   
+    $confQ="SELECT l_remarks FROM leave_info WHERE l_id='$lid'";
+    $confStmt=$conn->query($confQ);
+    $conf=$confStmt->fetchColumn();
+    if($conf==1){
+        $vool=TRUE;
     }
+    
     return $vool;
 
 }

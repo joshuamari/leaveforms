@@ -170,6 +170,12 @@ function checkStatus($lid){
     if($accpt>=$req){
         $status ="<span class='badge bg-success' data-sid='$lid'>Accepted</span>";
     }   
+    $confQ="SELECT l_remarks FROM leave_info WHERE l_id='$lid'";
+    $confStmt=$conn->query($confQ);
+    $conf=$confStmt->fetchColumn();
+    if($conf==1){
+        $status="<span class='badge bg-success' data-sid='$lid'>Accepted</span>";
+    }
 }
 function getRequired(){
     GLOBAL $empRole;
