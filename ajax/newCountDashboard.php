@@ -56,7 +56,7 @@ $today = date('Y-m-d');
 #endregion
 #region main dashboard
 $entryCount=0;
-    $insertQuery = "SELECT * FROM leave_info WHERE l_eid IN $dbList";
+    $insertQuery = "SELECT * FROM leave_info WHERE l_eid IN $dbList AND (l_remarks IS NULL OR l_remarks!=1)";
     $insertStmt=$conn->query($insertQuery);
     $arr = $insertStmt->fetchAll();
     if ($insertStmt->rowCount() > 0) {
@@ -161,8 +161,14 @@ function checkTier($grp){
     //     }
     #endregion
     #region temporary condition
-    $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
-    $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
+    #region old array
+    // $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
+    // $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
+    #endregion
+    #region dm sir brix
+    $nonP3=[];
+    $nonP2=['ACT','ADM','CIV','CRY','CHE','EE','PIP'];
+    #endregion
     if(in_array($grp,$nonP3) || in_array($grp,$nonP2)){
         $roleStatement= " AND fldRole='1'";
         if($eNum!=$kdtPresident){

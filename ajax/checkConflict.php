@@ -81,8 +81,14 @@ function getRequired(){
     $grpQ="SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$empNum'";
     $grpStmt=$connkdt->query($grpQ);
     $grp=$grpStmt->fetchColumn();
-    $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
-    $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
+    #region old array
+    // $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
+    // $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
+    #endregion
+    #region dm sir brix
+    $nonP3=[];
+    $nonP2=['ACT','ADM','CIV','CRY','CHE','EE','PIP'];
+    #endregion
     if(in_array($grp,$nonP3) || in_array($grp,$nonP2)){
         $mgaOne=["1","2","3","4"];
     }
