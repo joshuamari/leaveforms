@@ -283,6 +283,7 @@
             $l_dtype = $rowShow['l_dtype'];
             $l_duration = $rowShow['l_duration'];
             $duration=$l_duration;
+            $lRemain=getLeaveCount($l_eid,$l_type);
             if($l_dtype!='0'){
                 $duration=$l_duration."($l_dtype)";
             }
@@ -312,8 +313,8 @@
                 <span type='text' class='form-control' id='LeaveType'>" . $l_type . "</span>
             </div>
             <div class='col-6 my-2'>
-                <label for='LeaveType' class='form-label'>Duration(Days)</label>
-                <span type='text' class='form-control' id='LeaveType'>" . $duration . "</span>
+                <label for='LeaveRemain' class='form-label'>Remaining Leave</label>
+                <span type='text' class='form-control' id='LeaveRemain'>" . $lRemain . "</span>
             </div>
             <div class='col-12 my-2'>
                 <label for='DateFiled' class='form-label'>Date Filed</label>
@@ -326,6 +327,10 @@
             <div class='col-6 my-2'>
                 <label for='todate' class='form-label'>To</label>
                 <span type='date' class='form-control' id='todate'>" . $l_edate . "</span>
+            </div>
+            <div class='col-12 my-2'>
+                <label for='LeaveType' class='form-label'>Duration(Days)</label>
+                <span type='text' class='form-control' id='LeaveType'>" . $duration . "</span>
             </div>
             <div class='col-12 my-2'>
                 <label for='Reason' class='form-label'>Reason</label>
@@ -343,5 +348,30 @@
     }
     echo $output;
     // echo $approverCount;
-
+function getLeaveCount($emp,$typ){
+    GLOBAL $conn;
+ $lCount=0;
+ $typeCol='';
+ switch($typ){
+    case "vleave":
+        $typeCol='lc_vl';
+        break;
+    case "sleave":
+        $typeCol='lc_sl';
+        break;
+    case "eleave":
+        $typeCol='lc_el';
+        break;
+    case "mleave":
+        $typeCol='lc_pml';
+        break;
+    case "pleave":
+        $typeCol='lc_pml';
+        break;
+ }
+ $countQ="SELECT `$typeCol` FROM leave_confirmation WHERE lc_eid='$emp'";
+ $countStmt=$conn->query($countQ);
+ $lCount=$countStmt->fetchColumn();
+ return $lCount;
+}
 ?>
