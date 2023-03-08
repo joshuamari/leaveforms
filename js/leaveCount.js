@@ -1,4 +1,5 @@
 var clickDetails = [];
+var allAccess=['121','464','465','487'];
 $(document).ready(function () {
     $.ajax({
       url: "Includes/checkLogin.php",
@@ -9,21 +10,23 @@ $(document).ready(function () {
         if (empDetails.length < 1) {
           window.location.href = rootFolder + "/welcome"; //if result is 0, redirect to log in page
         } else {
-          console.log(empDetails);
-          console.log("logged in: employee#" + empDetails["empRole"]);
-          console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
-          console.log(
-            "logged in : firstname" +
-              empDetails["empFName"] +
-              " " +
-              empDetails["empSName"]
-          );
+          // console.log(empDetails);
+          // console.log("logged in: employee#" + empDetails["empRole"]);
+          // console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
+          // console.log(
+          //   "logged in : firstname" +
+          //     empDetails["empFName"] +
+          //     " " +
+          //     empDetails["empSName"]
+          // );
           $("#eid").val(empDetails["empNum"]);
           $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
           getGroups();
           getData();
           checkClick();
-          
+          if(!allAccess.includes(empDetails['empNum'])){
+            $('button').hide();
+          }
         }
       },
     });
@@ -154,7 +157,7 @@ $(document).ready(function () {
   isloadedLeaveCount = "load";
   
   function getData() {
-    
+    $.ajaxSetup({async: false});
     var search = $("#searchbar").val();
     var sort = '';
     var eGrp=$('#group-select').val();
@@ -164,7 +167,6 @@ $(document).ready(function () {
       sort = 1;
     }
 
-    console.log(sort);
     $.post(
       "ajax/confirmedLeaveCount.php",
       {
@@ -177,18 +179,20 @@ $(document).ready(function () {
         $(".leaveApp-body").html(data);
       }
     );
+    $.ajaxSetup({async: true});
   }
   function getGroups(){
+    $.ajaxSetup({async: false});
     $.post("ajax/getGroups.php",
     {
       mode:0,
       empNum:empDetails['empNum']
     },function(data,status){
       
-      $('#group-select').html('<option value="All" selected>Select Group</option>');
-      $('#group-select').append(data);
+      $('#group-select').html(data);
       $('#group-select').prop('selectedIndex',0);
     });
+    $.ajaxSetup({async: true});
   }
   function checkClick(){
     $.ajax({

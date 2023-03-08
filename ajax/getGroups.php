@@ -12,30 +12,45 @@ $mode=$_POST['mode'];
 $empNum=$_POST['empNum'];
 $output='';
 if(in_array($empNum,$allAccess)){
-    $output='<option>ALL</option>';
+    $output="<option value=''>ALL</option>";
 }
 
 $myGroups=array();
-if($mode=="1" && $empNum!=$kdtAdmin){
-    $groupsQ="SELECT * FROM formspic WHERE fldEmployeeNum='$empNum'";
+if($empNum!=$kdtAdmin){
+    // $groupsQ="SELECT * FROM formspic WHERE fldEmployeeNum='$empNum'";
+    // $groupsStmt=$connkdt->query($groupsQ);
+    // $gArr=$groupsStmt->fetchAll();
+    // foreach($gArr AS $gInfo){
+    //     $ug=unserialize($gInfo['fldGroups']);
+    //     $myGroups=$ug;
+    // }
+    $groupsQ="SELECT fldGroups FROM emp_prof WHERE fldEmployeeNum='$empNum'";
     $groupsStmt=$connkdt->query($groupsQ);
-    $gArr=$groupsStmt->fetchAll();
-    foreach($gArr AS $gInfo){
-        $ug=unserialize($gInfo['fldGroups']);
-        $myGroups=$ug;
-    }
+    $groups=$groupsStmt->fetchColumn();
+    $myGroups=explode("/",$groups);
 }
 #endregion
 
 #region main
 
-$groupsQuery= "SELECT * FROM kdtbu WHERE fldDepartment<>'' AND fldBU<>'SHI' ORDER BY fldBU";
+$groupsQuery= "SELECT * FROM kdtbu WHERE fldDepartment<>'' AND fldBU NOT IN ('SHI','DXT','INT') ORDER BY fldBU";
 $groupsStmt = $connkdt->query($groupsQuery);
 while($rowgrp = $groupsStmt->fetch()){
     $grp=$rowgrp['fldBU'];
-    if($mode=="1" && !in_array($grp,$myGroups) && !in_array($empNum,$allAccess)){
+    // if($mode=="1"){
+    //     if(!in_array($grp,$myGroups) && !in_array($empNum,$allAccess)){
+    //         continue;
+    //     }
+    // }
+    // else{
+    //     if(!in_array($grp,$myGroups)){
+    //         continue;
+    //     }
+    // }
+    if(!in_array($grp,$myGroups) && !in_array($empNum,$allAccess)){
         continue;
     }
+    
     $output.='<option>'.$rowgrp['fldBU'].'</option>';
 }
 #endregion

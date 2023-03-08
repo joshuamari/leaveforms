@@ -277,7 +277,7 @@ function adminCheck() {
   // var process = '0';
   var admin = "";
   var empId = empDetails["empNum"];
-  var devs=['464','465','487'];
+  var devs=['464','465','487','446'];
   var acts=['55','243','391'];
  
 
@@ -295,8 +295,10 @@ function adminCheck() {
         checkNotif();
         $("#leavereport").show();
       }
-      if(devs.includes(empId)){
+      if(devs.includes(empId) || empDetails['empRole']>2){
         $("#leavereport").show();
+        $('#leavecount').show();
+        $("#howto").show();
       }
       if(acts.includes(empId)){
         $("#leavereport").show();

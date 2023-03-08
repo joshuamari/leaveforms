@@ -22,7 +22,7 @@ if (isset($_REQUEST['search'])) {
 }
 $grpStatement='';
 $eGrp= '';
-if (isset($_REQUEST['eGrp'])) {
+if (!empty($_REQUEST['eGrp'])) {
     $eGrp = $_REQUEST['eGrp'];
     if($eGrp!="All"){
         $grpStatement="AND fldGroup='$eGrp'";
@@ -51,7 +51,7 @@ $sortid = $insertQStmt->fetchAll();
     
     $arr = $insertStmt->fetchAll();
     if ($insertStmt->rowCount() > 0) {
-
+$count=1;
         foreach($arr as $entry) {
 
                     $l_id = $entry['lc_id'];
@@ -67,7 +67,7 @@ $sortid = $insertQStmt->fetchAll();
                     $names = $nameStmt->fetchColumn();
 
                     $output .= "<tr>
-                    <td>".$l_id."</td><td>".$names."</td><td>".$l_eid."</td><td>".$l_vl."</td><td>".$l_sl."</td><td>".$l_el."</td><td>".$l_mpl."</td>
+                    <td>".$count."</td><td>".$names."</td><td>".$l_eid."</td><td>".$l_vl."</td><td>".$l_sl."</td><td>".$l_el."</td><td>".$l_mpl."</td>
                     <td>
                                     
                                     <button type='button' class='edit-btn col-3' data-sid='$l_id'
@@ -78,7 +78,7 @@ $sortid = $insertQStmt->fetchAll();
                                     
                                 </td>
                     </tr>";
-
+                    $count++;
         }
     }
     else{
@@ -90,3 +90,4 @@ $sortid = $insertQStmt->fetchAll();
     }
     echo $output;
 #endregion
+?>

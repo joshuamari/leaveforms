@@ -9,20 +9,16 @@ date_default_timezone_set('Asia/Manila');
 #region Initizalize Variables
 
 $grpsel= 'ALL';
-if (isset($_REQUEST['grpsel'])) {
+$grpStmt= "";
+if (!empty($_REQUEST['grpsel'])) {
     $grpsel = $_REQUEST['grpsel'];
+    $grpStmt="fldGroup='$grpsel' AND";
 }
 $datesel = $_REQUEST['datesel'];
 $dateSel = explode('-',$datesel);
 $dateQ=$dateSel[0].$dateSel[1];
 $empDisplay=array();
 $output = '';
-if($grpsel == 'ALL'){
-    $grpStmt= "";
-  }
-  else{
-      $grpStmt="fldGroup='$grpsel' AND";
-  }
 
 #endregion
 

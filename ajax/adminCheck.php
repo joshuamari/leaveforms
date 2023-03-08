@@ -30,7 +30,7 @@ foreach($grpArr AS $kdtbu){
 }
 }
 echo json_encode($grp);
-
+?>
 
 
 
