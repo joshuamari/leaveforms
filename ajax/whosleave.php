@@ -48,7 +48,7 @@ if(!in_array($eNum,$allAccess)){
         }
     }
     else{
-        $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>='$empRole') AND fldGroup IN $myGroups";
+        $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>'$empRole') AND fldGroup IN $myGroups";
         $mgaEmpStmt=$connkdt->query($mgaEmpQ);
         $mgaEmpArr=$mgaEmpStmt->fetchAll();
         foreach($mgaEmpArr AS $mgaEmp){
@@ -68,7 +68,7 @@ $today = date('Y-m-d');
 
 #region main
     $leaves=0;
-    $lQ="SELECT * FROM leave_info WHERE (DATE(NOW()) between l_sdate and l_edate) AND l_eid<>'$eNum' $viewStatement";
+    $lQ="SELECT * FROM leave_info WHERE (DATE(NOW()) between l_sdate and l_edate) AND l_eid<>'$eNum'";
     $leaveStmt=$conn->query($lQ);
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){
@@ -92,7 +92,7 @@ $today = date('Y-m-d');
                 $groupniya=$maingrp['fldGroup'];
                 
             }
-            if(!checkApprove($l_id,$l_eid)){
+            if(checkDeny($l_id,$l_eid)){
                 continue;
             }
             $sdate=strtotime($leav['l_sdate']);
@@ -142,11 +142,11 @@ $today = date('Y-m-d');
 #endregion
 
 #region function
-function checkApprove($lid,$eid){
+function checkDeny($lid,$eid){
     GLOBAL $conn;
     $req=getRequired($eid);
     $vool=TRUE;
-    $checkQ="SELECT COUNT(*) FROM leave_accept WHERE fldLeaveID='$lid' AND fldAccept=1";
+    $checkQ="SELECT COUNT(*) FROM leave_accept WHERE fldLeaveID='$lid' AND fldAccept=0";
     $checkStmt=$conn->query($checkQ);
     $checkCount=$checkStmt->fetchColumn();
     if($checkCount<$req){
