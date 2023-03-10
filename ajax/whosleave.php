@@ -68,7 +68,7 @@ $today = date('Y-m-d');
 
 #region main
     $leaves=0;
-    $lQ="SELECT * FROM leave_info WHERE (DATE(NOW()) between l_sdate and l_edate) AND l_eid<>'$eNum'";
+    $lQ="SELECT * FROM leave_info WHERE (DATE(NOW()) between l_sdate and l_edate) AND l_eid<>'$eNum' $viewStatement";
     $leaveStmt=$conn->query($lQ);
     $arrLeave=$leaveStmt->fetchAll();
     if(count($arrLeave)>0){

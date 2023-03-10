@@ -17,17 +17,17 @@ if(in_array($empNum,$allAccess)){
 
 $myGroups=array();
 if($empNum!=$kdtAdmin){
-    // $groupsQ="SELECT * FROM formspic WHERE fldEmployeeNum='$empNum'";
-    // $groupsStmt=$connkdt->query($groupsQ);
-    // $gArr=$groupsStmt->fetchAll();
-    // foreach($gArr AS $gInfo){
-    //     $ug=unserialize($gInfo['fldGroups']);
-    //     $myGroups=$ug;
-    // }
-    $groupsQ="SELECT fldGroups FROM emp_prof WHERE fldEmployeeNum='$empNum'";
+    $groupsQ="SELECT * FROM formspic WHERE fldEmployeeNum='$empNum'";
     $groupsStmt=$connkdt->query($groupsQ);
-    $groups=$groupsStmt->fetchColumn();
-    $myGroups=explode("/",$groups);
+    $gArr=$groupsStmt->fetchAll();
+    foreach($gArr AS $gInfo){
+        $ug=unserialize($gInfo['fldGroups']);
+        $myGroups=$ug;
+    }
+    // $groupsQ="SELECT fldGroups FROM emp_prof WHERE fldEmployeeNum='$empNum'";
+    // $groupsStmt=$connkdt->query($groupsQ);
+    // $groups=$groupsStmt->fetchColumn();
+    // $myGroups=explode("/",$groups);
 }
 #endregion
 

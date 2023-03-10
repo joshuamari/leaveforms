@@ -25,14 +25,14 @@ $(document).ready(function () {
         window.location.href = rootFolder + "/welcome"; //if result is 0, redirect to log in page
       } else {
         // console.log(empDetails);
-        console.log("logged in: employee#" + empDetails["empRole"]);
-        console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
-        console.log(
-          "logged in : firstname" +
-            empDetails["empFName"] +
-            " " +
-            empDetails["empSName"]
-        );
+        // console.log("logged in: employee#" + empDetails["empRole"]);
+        // console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
+        // console.log(
+        //   "logged in : firstname" +
+        //     empDetails["empFName"] +
+        //     " " +
+        //     empDetails["empSName"]
+        // );
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
         
@@ -164,7 +164,7 @@ function getGroups(){ //get groups for dropdown
     mode:1,
     empNum:empDetails['empNum']
   },function(data,status){
-    
+    console.log(data)
     $('#grp').html(data);
     $('#grp').prop('selectedIndex',0);
     getMembers();

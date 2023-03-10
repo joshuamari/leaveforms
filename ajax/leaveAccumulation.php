@@ -3,7 +3,7 @@
     require_once '../Includes/dbconnectkdtph.php';
     
 
-    $currentDate = strtotime(Date("Y-m-01"));
+    $currentDate = strtotime(date("$yr-01")."+1 month");
     $rehire=array();
     $rehireQ="SELECT * FROM `emp_prof` WHERE fldEmployeeNum NOT IN ('2001','2002','446') GROUP BY fldName HAVING COUNT(fldName)>1";
     $rehireStmt=$connkdt->query($rehireQ);
