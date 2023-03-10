@@ -357,26 +357,31 @@
                 <h2 class="m-0">Leave Applications</h2>
               </div>
             </div>
-            <div class="left-addfilter row">
-              <div
-                class="search position-relative d-flex align-items-center rounded col-sm-12 col-lg-8 my-3"
+            <div class="left-addfilter mb-3 row">
+              <div class="col-12 col-lg-8 d-flex align-items-end mb-3">
+                <div
+                class="search position-relative " style="width: 100%;"
               >
-                <label class="position-relative">
+         
+                <i class="bx bx-search" style="position: absolute;font-size: 20px;
+                color: #555;
+                padding: 8px 8px;" ></i>
                   <input
                     type="search"
                     class="form-control"
                     id="searchbar"
                     placeholder="Search Employee"
+                    style="padding-left: 40px;"  
                   />
-                  <i class="bx bx-search"></i>
-                </label>
+                  
+            
               </div>
-              <div class="datefilter d-flex rounded col-sm-12 col-lg-4 my-3">
+              </div>
+              
+              <div class="col-12 col-lg-4 mb-3">
+                <div class="datefilter form-group d-inline my-3">
                 <label
-                  class="position-relative d-flex align-items-center m-0"
-                  style="white-space: nowrap"
-                >
-                  <p class="m-0 p-1">Start Date</p>
+                  class="form-label m-0">Start Date
                 </label>
                 <input
                   type="month"
@@ -385,6 +390,8 @@
                   required
                 />
               </div>
+              </div>
+              
             </div>
 
             <div class="tbl-cont col-12 mb-3 rounded-0">
