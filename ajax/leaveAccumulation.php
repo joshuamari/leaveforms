@@ -34,7 +34,7 @@ if ($hiredStmt->rowCount() > 0) {
             $sladd=3.75;
             $vladd=3.75;
         }
-        if($currentDate>$startEarnDate && $currentDate<=$threeyearsDate){
+        if($currentDate>=$startEarnDate && $currentDate<=$threeyearsDate){
             $sladd=1.25; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
             $vladd=1.25; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
         }
