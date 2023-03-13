@@ -66,7 +66,9 @@ foreach($memSel AS $mems){
                         $lCount=-($lCount);
                     }
                     $remains--;
-                    $daItem.=$lType."_".$dday."_".$lDayType."_".$lCount.",";
+                    if(strtotime($lStartDate)<strtotime($lastDay) && strtotime($lStartDate)>=strtotime($firstDay)){
+                        $daItem.=$lType."_".$dday."_".$lDayType."_".$lCount.",";
+                    }
                     // $dday=date("d",strtotime($lStartDate));
                     // if($lwop>=$lwopCount){
                     //     $lType="lwop";
