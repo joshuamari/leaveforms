@@ -1082,7 +1082,7 @@ function getDigitToFormat(val) {
   return val.toString();
 }
 function checkContractual(){
-  var ctrls=['2001','2002'];
+  var ctrls=['20001','20002'];
   if(ctrls.includes(empDetails['empNum'])){
     $("select option[value*='sleave']").prop('disabled',true);
     $("select option[value*='eleave']").prop('disabled',true);
