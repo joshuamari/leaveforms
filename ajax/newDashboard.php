@@ -55,6 +55,7 @@ if($eNum==$kdtPresident){
     foreach($arrMgaSM AS $mgaSM){
         $dbList.="'".$mgaSM['fldEmployeeNum']."',";
     }
+    $dbList.="'20001',";
 }
 else{
     $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>='$empRole') AND fldGroup IN $myGroups";
