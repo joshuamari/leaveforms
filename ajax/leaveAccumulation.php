@@ -5,7 +5,7 @@
 
     $currentDate = strtotime(date("$yr-01")."+1 month");
     $rehire=array();
-    $rehireQ="SELECT * FROM `emp_prof` WHERE fldEmployeeNum NOT IN ('2001','2002','446') GROUP BY fldName HAVING COUNT(fldName)>1";
+    $rehireQ="SELECT * FROM `emp_prof` WHERE fldEmployeeNum NOT IN ('20001','20002','446') GROUP BY fldName HAVING COUNT(fldName)>1";
     $rehireStmt=$connkdt->query($rehireQ);
     if($rehireStmt->rowCount()>0){
         $rehireArr=$rehireStmt->fetchAll();
@@ -14,7 +14,7 @@
         }
     }
 
-$hiredQuery = "SELECT fldEmployeeNum,fldDateHired,fldName FROM emp_prof WHERE fldActive=1 AND fldNick<>'' AND fldEmployeeNum NOT IN ('2001','2002')";
+$hiredQuery = "SELECT fldEmployeeNum,fldDateHired,fldName FROM emp_prof WHERE fldActive=1 AND fldNick<>'' AND fldEmployeeNum NOT IN ('20001','20002')";
 $hiredStmt=$connkdt->query($hiredQuery);
 if ($hiredStmt->rowCount() > 0) {
     while ($rowShow = $hiredStmt->fetch()) {
