@@ -384,7 +384,7 @@ if (isloadedLeaveForm != "load") {
       var mlEnd = 105;
       var sdate = $(this).val();
       var modifydate = new Date(setDateFormat(sdate));
-      var NewDate = modifydate.setDate(modifydate.getDate() + mlEnd);
+      var NewDate = modifydate.setDate(modifydate.getDate() + mlEnd - 1);
       if (NewDate != "Invalid Date") {
         $("#endDate").val(setDateFormat(NewDate));
       }
