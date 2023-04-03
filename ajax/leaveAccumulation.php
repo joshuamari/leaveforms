@@ -30,10 +30,6 @@ if ($hiredStmt->rowCount() > 0) {
         if(in_array($ename,$rehire)){
             $startEarnDate=$startmonthDate;
         }
-        if($currentDate==$ninemonthsDate){
-            $sladd=3.75;
-            $vladd=3.75;
-        }
         if($currentDate>=$startEarnDate && $currentDate<=$threeyearsDate){
             $sladd=1.25; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
             $vladd=1.25; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
@@ -41,6 +37,10 @@ if ($hiredStmt->rowCount() > 0) {
         if($currentDate>$threeyearsDate){
             $sladd=1.5; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
             $vladd=1.25; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
+        }
+        if($currentDate==$ninemonthsDate){
+            $sladd=3.75;
+            $vladd=3.75;
         }
         $getQuery="SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
         $getStmt=$conn->query($getQuery);

@@ -284,7 +284,6 @@ foreach($yrs AS $yr){
                 $x=0;
                 if($leaveCount<0){
                     $x=abs($leaveCount);
-                    echo $x;
                     $updatelcQ="UPDATE leave_confirmation SET $clmn=0 WHERE lc_eid=:l_eid";
                     $updatelcStmt=$conn->prepare($updatelcQ);
                     $updatelcStmt->execute([":l_eid"=>$leid]);

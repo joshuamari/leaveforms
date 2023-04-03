@@ -33,7 +33,7 @@ $enum = '';
 #endregion
 
 #region Main
-$insertQ = "SELECT fldEmployeeNum FROM emp_prof WHERE (fldFirstname LIKE :search OR fldSurname LIKE :search) $grpStatement";
+$insertQ = "SELECT fldEmployeeNum FROM emp_prof WHERE (fldFirstname LIKE :search OR fldSurname LIKE :search) $grpStatement AND fldActive=1";
 $insertQStmt=$connkdt->prepare($insertQ);
 $insertQStmt->execute([':search'=>'%'.$search.'%']);
 $sortid = $insertQStmt->fetchAll();
