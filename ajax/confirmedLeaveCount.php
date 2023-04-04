@@ -66,11 +66,11 @@ $count=1;
                     $nameStmt=$connkdt->query($nameQ);
                     $names = $nameStmt->fetchColumn();
 
-                    $output .= "<tr>
+                    $output .= "<tr data-sid='$l_id'>
                     <td>".$count."</td><td>".$names."</td><td>".$l_eid."</td><td>".$l_vl."</td><td>".$l_sl."</td><td>".$l_el."</td><td>".$l_mpl."</td>
                     <td>
                                     
-                                    <button type='button' class='edit-btn col-3' data-sid='$l_id'
+                                    <button type='button' class='edit-btn col-3'
                                      data-bs-toggle='tooltip' data-bs-placement='bottom' title='Edit'>
                                         <i class='bx bx-edit'></i>
                                     </button>

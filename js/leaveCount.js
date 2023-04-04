@@ -71,7 +71,7 @@ $(document).ready(function () {
         var getTR1 = $(this).parents()[1];
         var getTD1 = $(getTR1).children();
         
-        var countId = $(getTD1[0]).text();
+        var countId = $(getTR1).attr('data-sid');
         var vlcount = $($(getTD1[3]).children()).val();
         var slcount = $($(getTD1[4]).children()).val();
         var elcount = $($(getTD1[5]).children()).val();
