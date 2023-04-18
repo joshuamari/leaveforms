@@ -5,7 +5,19 @@
 
     $currentDate = strtotime(date("$yr-01")."+1 month");
     $rehire=array();
-    $rehireQ="SELECT * FROM `emp_prof` WHERE fldEmployeeNum NOT IN ('20001','20002','446') GROUP BY fldName HAVING COUNT(fldName)>1";
+    $ctrlList="AND fldEmployeeNum NOT IN (";
+    $ctrlQuery="SELECT ep.fldEmployeeNum FROM emp_prof AS ep JOIN kdtpositions AS kp ON ep.fldDesig=kp.fldAcro WHERE kp.fldFull LIKE '%Contractual%'";
+    $ctrlStmt=$connkdt->query($ctrlQuery);
+    if($ctrlStmt->rowCount()>0){
+        $ctrlArr=$ctrlStmt->fetchAll();
+        foreach($ctrlArr AS $ctrls){
+            $empNum = $ctrls['fldEmployeeNum'];
+            $ctrlList .= "'$empNum',";
+        }
+    }
+        // $ctrlList=rtrim($empList,",");
+        $ctrlList.="'$kdtPresident')";
+    $rehireQ="SELECT * FROM `emp_prof` WHERE fldActive=1 $ctrlList GROUP BY fldName HAVING COUNT(fldName)>1";
     $rehireStmt=$connkdt->query($rehireQ);
     if($rehireStmt->rowCount()>0){
         $rehireArr=$rehireStmt->fetchAll();
@@ -13,8 +25,14 @@
             array_push($rehire,$rh['fldName']);
         }
     }
+    //#region renew contract
+    if(date("Y-m-d",$currentDate)=="2023-04-01"){
+        $newBalQ="UPDATE leave_confirmation SET lc_vl=15 WHERE lc_eid=20002";
+        $newBalStmt->query($newBalQ);
+    }
+    //#endregion
 
-$hiredQuery = "SELECT fldEmployeeNum,fldDateHired,fldName FROM emp_prof WHERE fldActive=1 AND fldNick<>'' AND fldEmployeeNum NOT IN ('20001','20002')";
+$hiredQuery = "SELECT fldEmployeeNum,fldDateHired,fldName FROM emp_prof WHERE fldActive=1 AND fldNick<>'' $ctrlList";
 $hiredStmt=$connkdt->query($hiredQuery);
 if ($hiredStmt->rowCount() > 0) {
     while ($rowShow = $hiredStmt->fetch()) {

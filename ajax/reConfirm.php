@@ -216,7 +216,8 @@ $revertQ="INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl`,
 (194, 493, 0, 0, 0, 0),
 (195, 494, 0, 0, 0, 0),
 (196, 495, 0, 0, 0, 0),
-(197, 496, 0, 0, 0, 0)";
+(197, 496, 0, 0, 0, 0),
+(198, 20003, 0, 0, 0, 0)";
 $revertStmt=$conn->query($revertQ);
 //
 $startMonth="2022-12-01";

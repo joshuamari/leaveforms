@@ -118,7 +118,7 @@ $today = date('Y-m-d');
                 if($l_type == 'sleave') {
                     $l_type = 'Sick Leave';
                 }
-                
+                $reason=stringify($reason);
                 $output .= "<tr title='Reason: $reason'>
                 <td class='col-1'>
                     <div class='imgBx'><img src='images/user.png'></div>
@@ -127,6 +127,16 @@ $today = date('Y-m-d');
                     <h4>" . $l_ename . "<br><span>" . $groupniya . " - " . $l_type .$hd."</span></h4>
                 </td>
                 </tr>";
+                // $output.=<<<EOT
+                // <tr title=Reason: $reason>
+                // <td class='col-1'>
+                //     <div class='imgBx'><img src='images/user.png'></div>
+                // </td>
+                // <td class='col-11 text-start info'>
+                //     <h4> $l_ename <br><span> $groupniya  -  $l_type $hd</span></h4>
+                // </td>
+                // </tr>
+                // EOT;
                 $leaves++;
             
         }
@@ -201,6 +211,16 @@ function getRequired($empid){
     // }
     // return $required;
     #endregion
+}
+function stringify($string){
+    $stringRet=$string;
+    if(strpos($string,"'")){
+        $stringRet = str_replace("'","&apos;",$string);
+    }
+    else if(strpos($string,'"')){
+        $stringRet = str_replace("'","&quot;",$string);
+    }
+    return $stringRet;
 }
 #endregion
 echo $output;
