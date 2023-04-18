@@ -15,8 +15,8 @@ h1, h2, h3, h4, h5, h6 {
 
 body {
     background: #ececec;
+    height: 100vh;
 }
-
 
 
 
@@ -28,7 +28,7 @@ body {
     height: 100%;
     width: 260px;
     background: #009688;
-    z-index: 100;
+    z-index: 1900;
     transition: all 0.5s ease;
 }
 
@@ -60,6 +60,10 @@ body {
     transition: 0.3s ease;
     transition-delay: 0.1s;
 }
+.sidebar .logo-details .logo_name.home {
+    font-size: 17px;
+    font-weight: 400;
+}
 
 .sidebar.close .logo-details .logo_name {
     transition-delay: 0s;
@@ -68,7 +72,7 @@ body {
 }
 
 .sidebar .nav-links {
-    height: 100%;
+    height: calc(100% - 120px);
     padding: 30px 0 150px 0;
     overflow: auto;
 }
@@ -216,8 +220,7 @@ body {
 
 .home-section {
     position: relative;
-
-    height: 100%;
+    height: 100vh;
     left: 260px;
     width: calc(100% - 260px);
     transition: all 0.5s ease;
@@ -315,9 +318,7 @@ body {
     object-fit: cover;
 }
 
-.home-section {
-    height: 95vh;
-}
+
 
 footer{
     background:rgba(236, 235, 235, 0.3);
@@ -332,7 +333,7 @@ footer{
     background: #e0e1e7;
     align-items: center;
     width: 100%;
-    min-height: 90vh;
+    height: calc(100% - 60px);
     padding: 0 20px 0 20px;
 }
 
