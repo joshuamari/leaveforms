@@ -28,7 +28,7 @@
     //#region renew contract
     if(date("Y-m-d",$currentDate)=="2023-04-01"){
         $newBalQ="UPDATE leave_confirmation SET lc_vl=15 WHERE lc_eid=20002";
-        $newBalStmt->query($newBalQ);
+        $newBalStmt=$conn->query($newBalQ);
     }
     //#endregion
 
