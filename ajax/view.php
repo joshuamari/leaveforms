@@ -300,6 +300,8 @@
                 $sickDiv='';
             } if ($l_type == 'pleave') {
                 $l_type = 'Paternity Leave';
+            } if ($l_type == 'ptbleave') {
+                $l_type = 'PTB Leave';
             }
             
                 $output .= "<div class='px-4 py-3' data-sid=".$l_id.">
@@ -367,6 +369,9 @@ function getLeaveCount($emp,$typ){
         break;
     case "pleave":
         $typeCol='lc_pml';
+        break;
+    case "ptbleave":
+        $typeCol='lc_ptbl';
         break;
  }
  $countQ="SELECT `$typeCol` FROM leave_confirmation WHERE lc_eid='$emp'";

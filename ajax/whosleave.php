@@ -115,8 +115,8 @@ $today = date('Y-m-d');
                 if($l_type == 'pleave') {
                     $l_type = 'Paternity Leave';
                 }
-                if($l_type == 'sleave') {
-                    $l_type = 'Sick Leave';
+                if($l_type == 'ptbleave') {
+                    $l_type = 'PTB Leave';
                 }
                 $reason=stringify($reason);
                 $output .= "<tr title='Reason: $reason'>

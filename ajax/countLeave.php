@@ -18,6 +18,9 @@ switch($counter){
     case 5:
         $newcounter = 'lc_pml';
         break;
+    case 6:
+        $newcounter = 'lc_ptbl';
+        break;
     }
 
 

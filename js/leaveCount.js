@@ -47,13 +47,15 @@ $(document).ready(function () {
         var slcount = $(getTR[4]).text();
         var elcount = $(getTR[5]).text();
         var mplcount = $(getTR[6]).text();
-        var getTD = getTR[7];
+        var ptblcount = $(getTR[7]).text();
+        var getTD = getTR[8];
         
         // $(getTR[7]).html(`<input id='${empUId}_edit'>`);
         $(getTR[3]).html(`<input value='${vlcount}' sid='${countId}'>`);
         $(getTR[4]).html(`<input value='${slcount}' sid='${countId}'>`);
         $(getTR[5]).html(`<input value='${elcount}' sid='${countId}'>`);
         $(getTR[6]).html(`<input value='${mplcount}' sid='${countId}'>`);
+        $(getTR[7]).html(`<input value='${ptblcount}' sid='${countId}'>`);
         
     
         $($('tbody').find('button')).prop('disabled',true);//to disable all other edit and del btn
@@ -76,6 +78,7 @@ $(document).ready(function () {
         var slcount = $($(getTD1[4]).children()).val();
         var elcount = $($(getTD1[5]).children()).val();
         var mplcount = $($(getTD1[6]).children()).val();
+        var ptblcount = $($(getTD1[7]).children()).val();
     
 
         console.log( 
@@ -83,7 +86,8 @@ $(document).ready(function () {
             vlcount,
             slcount,
             elcount,
-            mplcount)
+            mplcount,
+            ptblcount)
             
             
 
@@ -93,6 +97,7 @@ $(document).ready(function () {
             slcount: slcount,
             elcount: elcount,
             mplcount: mplcount, 
+            ptblcount: ptblcount
         }, function (data) {
           
             getData();

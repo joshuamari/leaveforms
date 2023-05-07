@@ -156,8 +156,8 @@ $entryCount=0;
             if($l_type == 'pleave') {
                 $l_type = 'Paternity Leave';
             }
-            if($l_type == 'sleave') {
-                $l_type = 'Sick Leave';
+            if($l_type == 'ptbleave') {
+                $l_type = 'PTB Leave';
             }
 
             $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>

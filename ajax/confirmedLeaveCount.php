@@ -60,6 +60,7 @@ $count=1;
                     $l_sl = $entry['lc_sl'];
                     $l_el = $entry['lc_el'];
                     $l_mpl = $entry['lc_pml'];
+                    $l_ptbl = $entry['lc_ptbl'];
  
 
                     $nameQ = "SELECT CONCAT(fldFirstname,' ',fldSurname) AS empName  FROM emp_prof WHERE fldEmployeeNum=$l_eid ";
@@ -67,7 +68,7 @@ $count=1;
                     $names = $nameStmt->fetchColumn();
 
                     $output .= "<tr data-sid='$l_id'>
-                    <td>".$count."</td><td>".$names."</td><td>".$l_eid."</td><td>".$l_vl."</td><td>".$l_sl."</td><td>".$l_el."</td><td>".$l_mpl."</td>
+                    <td>".$count."</td><td>".$names."</td><td>".$l_eid."</td><td>".$l_vl."</td><td>".$l_sl."</td><td>".$l_el."</td><td>".$l_mpl."</td><td>".$l_ptbl."</td>
                     <td>
                                     
                                     <button type='button' class='edit-btn col-3'
@@ -82,7 +83,7 @@ $count=1;
         }
     }
     else{
-        $output = "<tr class='.text-uppercase'><td colspan='12' class='p-5'><h4>No data found</h4></td></tr>";
+        $output = "<tr class='.text-uppercase'><td colspan='13' class='p-5'><h4>No data found</h4></td></tr>";
     }
 
     

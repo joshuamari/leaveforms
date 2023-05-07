@@ -98,6 +98,9 @@ if ($insertStmt->rowCount() > 0) {
         elseif ($l_type == 'sleave'){
             $l_type = 'Sick Leave';
         }
+        elseif ($l_type == 'ptbleave'){
+            $l_type = 'PTB Leave';
+        }
         $status = "";
         checkStatus($l_id);
         // if(!empty($l_status)){

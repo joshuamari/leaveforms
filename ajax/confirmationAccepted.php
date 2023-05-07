@@ -51,6 +51,9 @@ switch($l_type){
     case "pleave":
         $clmn="lc_pml";
         break;
+    case "ptbleave":
+        $clmn="lc_ptbl";
+        break;
     }
 $leave_remainQ="SELECT $clmn FROM leave_confirmation WHERE lc_eid=:l_eid";
 $leave_remainStmt=$conn->prepare($leave_remainQ);

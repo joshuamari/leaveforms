@@ -378,6 +378,9 @@ function getData() {
   if (selectLeave == "paternity") {
     selectLeave = "pleave";
   }
+  if (selectLeave == "ptb") {
+    selectLeave = "ptbleave";
+  }
   $.post(
     "ajax/newDashboard.php",
     {

@@ -221,6 +221,28 @@ if (isloadedMemberForm != "load") {
         errorCheck++;
       }
     }
+    if (selectedLeave == "ptbleave") {
+      if (fPath == null) {
+        $("#pe").text("Please attach a file");
+        $("#fileUpload1").addClass(".border border-danger");
+        errorCheck++;
+      } else if (
+        extension === "jpg" ||
+        extension === "jpeg" ||
+        extension === "png" ||
+        extension === "psd" ||
+        extension === "gif" ||
+        extension === "tiff" ||
+        extension === "jfif" ||
+        extension === "pdf" ||
+        extension === "raw"
+      ) {
+      } else {
+        $("#pe").text("Please attach a valid file");
+        $("#fileUpload1").addClass(".border border-danger");
+        errorCheck++;
+      }
+    }
 
 
     // console.log(duration+"eto yon");
@@ -369,6 +391,10 @@ if (isloadedMemberForm != "load") {
       $("#endDate1").prop("disabled", true);
       $("#selectDay1 option[value=hday]").attr("disabled", true);
       $("#fileUpload1").hide();
+    }
+    if (selectedLeave == "ptbleave") {
+      counter = 6;
+      $("#fileUpload1").show();
     }
     remainingLeaves();
   });

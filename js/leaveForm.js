@@ -194,6 +194,28 @@ if (isloadedLeaveForm != "load") {
         errorCheck++;
       }
     }
+    if (selectedLeave == "ptbleave") {
+      if (fPath == null) {
+        $("#pe").text("Please attach a file");
+        $("#fileUpload").addClass(".border border-danger");
+        errorCheck++;
+      } else if (
+        extension === "jpg" ||
+        extension === "jpeg" ||
+        extension === "png" ||
+        extension === "psd" ||
+        extension === "gif" ||
+        extension === "tiff" ||
+        extension === "jfif" ||
+        extension === "pdf" ||
+        extension === "raw"
+      ) {
+      } else {
+        $("#pe").text("Please attach a valid file");
+        $("#fileUpload").addClass(".border border-danger");
+        errorCheck++;
+      }
+    }
 
     var fd = new FormData();
     fd.append("fPath", fPath);
@@ -304,6 +326,9 @@ if (isloadedLeaveForm != "load") {
       if (selectedLeave == "eleave") {
         $("#fileUpload").show();
       }
+      if (selectedLeave == "ptbleave") {
+        $("#fileUpload").show();
+      }
 
       if (selectedLeave == "mleave") {
         $("#endDate").prop("disabled", true);
@@ -412,6 +437,8 @@ if (isloadedLeaveForm != "load") {
       PaternityLeave();
     } else if (dbselLeave == "lwop") {
       leaveWOP();
+    } else if (dbselLeave == "ptbleave") {
+      PTBLeave();
     }
     $(".warn2").addClass("d-none");
   });
@@ -590,6 +617,9 @@ function showLeave() {
       break;
     case "pleave":
       selectLeave = "pleave";
+      break;
+    case "ptb":
+      selectLeave = "ptbleave";
       break;
   }
 
@@ -834,6 +864,59 @@ function PaternityLeave() {
             start += 0.125;
           }
         }, 10);
+      }
+    }
+  );
+}
+function PTBLeave() {
+  var counter = 6;
+  let progressCircular = document.querySelector(".remaining");
+  let value = document.querySelector(".remain");
+  let start = 0;
+  var empnum = empDetails["empNum"];
+  var max = 90;
+  var differ = 0;
+  var secret = 0;
+  var ml = 0;
+
+  $.post(
+    "ajax/countLeave.php",
+    {
+      l_eid: empnum,
+      counter: counter,
+      approvers: approvers,
+    },
+    function (data) {
+      ml = data;
+
+      if (ml == 0) {
+        // start = +max; //15
+        // differ = ml - start; //20
+        $(".warn2").removeClass("d-none");
+        progressCircular.style.background = `conic-gradient(#e60012 ${
+          secret * 24
+        }deg, #dc3545 0deg )`;
+
+        value.textContent = "0";
+      } else {
+        let progress = setInterval(() => {
+          progressEnd();
+
+          function progressEnd() {
+            value.textContent = `${start}`;
+
+            progressCircular.style.background = `conic-gradient(#009000 ${
+              start * 2
+            }deg, #d8d8d8 0deg)`;
+
+            if (start == ml) {
+              clearInterval(progress);
+              ml = "";
+            }
+
+            start += 0.125;
+          }
+        }, 1);
       }
     }
   );
@@ -1088,5 +1171,6 @@ function checkContractual(){
     $("select option[value*='eleave']").prop('disabled',true);
     $("select option[value*='pleave']").prop('disabled',true);
     $("select option[value*='mleave']").prop('disabled',true);
+    $("select option[value*='ptbleave']").prop('disabled',true);
   }
 }

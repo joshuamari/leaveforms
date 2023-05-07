@@ -72,7 +72,7 @@ if (isloadedLeaveConfirm != "load") {
             remarks:"1",
             sid: idGlobal,
         }, function (data) {
-            console.log(data + "hh");
+            // console.log(data + "hh");
             getData();
             leaveConfirmCount();
             $('.btn-close').click();
@@ -342,6 +342,9 @@ function getData() {
   }
   if (selectLeave == "paternity") {
     selectLeave = "pleave";
+  }
+  if (selectLeave == "ptb") {
+    selectLeave = "ptbleave";
   }
 
   $.post(
