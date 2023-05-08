@@ -262,11 +262,15 @@ foreach($yrs AS $yr){
                     case "mleave":
                         $clmn="lc_pml";
                         break;
+                    case "ptbleave":
+                        $clmn="lc_ptbl";
+                        break;
                     }
                 $vl=getLeave($clmn,$leid);
                 $sl=getLeave($clmn,$leid);
                 $el=getLeave($clmn,$leid);
                 $pml=getLeave($clmn,$leid);
+                $ptbl=getLeave($clmn,$leid);
                 switch($clmn){
                     case "lc_vl":
                         $leave_remain=$vl;
@@ -279,6 +283,9 @@ foreach($yrs AS $yr){
                         break;
                     case "lc_pml":
                         $leave_remain=$pml;
+                        break;
+                    case "lc_ptbl":
+                        $leave_remain=$ptbl;
                         break;
                     }
                 $leaveCount=$leave_remain-$l_duration;

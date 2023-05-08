@@ -102,8 +102,8 @@ $output = '';
                 if($l_type == 'pleave') {
                     $l_type = 'Paternity Leave';
                 }
-                if($l_type == 'sleave') {
-                    $l_type = 'Sick Leave';
+                if($l_type == 'ptbleave') {
+                    $l_type = 'PTB Leave';
                 }
                 
                 $output .= "<tr title='Reason: $reason'>

@@ -95,9 +95,6 @@ if ($insertStmt->rowCount() > 0) {
         elseif ($l_type == 'pleave'){
             $l_type = 'Paternity Leave';
         }
-        elseif ($l_type == 'sleave'){
-            $l_type = 'Sick Leave';
-        }
         elseif ($l_type == 'ptbleave'){
             $l_type = 'PTB Leave';
         }
