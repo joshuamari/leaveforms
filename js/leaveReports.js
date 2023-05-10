@@ -396,7 +396,12 @@ mgaentry.forEach(iVal => {
       $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).addClass("bg"+lwopClass+leavetype);
       $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(`${leavedur}`);
       if(daytype!="0"){
-        $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(0.5+"("+daytype+")");
+        if(leavedur<0.5){
+          $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(`0.25(${daytype})`);
+        }
+        else{
+          $($(`.fromHere[dataid = ${empID}]`).nextAll()[leaveday-1]).text(`0.5(${daytype})`);
+        }
       }
       
     });    

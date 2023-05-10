@@ -17,7 +17,7 @@
     }
         // $ctrlList=rtrim($empList,",");
         $ctrlList.="'$kdtPresident')";
-    $rehireQ="SELECT * FROM `emp_prof` WHERE fldActive=1 $ctrlList GROUP BY fldName HAVING COUNT(fldName)>1";
+    $rehireQ="SELECT * FROM `emp_prof` WHERE fldNick<>'' $ctrlList GROUP BY fldName HAVING COUNT(fldName)>1";
     $rehireStmt=$connkdt->query($rehireQ);
     if($rehireStmt->rowCount()>0){
         $rehireArr=$rehireStmt->fetchAll();
