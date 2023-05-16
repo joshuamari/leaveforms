@@ -12,6 +12,7 @@ $remarks= '';
 if (isset($_REQUEST['remarks'])) {
 $remarks = $_REQUEST['remarks'];
 }
+$lwopCol=array("vleave","sleave");
 $duration=0;
 $l_type="";
 $durationQ="SELECT * FROM leave_info WHERE l_id=:leaveID";
@@ -70,9 +71,11 @@ if($remarks==1){
         
         $updatelcStmt=$conn->prepare($updatelcQ);
         $updatelcStmt->execute([":l_eid"=>$l_eid]);
-        $updateliQ="UPDATE leave_info SET l_lwop=:x WHERE l_id=:leaveID";
-        $updateliStmt=$conn->prepare($updateliQ);
-        $updateliStmt->execute([":x"=>$x,":leaveID"=>$leaveID]);
+        if(in_array($l_type,$lwopCol)){
+            $updateliQ="UPDATE leave_info SET l_lwop=:x WHERE l_id=:leaveID";
+            $updateliStmt=$conn->prepare($updateliQ);
+            $updateliStmt->execute([":x"=>$x,":leaveID"=>$leaveID]);
+        }
     }
     else{
         $updatelcQ="UPDATE leave_confirmation SET $clmn=:leaveCount WHERE lc_eid=:l_eid";
