@@ -15,7 +15,7 @@ $(document).ready(function(){
   //   {
   //   },function(data,status){
   //       if(data==0){
-  //           window.location.href=rootFolder+'/welcome';
+  //           window.location.href=rootFolder+'/KDTPortalLogin';
   //       }
   //   });
 })

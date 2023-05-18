@@ -29,7 +29,7 @@ $(document).ready(function () {
       empDetails = $.parseJSON(data);
 
       if (empDetails.length < 1) {
-        window.location.href = rootFolder + "/welcome"; //if result is 0, redirect to log in page
+        window.location.href = rootFolder + "/KDTPortalLogin"; //if result is 0, redirect to log in page
       } else {
         console.log(empDetails);
         console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
