@@ -37,11 +37,11 @@ if(count($arrApprover)>0){
             $deetsArr=$deetsStmt->fetchAll();
             foreach($deetsArr AS $deets){
                 $userSN=$deets['fldSurname'];
-                // $userOL=$deets['fldOutlook'];
+                // $userOL=$deets['fldOutlook'];//pag prod
                 // $userFN="Collene Keith";
                 // $userOL="medrano_c-kdt@corp.khi.co.jp";
                 // $userSN="Joshua Mari";
-                $userOL="coquia-kdt@corp.khi.co.jp";
+                $userOL="coquia-kdt@corp.khi.co.jp";//pag testing
             }
         sendPending($userOL,$userSN,$member,$todate,$sDate,$reason);
         // foreach($memArr AS $mem){
@@ -55,7 +55,7 @@ if(count($arrApprover)>0){
         //     }
         //     $to=$userOL;
         // }
-        break;//comment pag di na testing
+        break;//comment pag prod
     }
 }
 else{
