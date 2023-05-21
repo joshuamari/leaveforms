@@ -413,7 +413,7 @@ if (isloadedMemberForm != "load") {
       $("#endDate1").val("");
       $("#reason1").val("");
       $("#fileUpload1").val("");
-      $("#duration1").val(0);
+      // $("#duration1").val(0);
 
       $("#endDate1").prop("disabled", true);
       $("#startDate1").prop("disabled", false);
@@ -526,7 +526,7 @@ function showLeave() {
   var todate = year + "-" + month + "-" + day;
 
   $.post(
-    "ajax/showLeave.php",
+    "ajax/newShowLeave.php",
     {
       eid: eid,
       selLeave: selectedLeave,
@@ -617,7 +617,7 @@ function adminCheck() {
 }
 function getMember() {
   $.post(
-    "ajax/memberShow.php",
+    "ajax/newMemberShow.php",
     {
       empRole: empDetails["empRole"],
       empNum: empDetails["empNum"],

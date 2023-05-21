@@ -4,7 +4,7 @@ require_once '../Includes/formsdb.php';
 require_once '../Includes/dbconnectkdtph.php';
 #endregion
 #region Initialize Variables
-$output='';
+$output='<option value="" disabled selected>Select Employee</option>';
 $empRole='';
 if(isset($_REQUEST['empRole'])){
     $empRole=$_REQUEST['empRole'];
