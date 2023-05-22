@@ -12,14 +12,12 @@ if (isset($_REQUEST['eNum'])) {
     $eNum = $_REQUEST['eNum'];
 }
 
+$dateF=date("Y-m");
 $datefilter='';
-$dateF= '';
-if (isset($_REQUEST['dateF'])) {
+if (!empty($_REQUEST['dateF'])) {
     $dateF = $_REQUEST['dateF'];
-    if ($dateF != ''){
-        $datefilter = "AND l_sdate LIKE '%$dateF%'";
-    }
 }
+$datefilter = "AND l_sdate LIKE '%$dateF%'";
 $card = 'all';
 if (isset($_REQUEST['card'])) {
     $card = $_REQUEST['card'];
@@ -103,6 +101,7 @@ $entryCount=0;
             $l_sdate = $entries['l_sdate'];
             $l_dtype = $entries['l_dtype'];
             $l_duration = $entries['l_duration'];
+            $l_remarks=$entries['l_remarks'];
             $duration=$l_duration;
             if($l_dtype!='0'){
                 $duration=$l_duration."($l_dtype)";
@@ -131,6 +130,10 @@ $entryCount=0;
             }
             
             checkSamePIC($l_id,$sameRoleList,$card);
+            if($l_remarks==1){
+                // $disableAccept="disabled";
+                $disableReject="disabled";
+            }
             if($card!="all"){
                 if($skip){
                     continue;

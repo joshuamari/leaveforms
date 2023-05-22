@@ -11,6 +11,12 @@ $eNum= '';
 if (isset($_REQUEST['eNum'])) {
     $eNum = $_REQUEST['eNum'];
 }
+$dateF=date("Y-m");
+$datefilter='';
+if (!empty($_REQUEST['dateF'])) {
+    $dateF = $_REQUEST['dateF'];
+}
+$datefilter = "AND l_sdate LIKE '%$dateF%'";
 $top = $_REQUEST['top'];
 $empRole= '';
 if (isset($_REQUEST['empRole'])) {
@@ -57,7 +63,7 @@ $today = date('Y-m-d');
 #endregion
 #region main dashboard
 $entryCount=0;
-    $insertQuery = "SELECT * FROM leave_info WHERE l_eid IN $dbList AND (l_remarks IS NULL OR l_remarks!=1)";
+    $insertQuery = "SELECT * FROM leave_info WHERE l_eid IN $dbList $datefilter AND (l_remarks IS NULL OR l_remarks!=1)";
     $insertStmt=$conn->query($insertQuery);
     $arr = $insertStmt->fetchAll();
     if ($insertStmt->rowCount() > 0) {

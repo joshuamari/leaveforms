@@ -212,6 +212,7 @@ if (isloaded != "load") {
 
   $(document).on('change', '#filterDate' , function(){
     getData();
+    countDashboard()
    
   });
 
@@ -419,12 +420,14 @@ function countPending() {
   var eNum = empDetails["empNum"];
   var empRole = empDetails["empRole"];
   var top = "2";
+  var dateFilter = $("#filterDate").val();
   $.post(
     "ajax/newCountDashboard.php",
     {
       top: top,
       empRole: empRole,
       eNum: eNum,
+      dateF: dateFilter
     },
     function (data) {
       $(".card-title-pending").html(data);
@@ -435,6 +438,7 @@ function countPending() {
 function countAccepted() {
   var eNum = empDetails["empNum"];
   var empRole = empDetails["empRole"];
+  var dateFilter = $("#filterDate").val();
   var top = "1";
   $.post(
     "ajax/newCountDashboard.php",
@@ -442,6 +446,7 @@ function countAccepted() {
       top: top,
       empRole: empRole,
       eNum: eNum,
+      dateF: dateFilter
     },
     function (data) {
       $(".card-title-accepted").html(data);
@@ -452,12 +457,14 @@ function countRejected() {
   var eNum = empDetails["empNum"];
   var empRole = empDetails["empRole"];
   var top = "0";
+  var dateFilter = $("#filterDate").val();
   $.post(
     "ajax/newCountDashboard.php",
     {
       top: top,
       empRole: empRole,
       eNum: eNum,
+      dateF: dateFilter
     },
     function (data) {
       $(".card-title-rejected").html(data);
@@ -468,12 +475,14 @@ function countAll() {
   var eNum = empDetails["empNum"];
   var empRole = empDetails["empRole"];
   var top = "3";
+  var dateFilter = $("#filterDate").val();
   $.post(
     "ajax/newCountDashboard.php",
     {
       top: top,
       empRole: empRole,
       eNum: eNum,
+      dateF: dateFilter
     },
     function (data) {
       $(".card-title-all").html(data);
