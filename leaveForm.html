@@ -30,15 +30,23 @@
       //     console.log("version: " + result);
       //   },
       // });
-      var busterCall = ["js/main.js","css/index.css","css/bootstrap.min.css","js/leaveForm.js","css/leaveForm.css"];
-        $.post("ajax/getVersion.php", {
-            busterCall : busterCall,
-            titleName: "KDT Leave Form"
+      var busterCall = [
+        "js/main.js",
+        "css/index.css",
+        "css/bootstrap.min.css",
+        "js/leaveForm.js",
+        "css/leaveForm.css",
+      ];
+      $.post(
+        "ajax/getVersion.php",
+        {
+          busterCall: busterCall,
+          titleName: "KDT Leave Form",
         },
-            function (data) {
-            $('head').html(data);
-            }
-        );
+        function (data) {
+          $("head").html(data);
+        }
+      );
     </script>
     <!--#endregion -->
   </head>
@@ -70,14 +78,17 @@
               class="px-4 py-3 position-relative"
               style="display: grid; gap: 20px"
               id="lfModalStatus"
-            >
-              
-            </div>
+            ></div>
           </div>
           <div class="modal-footer">
-            <div class="d-flex flex-row me-auto" style="vertical-align: middle;">
-              <i class='bx bxs-info-circle text-secondary' style="font-size: 21px;"></i>
-              <small class="m-0 text-secondary">Hover rejected to see reason</small>
+            <div class="d-flex flex-row me-auto" style="vertical-align: middle">
+              <i
+                class="bx bxs-info-circle text-secondary"
+                style="font-size: 21px"
+              ></i>
+              <small class="m-0 text-secondary"
+                >Hover rejected to see reason</small
+              >
             </div>
             <button
               type="button"
@@ -191,9 +202,7 @@
                           <option value="" disabled selected>
                             SELECT LEAVE
                           </option>
-                          <option value="ptbleave">
-                            PTB LEAVE
-                          </option>
+                          <option value="ptbleave">PTB LEAVE</option>
                           <option value="eleave" id="end">
                             EMERGENCY LEAVE
                           </option>
@@ -226,21 +235,24 @@
             <div class="bottom-left col-12 p-3 mb-3 try shadow">
               <div class="mx-2 mt-3 mb-1 row">
                 <div class="col-12 col-lg-8">
-                  <h3 class="m-0 ">My Booked Leaves</h3>
+                  <h3 class="m-0">My Booked Leaves</h3>
                   <div
-                    class="d-flex flex-row me-auto position-relative mt-1  overflow-hidden"
-                    style="vertical-align: bottom;">
-                      <i class="bx bxs-info-circle text-secondary"style="font-size: 21px"></i>
-                      <small class="m-0 text-secondary">Click each status to see more information</small>
+                    class="d-flex flex-row me-auto position-relative mt-1 overflow-hidden"
+                    style="vertical-align: bottom"
+                  >
+                    <i
+                      class="bx bxs-info-circle text-secondary"
+                      style="font-size: 21px"
+                    ></i>
+                    <small class="m-0 text-secondary"
+                      >Click each status to see more information</small
+                    >
                   </div>
                 </div>
-                
+
                 <div class="col-12 col-lg-4">
                   <div class="datefilter1 form-group d-inline my-3">
-                    <label
-                      class="form-label"
-                    >Start Date
-                    </label>
+                    <label class="form-label">Start Date </label>
                     <input
                       type="month"
                       class="form-control"
@@ -250,7 +262,6 @@
                   </div>
                 </div>
               </div>
-              
 
               <div class="bot-left col-12 my-3">
                 <table class="table table-hover text-center table-condensed">
@@ -394,9 +405,9 @@
                   role="alert"
                 ></span>
               </div>
-              
+
               <div class="col-12 mt-3 d-none" id="hdSelection">
-                <label for="selectShift" class="form-label">Shift Type</label>
+                <label for="selectShift" class="form-label">Leave Period</label>
                 <select id="selectShift" class="form-select" required>
                   <option value="" disabled selected>Select Shift</option>
                   <option>AM</option>
@@ -493,12 +504,11 @@
                   required
                 />
                 <span
-                class="col-12 mt-1 alert-danger text-danger"
-                id="pe"
-                role="alert"
-              ></span>
+                  class="col-12 mt-1 alert-danger text-danger"
+                  id="pe"
+                  role="alert"
+                ></span>
               </span>
-              
 
               <!--- file upload end -->
 

@@ -132,15 +132,15 @@ $(document).ready(function () {
     });
   })
   
-  $(document).on('search', '#searchbar', function(){
+  $(document).on('search', '#lc_searchbar', function(){
       getData();
   });
   
-  $(document).on('keyup', '#searchbar', function(){
+  $(document).on('keyup', '#lc_searchbar', function(){
       getData();
   });
   
-  $(document).on('keypress', '#searchbar', function(e){ //searchbox validation
+  $(document).on('keypress', '#lc_searchbar', function(e){ //searchbox validation
       var key = e.keyCode;
   
       if (!((key >= 65 && key <= 90)//uppercase letters
@@ -163,7 +163,7 @@ $(document).ready(function () {
   
   function getData() {
     $.ajaxSetup({async: false});
-    var search = $("#searchbar").val();
+    var search = $("#lc_searchbar").val();
     var sort = '';
     var eGrp=$('#group-select').val();
     if ($("#orderByEmpNum").hasClass("desc")) {

@@ -38,7 +38,7 @@ if($empNum==$kdtPresident){
     }
 }
 else{
-    $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>='$empRole') AND fldGroup IN $myGroups";
+    $mgaEmpQ="SELECT * FROM emp_prof WHERE fldEmployeeNum NOT IN (SELECT fldEmployeeNum FROM formspic WHERE fldRole>'$empRole') AND fldGroup IN $myGroups AND fldEmployeeNum!='$empNum' AND fldActive=1";
     $mgaEmpStmt=$connkdt->query($mgaEmpQ);
     $mgaEmpArr=$mgaEmpStmt->fetchAll();
     foreach($mgaEmpArr AS $mgaEmp){
@@ -49,7 +49,7 @@ $dbList=rtrim($dbList,",");
 $dbList.=")";
 #endregion
 #region Query Members
-$memQ = "SELECT * FROM emp_prof WHERE fldEmployeeNum IN $dbList";
+$memQ = "SELECT * FROM emp_prof WHERE fldEmployeeNum IN $dbList ORDER BY fldEmployeeNum";
 $memStmt=$connkdt->query($memQ);
 $memArr=$memStmt->fetchAll();
 foreach($memArr AS $mem){

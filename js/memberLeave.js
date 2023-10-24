@@ -87,7 +87,7 @@ if (isloadedMemberForm != "load") {
     var spinner = `<div class="spinner-border" role="status">
     <span class="visually-hidden">Loading...</span>
   </div> Please wait..`;
-  
+
     $(this).attr("disabled", true);
     // console.log("button clicked");
     var selectedEmp = $("#selectEmp").val();
@@ -102,7 +102,7 @@ if (isloadedMemberForm != "load") {
     var upload = $("#fileUpload1").val();
     var extension = upload.split("/").pop().split(".")[1];
     var selSvId = empDetails["empNum"];
-    var shiftSel = $('#selectShift1').val();
+    var shiftSel = $("#selectShift1").val();
 
     var errorCheck = 0;
 
@@ -126,7 +126,7 @@ if (isloadedMemberForm != "load") {
     //UNCOMMENT PAG MAY AM PM NA
     // if (selectedDay == 'hday') {
     //   if(shiftSel == null){
-    //     $("#p10").text("Please select Shift type");
+    //     $("#p10").text("Please select Leave Period");
     //     $("#selectShift1").addClass(".border border-danger");
     //     errorCheck++;
     //   }
@@ -244,7 +244,6 @@ if (isloadedMemberForm != "load") {
       }
     }
 
-
     // console.log(duration+"eto yon");
 
     var fd = new FormData();
@@ -258,33 +257,33 @@ if (isloadedMemberForm != "load") {
     fd.append("eDate", eDate);
     fd.append("reason", reason);
     fd.append("selSvId", selSvId);
-    fd.append("shift", shiftSel);//bago to shift type lagay sa php
+    fd.append("shift", shiftSel); //bago to Leave Period lagay sa php
 
     console.log(errorCheck);
-    $.ajaxSetup({async: false});
-    var conflict=0;
-      $.post("ajax/checkConflict.php",
+    $.ajaxSetup({ async: false });
+    var conflict = 0;
+    $.post(
+      "ajax/checkConflict.php",
       {
         empNum: eid,
         sDate: sDate,
-        eDate: eDate
+        eDate: eDate,
       },
-        function (data) {
-          conflict=data.trim();
-          console.log(conflict)
-        }
-      );
-      if(conflict!="0"){
-        alert(conflict);
-        $(this).attr("disabled", false);
-        return;
+      function (data) {
+        conflict = data.trim();
+        console.log(conflict);
       }
-    $.ajaxSetup({async: true});
+    );
+    if (conflict != "0") {
+      alert(conflict);
+      $(this).attr("disabled", false);
+      return;
+    }
+    $.ajaxSetup({ async: true });
     if (errorCheck > 0) {
       $(this).attr("disabled", false);
       return;
     } else {
-
       $(this).html(spinner);
       $.ajax({
         url: "ajax/apply.php",
@@ -293,16 +292,14 @@ if (isloadedMemberForm != "load") {
         contentType: false,
         cache: false,
         processData: false,
-      }).done((Response)=>{
-        $(this).text('Apply');
+      }).done((Response) => {
+        $(this).text("Apply");
         // console.log(Response);
-          $("#appliedModal").modal("show");
-          $("#btn-clear").click();
-          $(this).attr("disabled", false);
-          $('#hdSelection1').addClass('d-none');
-      })
-
-
+        $("#appliedModal").modal("show");
+        $("#btn-clear").click();
+        $(this).attr("disabled", false);
+        $("#hdSelection1").addClass("d-none");
+      });
 
       //   success: function (data) {
       //     console.log(data);
@@ -341,7 +338,7 @@ if (isloadedMemberForm != "load") {
     $("#startDate1").attr("disabled", true);
     $("#endDate1").attr("disabled", true);
     $("#reason1").attr("disabled", true);
-    $('#hdSelection1').addClass('d-none');
+    $("#hdSelection1").addClass("d-none");
     $("#selectShift1").removeClass(".border border-danger");
   });
   //Leave type selection
@@ -406,7 +403,7 @@ if (isloadedMemberForm != "load") {
     $("#selectDay1").removeClass(".border border-danger");
     $("#duration1,#selectShift1").val("");
     $("#p2").text("");
-    $('#hdSelection1').addClass('d-none');
+    $("#hdSelection1").addClass("d-none");
 
     if ($("#selectDay1").val() != null) {
       $("#startDate1").val("");
@@ -427,7 +424,7 @@ if (isloadedMemberForm != "load") {
         $(".startgroup").removeClass("col-6").addClass("col-12");
         $("#p3").removeClass("col-6").addClass("col-12");
         $("#duration1").val(0.5);
-        $('#hdSelection1').removeClass('d-none');
+        $("#hdSelection1").removeClass("d-none");
       }
       BusinessDate();
     }
@@ -480,7 +477,7 @@ if (isloadedMemberForm != "load") {
     $("#fileUpload1").removeClass(".border border-danger");
   });
 
-  $(document).on('change', '#selectShift1', function () {
+  $(document).on("change", "#selectShift1", function () {
     $("#p10").text("");
     $("#selectShift1").removeClass(".border border-danger");
   });

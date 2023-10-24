@@ -14,12 +14,12 @@ date_default_timezone_set('Asia/Manila');
 
 #region main
 //TRUNCATE MUNA
-$truncQ="TRUNCATE leave_confirmation";
-$truncStmt=$conn->query($truncQ);
+$truncQ = "TRUNCATE leave_confirmation";
+$truncStmt = $conn->query($truncQ);
 //
 
 //TAPOS RESET SA DEC2022 START COUNT
-$revertQ="INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl`, `lc_el`, `lc_pml`) VALUES
+$revertQ = "INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl`, `lc_el`, `lc_pml`) VALUES
 (1, 8, 10, 30, 5, 0),
 (2, 10, 2.25, 30, 5, 0),
 (3, 18, 2, 30, 5, 0),
@@ -217,151 +217,188 @@ $revertQ="INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl`,
 (195, 494, 0, 0, 0, 0),
 (196, 495, 0, 0, 0, 0),
 (197, 496, 0, 0, 0, 0),
-(198, 20003, 0, 0, 0, 0)";
-$revertStmt=$conn->query($revertQ);
+(198, 20003, 0, 0, 0, 0),
+(199, 497, 0, 0, 0, 0),
+(200, 498, 0, 0, 0, 0),
+(201, 499, 0, 0, 0, 0),
+(202, 500, 0, 0, 0, 0),
+(203, 501, 0, 0, 0, 0),
+(204, 502, 0, 0, 0, 0),
+(205, 503, 0, 0, 0, 0),
+(206, 504, 0, 0, 0, 0),
+(207, 505, 0, 0, 0, 0),
+(208, 506, 0, 0, 0, 0),
+(209, 507, 0, 0, 0, 0),
+(210, 508, 0, 0, 0, 0),
+(211, 509, 0, 0, 0, 0),
+(212, 510, 0, 0, 0, 0),
+(213, 511, 0, 0, 0, 0),
+(214, 513, 0, 0, 0, 0)
+";
+$revertStmt = $conn->query($revertQ);
 //
-$startMonth="2022-12-01";
-$currentMonth=date("Y-m-01");
-$yrs=array();
-while($startMonth<=$currentMonth){
-    $yearLike=substr($startMonth,0,7);
-    array_push($yrs,$yearLike);
-    $startMonth=date("Y-m-01",strtotime($startMonth."+ 1 month"));
+$startMonth = "2022-12-01";
+$currentMonth = date("Y-m-01");
+$yrs = array();
+while ($startMonth <= $currentMonth) {
+    $yearLike = substr($startMonth, 0, 7);
+    array_push($yrs, $yearLike);
+    $startMonth = date("Y-m-01", strtotime($startMonth . "+ 1 month"));
 }
-$count=1;
-foreach($yrs AS $yr){
+$count = 1;
+foreach ($yrs as $yr) {
+    $noEarn = array();
     $insertQuery = "SELECT * FROM leave_info WHERE l_remarks=1 AND l_type IN ('vleave','sleave') AND l_sdate LIKE '%$yr%' ORDER BY l_sdate ASC";
-    $insertStmt=$conn->query($insertQuery);
+    $insertStmt = $conn->query($insertQuery);
     $arr = $insertStmt->fetchAll();
     if ($insertStmt->rowCount() > 0) {
-            foreach($arr as $entries) {
-                $l_id = $entries['l_id'];
-                $leid = $entries['l_eid'];
-                $l_type = $entries['l_type'];
-                $l_sdate=$entries['l_sdate'];
-                $l_edate=$entries['l_edate'];
-                $l_dtype=$entries['l_dtype'];
-                $l_duration=0.5;
-                if($l_dtype==0){
-                    $l_duration = getDuration($l_sdate,$l_edate);
-                }
-                $clmn="";
-                switch($l_type){
-                    case "vleave":
-                        $clmn="lc_vl";
-                        break;
-                    case "sleave":
-                        $clmn="lc_sl";
-                        break;
-                    case "eleave":
-                        $clmn="lc_el";
-                        break;
-                    case "pleave":
-                        $clmn="lc_pml";
-                        break;
-                    case "mleave":
-                        $clmn="lc_pml";
-                        break;
-                    case "ptbleave":
-                        $clmn="lc_ptbl";
-                        break;
-                    }
-                $vl=getLeave($clmn,$leid);
-                $sl=getLeave($clmn,$leid);
-                $el=getLeave($clmn,$leid);
-                $pml=getLeave($clmn,$leid);
-                $ptbl=getLeave($clmn,$leid);
-                switch($clmn){
-                    case "lc_vl":
-                        $leave_remain=$vl;
-                        break;
-                    case "lc_sl":
-                        $leave_remain=$sl;
-                        break;
-                    case "lc_el":
-                        $leave_remain=$el;
-                        break;
-                    case "lc_pml":
-                        $leave_remain=$pml;
-                        break;
-                    case "lc_ptbl":
-                        $leave_remain=$ptbl;
-                        break;
-                    }
-                $leaveCount=$leave_remain-$l_duration;
-                $x=0;
-                if($leaveCount<0){
-                    $x=abs($leaveCount);
-                    $updatelcQ="UPDATE leave_confirmation SET $clmn=0 WHERE lc_eid=:l_eid";
-                    $updatelcStmt=$conn->prepare($updatelcQ);
-                    $updatelcStmt->execute([":l_eid"=>$leid]);
-                    $updateliQ="UPDATE leave_info SET l_lwop=:x WHERE l_id=:leaveID";
-                    $updateliStmt=$conn->prepare($updateliQ);
-                    $updateliStmt->execute([":x"=>$x,":leaveID"=>$l_id]);
-                }
-                else{
-                    $updatelcQ="UPDATE leave_confirmation SET $clmn=:leaveCount WHERE lc_eid=:l_eid";
-                    $updatelcStmt=$conn->prepare($updatelcQ);
-                    $updatelcStmt->execute([":leaveCount"=>$leaveCount,":l_eid"=>$leid]);
-
-                    $updateliQ="UPDATE leave_info SET l_lwop=0 WHERE l_id=:leaveID";
-                    $updateliStmt=$conn->prepare($updateliQ);
-                    $updateliStmt->execute([":leaveID"=>$l_id]);
-                }
-                // echo "$l_id,$leid,$vl,$sl,$leaveCount<br>";
+        foreach ($arr as $entries) {
+            $l_id = $entries['l_id'];
+            $leid = $entries['l_eid'];
+            $l_type = $entries['l_type'];
+            $l_sdate = $entries['l_sdate'];
+            $l_edate = $entries['l_edate'];
+            $l_dtype = $entries['l_dtype'];
+            $l_duration = 0.5;
+            if ($l_dtype == 0) {
+                $l_duration = getDuration($l_sdate, $l_edate);
             }
+            $clmn = "";
+            switch ($l_type) {
+                case "vleave":
+                    $clmn = "lc_vl";
+                    break;
+                case "sleave":
+                    $clmn = "lc_sl";
+                    break;
+                case "eleave":
+                    $clmn = "lc_el";
+                    break;
+                case "pleave":
+                    $clmn = "lc_pml";
+                    break;
+                case "mleave":
+                    $clmn = "lc_pml";
+                    break;
+                case "ptbleave":
+                    $clmn = "lc_ptbl";
+                    break;
+            }
+            $vl = getLeave($clmn, $leid);
+            $sl = getLeave($clmn, $leid);
+            $el = getLeave($clmn, $leid);
+            $pml = getLeave($clmn, $leid);
+            $ptbl = getLeave($clmn, $leid);
+            switch ($clmn) {
+                case "lc_vl":
+                    if (($smonth != $emonth)) {
+                        $leave_remain = $vl + 1.25;
+                        array_push($noEarn, $leid);
+                    } else {
+                        $leave_remain = $vl;
+                    }
+                    break;
+                case "lc_sl":
+                    $leave_remain = $sl;
+                    break;
+                case "lc_el":
+                    $leave_remain = $el;
+                    break;
+                case "lc_pml":
+                    $leave_remain = $pml;
+                    break;
+                case "lc_ptbl":
+                    $leave_remain = $ptbl;
+                    break;
+            }
+            $leaveCount = $leave_remain - $l_duration;
+            $x = 0;
+            if ($leaveCount < 0) {
+                $x = abs($leaveCount);
+                $updatelcQ = "UPDATE leave_confirmation SET $clmn=0 WHERE lc_eid=:l_eid";
+                $updatelcStmt = $conn->prepare($updatelcQ);
+                $updatelcStmt->execute([":l_eid" => $leid]);
+                $updateliQ = "UPDATE leave_info SET l_lwop=:x WHERE l_id=:leaveID";
+                $updateliStmt = $conn->prepare($updateliQ);
+                $updateliStmt->execute([":x" => $x, ":leaveID" => $l_id]);
+            } else {
+                $updatelcQ = "UPDATE leave_confirmation SET $clmn=:leaveCount WHERE lc_eid=:l_eid";
+                $updatelcStmt = $conn->prepare($updatelcQ);
+                $updatelcStmt->execute([":leaveCount" => $leaveCount, ":l_eid" => $leid]);
+
+                $updateliQ = "UPDATE leave_info SET l_lwop=0 WHERE l_id=:leaveID";
+                $updateliStmt = $conn->prepare($updateliQ);
+                $updateliStmt->execute([":leaveID" => $l_id]);
+            }
+            // echo "$l_id,$leid,$vl,$sl,$leaveCount<br>";
         }
-        if($count<count($yrs)){
-            require "leaveAccumulation.php";
-        }
-        $count++;
     }
-    
+    if ($count < count($yrs)) {
+        require "leaveAccumulation.php";
+    }
+    $count++;
+}
+
 #endregion
 
 #region function
 
-function getLeave($typ,$eid){
-    GLOBAL $conn;
-    $leave_remain=0;
-    
-    $leave_remainQ="SELECT $typ FROM leave_confirmation WHERE lc_eid=:l_eid";
-    $leave_remainStmt=$conn->prepare($leave_remainQ);
-    $leave_remainStmt->execute([":l_eid"=>$eid]);
-    $leave_remain=$leave_remainStmt->fetchColumn();
+function getLeave($typ, $eid)
+{
+    global $conn;
+    $leave_remain = 0;
+
+    $leave_remainQ = "SELECT $typ FROM leave_confirmation WHERE lc_eid=:l_eid";
+    $leave_remainStmt = $conn->prepare($leave_remainQ);
+    $leave_remainStmt->execute([":l_eid" => $eid]);
+    $leave_remain = $leave_remainStmt->fetchColumn();
     return $leave_remain;
 }
-function getDuration($sdate,$edate){
-    $countDur=0;
-    if(!empty($sdate)){
-        while($sdate<=$edate){
-            if(isWorkDay($sdate)){
+function getDuration($sdate, $edate)
+{
+    $countDur = 0;
+    if (!empty($sdate)) {
+        while ($sdate <= $edate) {
+            if (isWorkDay($sdate)) {
                 $countDur++;
             }
-            $sdate = date("Y-m-d",strtotime($sdate."+1 day"));
+            $sdate = date("Y-m-d", strtotime($sdate . "+1 day"));
         }
     }
     return $countDur;
 }
-function isWorkDay($selDate){
-    GLOBAL $connkdt;
-    $isWorkday=TRUE;
-    if(date('N', strtotime($selDate)) >= 6){
-        $isWorkday=FALSE;
+function isWorkDay($selDate)
+{
+    global $connkdt;
+    $isWorkday = TRUE;
+    if (date('N', strtotime($selDate)) >= 6) {
+        $isWorkday = FALSE;
     }
-    $workDayQ="SELECT fldHolidayType FROM kdtholiday WHERE fldDate=:selDate AND fldLocation='KDT'";
-    $workDayStmt=$connkdt->prepare($workDayQ);
-    $workDayStmt->execute([":selDate"=>$selDate]);
-    $workDayType=$workDayStmt->fetchColumn();
-    if($workDayStmt->rowCount()>0){
-        if($workDayType!="2"){
-            $isWorkday=FALSE;
-        }
-        else{
-            $isWorkday=TRUE;
+    $workDayQ = "SELECT fldHolidayType FROM kdtholiday WHERE fldDate=:selDate AND fldLocation='KDT'";
+    $workDayStmt = $connkdt->prepare($workDayQ);
+    $workDayStmt->execute([":selDate" => $selDate]);
+    $workDayType = $workDayStmt->fetchColumn();
+    if ($workDayStmt->rowCount() > 0) {
+        if ($workDayType != "2") {
+            $isWorkday = FALSE;
+        } else {
+            $isWorkday = TRUE;
         }
     }
     return $isWorkday;
 }
+function checkMaternity($empNum)
+{
+    global $conn;
+    global $currentDate;
+    $curDateMonth = date("Y-m-d", $currentDate);
+    $vool = FALSE;
+    $mlQ = "SELECT * FROM leave_info WHERE l_eid=:empNum AND l_type='mleave' AND (:curDateMonth BETWEEN leave_info.l_sdate AND leave_info.l_edate) AND l_remarks=1";
+    $mlStmt = $conn->prepare($mlQ);
+    $mlStmt->execute(["empNum" => $empNum, ":curDateMonth" => $curDateMonth]);
+    if ($mlStmt->rowCount() > 0) {
+        $vool = TRUE;
+    }
+    return $vool;
+}
 #endregion
-?>

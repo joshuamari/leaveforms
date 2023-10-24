@@ -29,15 +29,23 @@
       //     console.log("version: " + result);
       //   },
       // });
-      var busterCall = ["js/main.js","css/index.css","css/bootstrap.min.css","js/memberLeave.js","css/leaveForm.css"];
-        $.post("ajax/getVersion.php", {
-            busterCall : busterCall,
-            titleName: "Member Leave Form"
+      var busterCall = [
+        "js/main.js",
+        "css/index.css",
+        "css/bootstrap.min.css",
+        "js/memberLeave.js",
+        "css/leaveForm.css",
+      ];
+      $.post(
+        "ajax/getVersion.php",
+        {
+          busterCall: busterCall,
+          titleName: "Member Leave Form",
         },
-            function (data) {
-            $('head').html(data);  
-            }
-        );
+        function (data) {
+          $("head").html(data);
+        }
+      );
     </script>
     <!--#endregion -->
   </head>
@@ -69,11 +77,7 @@
           <div class="modal-body">
             <div class="row">
               <div class="justify-content-center text-center">
-                <a>
-                  <img
-                    src="images/smile.png"
-                    width="100"
-                /></a>
+                <a> <img src="images/smile.png" width="100" /></a>
               </div>
 
               <div class="justify-content-center text-center">
@@ -101,7 +105,7 @@
 
     <!-- ---------------------------modal end -->
 
-    <div class="home-content-lform position-relative">   
+    <div class="home-content-lform position-relative">
       <div class="breadcrumbar text-start p-2">
         <h5 class="page-title pt-3">Leave Form for Member</h5>
         <ol class="breadcrumb">
@@ -154,14 +158,13 @@
                   >
                 </div>
                 <div class="input-group col-12">
-                  <select class="form-select" id="selectEmp" required>
-                  </select>
+                  <select class="form-select" id="selectEmp" required></select>
                 </div>
                 <span
-                class="col-12 mb-1 alert-danger text-danger"
-                id="p9"
-                role="alert"
-              ></span>
+                  class="col-12 mb-1 alert-danger text-danger"
+                  id="p9"
+                  role="alert"
+                ></span>
               </div>
 
               <div class="col-lg-4 col-sm-12 col-md-4 mt-3">
@@ -181,8 +184,6 @@
                 </div>
               </div>
 
-              
-
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
                 <label for="selectLeave1" class="form-label">Leave Type</label>
                 <div class="input-group">
@@ -195,10 +196,10 @@
                   </select>
                 </div>
                 <span
-                class="col-12 mb-1 alert-danger text-danger"
-                id="p1"
-                role="alert"
-              ></span>
+                  class="col-12 mb-1 alert-danger text-danger"
+                  id="p1"
+                  role="alert"
+                ></span>
               </div>
 
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
@@ -212,10 +213,7 @@
                   placeholder="0"
                   disabled
                 />
-                
               </div>
-
-              
 
               <div class="col-xl-6 col-md-6 col-sm-6 col-lg-6 mt-3">
                 <label for="selectDay1" class="form-label">Day Type</label>
@@ -245,9 +243,11 @@
                   role="alert"
                 ></span>
               </div>
-              
+
               <div class="col-12 mt-3 d-none" id="hdSelection1">
-                <label for="selectShift1" class="form-label">Shift Type</label>
+                <label for="selectShift1" class="form-label"
+                  >Leave Period</label
+                >
                 <select id="selectShift1" class="form-select" required>
                   <option value="" disabled selected>Select Shift</option>
                   <option>AM</option>
@@ -299,13 +299,11 @@
                 >
                 <textarea class="form-control" id="reason1" rows="3"></textarea>
                 <span
-                class="col-12 mt-1 alert-danger text-danger"
-                id="p5"
-                role="alert"
-              ></span>
+                  class="col-12 mt-1 alert-danger text-danger"
+                  id="p5"
+                  role="alert"
+                ></span>
               </div>
-
-              
 
               <span class="input-group mt-3">
                 <input

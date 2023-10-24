@@ -88,7 +88,7 @@ if (isloadedLeaveForm != "load") {
     var fPath = $("#fileUpload")[0].files[0];
     var upload = $("#fileUpload").val();
     var extension = upload.split("/").pop().split(".")[1];
-    var shiftSel = $('#selectShift').val();
+    var shiftSel = $("#selectShift").val();
     var errorCheck = 0;
 
     if (selectedLeave == null) {
@@ -102,9 +102,9 @@ if (isloadedLeaveForm != "load") {
       $("#selectDay").addClass(".border border-danger");
       errorCheck++;
     }
-    if (selectedDay == 'hday') {
-      if(shiftSel == null){
-        $("#p9").text("Please select Shift type");
+    if (selectedDay == "hday") {
+      if (shiftSel == null) {
+        $("#p9").text("Please select Leave Period");
         $("#selectShift").addClass(".border border-danger");
         errorCheck++;
       }
@@ -230,54 +230,57 @@ if (isloadedLeaveForm != "load") {
     fd.append("selSvId", selSvId);
     fd.append("shift", shiftSel);
     console.log(errorCheck);
-    $.ajaxSetup({async: false});
-    var conflict=0;
-      $.post("ajax/checkConflict.php",
+    $.ajaxSetup({ async: false });
+    var conflict = 0;
+    $.post(
+      "ajax/checkConflict.php",
       {
         empNum: eid,
         sDate: sDate,
-        eDate: eDate
+        eDate: eDate,
       },
-        function (data) {
-          conflict=data.trim();
-        }
-      );
-      if(conflict!="0"){
-        alert(conflict);
-        $(this).attr("disabled", false);
-        $("#btn-clear").attr("disabled", false);
-        return;
+      function (data) {
+        conflict = data.trim();
       }
-    $.ajaxSetup({async: true});
+    );
+    if (conflict != "0") {
+      alert(conflict);
+      $(this).attr("disabled", false);
+      $("#btn-clear").attr("disabled", false);
+      return;
+    }
+    $.ajaxSetup({ async: true });
     if (errorCheck > 0) {
       $("#btn-clear").attr("disabled", false);
       $(this).attr("disabled", false);
       return;
     } else {
       $(this).html(spinner);
-        $.ajax({
-          url: "ajax/apply.php",
-          method: "POST",
-          data: fd,
-          contentType: false,
-          cache: false,
-          processData: false,
-          success: function (data) {
-            VacLeave();
-            showLeave();
-            SickLeave();
-            $("#btn-clear").attr("disabled", false);
-            $("#btn-apply").attr("disabled", false);
-            $("#btn-apply").text('Apply');
-            $('#hdSelection').addClass('d-none');
-            $("#btn-clear").click();
-          }
-        });
+      $.ajax({
+        url: "ajax/apply.php",
+        method: "POST",
+        data: fd,
+        contentType: false,
+        cache: false,
+        processData: false,
+        success: function (data) {
+          VacLeave();
+          showLeave();
+          SickLeave();
+          $("#btn-clear").attr("disabled", false);
+          $("#btn-apply").attr("disabled", false);
+          $("#btn-apply").text("Apply");
+          $("#hdSelection").addClass("d-none");
+          $("#btn-clear").click();
+        },
+      });
     }
   });
   //Clear button
   $(document).on("click", "#btn-clear", function () {
-    $("#selectLeave,#selectDay,#startDate,#endDate,#reason,#duration,#selectShift").val("");
+    $(
+      "#selectLeave,#selectDay,#startDate,#endDate,#reason,#duration,#selectShift"
+    ).val("");
 
     $("#p1,#p2,#p3,#p4,#p5,#pe,#p8,#p9").text("");
     $("#selectLeave").removeClass(".border border-danger");
@@ -295,7 +298,7 @@ if (isloadedLeaveForm != "load") {
     $("#startDate").prop("disabled", true);
     $("#endDate").prop("disabled", true);
     $("#reason").prop("disabled", true);
-    $('#hdSelection').addClass('d-none');
+    $("#hdSelection").addClass("d-none");
   });
 
   //Leave type selection
@@ -343,7 +346,7 @@ if (isloadedLeaveForm != "load") {
     var selectedDay = $("#selectDay").val();
     $("#selectDay").removeClass(".border border-danger");
     $("#p2").text("");
-    $('#hdSelection').addClass('d-none');
+    $("#hdSelection").addClass("d-none");
 
     if ($("#selectDay").val() != null) {
       $("#startDate").val("");
@@ -360,7 +363,7 @@ if (isloadedLeaveForm != "load") {
         $(".startgroup").removeClass("col-6").addClass("col-12");
         $("#p3").removeClass("col-6").addClass("col-12");
         $("#duration").val(0.5);
-        $('#hdSelection').removeClass('d-none'); 
+        $("#hdSelection").removeClass("d-none");
       }
       BusinessDate();
     }
@@ -484,7 +487,7 @@ if (isloadedLeaveForm != "load") {
       }
     );
   });
-  $(document).on("change","#filterDate1", function(){
+  $(document).on("change", "#filterDate1", function () {
     showLeave();
   });
 
@@ -493,7 +496,7 @@ if (isloadedLeaveForm != "load") {
     $("#fileUpload").removeClass(".border border-danger");
   });
 
-  $(document).on('change', '#selectShift', function () {
+  $(document).on("change", "#selectShift", function () {
     $("#p9").text("");
     $("#selectShift").removeClass(".border border-danger");
   });
@@ -628,10 +631,10 @@ function showLeave() {
     {
       eid: eid,
       sort: sort,
-      empRole:empDetails['empRole'],
+      empRole: empDetails["empRole"],
       empGroup: empGroup,
       leave: selectLeave,
-      datefil:datefil
+      datefil: datefil,
     },
     function (data) {
       $("tbody").html(data);
@@ -1164,13 +1167,13 @@ function getDigitToFormat(val) {
 
   return val.toString();
 }
-function checkContractual(){
-  var ctrls=['20001','20002'];
-  if(ctrls.includes(empDetails['empNum'])){
-    $("select option[value*='sleave']").prop('disabled',true);
-    $("select option[value*='eleave']").prop('disabled',true);
-    $("select option[value*='pleave']").prop('disabled',true);
-    $("select option[value*='mleave']").prop('disabled',true);
-    $("select option[value*='ptbleave']").prop('disabled',true);
+function checkContractual() {
+  var ctrls = ["20001", "20002"];
+  if (ctrls.includes(empDetails["empNum"])) {
+    $("select option[value*='sleave']").prop("disabled", true);
+    $("select option[value*='eleave']").prop("disabled", true);
+    $("select option[value*='pleave']").prop("disabled", true);
+    $("select option[value*='mleave']").prop("disabled", true);
+    $("select option[value*='ptbleave']").prop("disabled", true);
   }
 }
