@@ -118,6 +118,9 @@ $today = date('Y-m-d');
                 if($l_type == 'ptbleave') {
                     $l_type = 'PTB Leave';
                 }
+                if($l_type == 'lleave') {
+                    $l_type = 'Long Leave';
+                }
                 $reason=stringify($reason);
                 $output .= "<tr title='Reason: $reason'>
                 <td class='col-1'>
@@ -224,4 +227,3 @@ function stringify($string){
 }
 #endregion
 echo $output;
-?>

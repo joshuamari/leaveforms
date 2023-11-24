@@ -15,26 +15,6 @@ var empDetails = [];
 var approvers = "";
 var homeCard;
 $(document).ready(function () {
-  // let list = document.querySelectorAll('.navigation li');
-
-  // function activeLink() {
-  //     list.forEach((item) =>
-  //     item.classList.remove('hovered'));
-  //     this.classList.add('hovered');
-  // }
-  // list.forEach((item) =>
-  // item.addEventListener('mouseover',activeLink));
-
-  //menu toggle
-  // let toggle = document.querySelector('.toggle');
-  // let navigation = document.querySelector('.navigation');
-  // let main = document.querySelector('.main');
-
-  // toggle.onclick = function(){
-  //     navigation.classList.toggle('active');
-  //     main.classList.toggle('active');
-  // }
-
   //////////izzaprank button///////////////
 
   // $(function() {
@@ -57,9 +37,6 @@ $(document).ready(function () {
       if (empDetails.length < 1) {
         window.location.href = rootFolder + "/KDTPortalLogin"; //if result is 0, redirect to log in page
       } else {
-        // console.log(empDetails);
-        // console.log("logged in: employee#"+empDetails['empNum']);//if result is not 0, store employee number in global variable
-        // console.log("logged in : firstname"+empDetails['empFName']+" "+empDetails['empSName']);
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
         $(".hello-user").text(empDetails["empFName"]);
@@ -70,7 +47,6 @@ $(document).ready(function () {
         ConfirmCheck();
         ifSmallScreen();
         getApprover();
-        // $("#active-cards").click();
         showCards();
       }
     },
@@ -110,20 +86,11 @@ if (isloadedKdtForm != "load") {
   // console.log(sidebarBtn);
   sidebarBtn.addEventListener("click", () => {
     $(".sidebar").toggleClass("close");
-    console.log("pinindot");
   });
   sidebarBtn2.addEventListener("click", () => {
     $(".sidebar").addClass("close");
   });
 
-  // $(document).on('click','.bx-menu',function(){
-  //   $('.sidebar').toggleClass('close');
-  //   console.log('click')
-  // });
-  // $('.bx-menu').click(function(){
-  //   $('.sidebar').toggleClass('close');
-  //   console.log('click')
-  // });
   $(document).on("click", "#leaveform", function () {
     $("#home-content").load("leaveForm.html");
   });
@@ -294,7 +261,6 @@ function reportAccess() {
       empNum: empDetails["empNum"],
     },
     function (data) {
-      console.log(data);
       var access = $.parseJSON(data);
       if (access) {
         $("#leavereport").show();

@@ -44,15 +44,6 @@ $(document).ready(function () {
       if (empDetails.length < 1) {
         window.location.href = rootFolder + "/KDTPortalLogin"; //if result is 0, redirect to log in page
       } else {
-        // console.log(empDetails);
-        // console.log("logged in: employee#" + empDetails["empRole"]);
-        // console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
-        // console.log(
-        //   "logged in : firstname" +
-        //     empDetails["empFName"] +
-        //     " " +
-        //     empDetails["empSName"]
-        // );
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
       }
@@ -138,7 +129,6 @@ if (isloadedLeaveReports != "load") {
   });
 
   $(document).on("click", "#btn-print", function () {
-    console.log("PRINT TABLE");
     $("#mainTable").append(
       "<tr id='fromHereAdd' class='border-0' rowspan='2' ><td colspan='100' class='border-0'></tr>",
       $("#totalTable").html()
@@ -155,7 +145,6 @@ if (isloadedLeaveReports != "load") {
       monthNames[getMonth - 1]
     } ${getYear} Attendance Report`;
 
-    console.log(getTitle);
     sessionStorage.setItem("fromReport", getTable);
     sessionStorage.setItem("pangtitle", getTitle);
 
@@ -202,7 +191,6 @@ function getGroups() {
       empNum: empDetails["empNum"],
     },
     function (data, status) {
-      console.log(data);
       $("#grp").html(data);
       $("#grp").prop("selectedIndex", 0);
       getMembers();
@@ -348,8 +336,6 @@ function getWeekends() {
       weekend.push(x);
     }
   }
-  // console.log(newdt);
-  // console.log(weekend);
 
   $($(".fromHere").nextAll()).remove();
   $($(".fromTotal").nextAll()).remove();
@@ -488,8 +474,8 @@ function placeEntries(mgaentry) {
         lwopVl += 1 - parseFloat($(element).text());
       }
       if (
-        $(element).text().includes("PM") &&
-        $(element).text().includes("AM") &&
+        ($(element).text().includes("PM") ||
+          $(element).text().includes("AM")) &&
         parseFloat($(element).text()) < 1
       ) {
         lwopVl += 0.5 - parseFloat($(element).text());

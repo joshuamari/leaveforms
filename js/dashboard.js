@@ -25,18 +25,15 @@ $(document).ready(function () {
         $("#eid").val(empDetails["empNum"]);
         $("#ename").val(empDetails["empFName"] + " " + empDetails["empSName"]);
 
-        card ="pending";
+        card = "pending";
         $(".pending").addClass("active");
         getData();
         leaveToday();
         countDashboard();
         adminCheck();
-        
-       
       }
     },
   });
-
 });
 
 var tooltipTriggerList = [].slice.call(
@@ -84,14 +81,12 @@ if (isloaded != "load") {
         stat: stat,
       },
       function (data) {
-        
         getData();
         leaveToday();
         countDashboard();
-        
+
         $(".btn-close").click();
         $("#closeview").click();
-        
       }
     );
   });
@@ -100,71 +95,70 @@ if (isloaded != "load") {
     idGlobal = $(this).attr("data-sid");
     // console.log("pinindto")
   });
-  $(document).on("click", ".reject-confirm", function () {//BAGO DITOOOOOOOOOOOOOOOOOOOOO
+  $(document).on("click", ".reject-confirm", function () {
+    //BAGO DITOOOOOOOOOOOOOOOOOOOOO
     var spinner = `<div class="spinner-border" role="status" style="height:12px;width:12px;">
     <span class="visually-hidden">Loading...</span>
     </div> Please wait..`;
     $(this).attr("disabled", true);
-    $('#cancel-reject').attr("disabled", true);
+    $("#cancel-reject").attr("disabled", true);
     var empId = empDetails["empNum"];
-    var rejectReason = $('#rejectReasondashboard').val();
+    var rejectReason = $("#rejectReasondashboard").val();
     var errorCheck = 0;
-    
 
-    if (rejectReason == '' || Number.isInteger(parseFloat(rejectReason))){
-      $('#p5').text('Please input valid reason');
-      $('#rejectReasondashboard').addClass(".border border-danger");
+    if (rejectReason == "" || Number.isInteger(parseFloat(rejectReason))) {
+      $("#p5").text("Please input valid reason");
+      $("#rejectReasondashboard").addClass(".border border-danger");
       errorCheck++;
-  }
-
-  var dat = new FormData();
-  dat.append("empId", empId);
-  dat.append("sid", idGlobal);
-  dat.append("rejectReason",rejectReason);
-  dat.append("stat", stat);
-  
-  if (errorCheck > 0) {
-    $(this).attr("disabled", false);
-    $('#cancel-reject').attr("disabled", false);
-      return;
     }
-  else {
-    $(this).html(spinner);
-    $.ajax({
-      url: "ajax/newStatus.php",
-      method: "POST",
-      data: dat,
+
+    var dat = new FormData();
+    dat.append("empId", empId);
+    dat.append("sid", idGlobal);
+    dat.append("rejectReason", rejectReason);
+    dat.append("stat", stat);
+
+    if (errorCheck > 0) {
+      $(this).attr("disabled", false);
+      $("#cancel-reject").attr("disabled", false);
+      return;
+    } else {
+      $(this).html(spinner);
+      $.ajax({
+        url: "ajax/newStatus.php",
+        method: "POST",
+        data: dat,
         contentType: false,
         cache: false,
-        processData: false,        
-      }).done((Response)=>{
-        $(this).text('Apply');
+        processData: false,
+      }).done((Response) => {
+        $(this).text("Apply");
         getData();
         leaveToday();
         countDashboard();
-        $('#rejectReasondashboard').val("");
+        $("#rejectReasondashboard").val("");
         $(this).attr("disabled", false);
-        $('#cancel-reject').attr("disabled", false);
-        
+        $("#cancel-reject").attr("disabled", false);
+
         $(".btn-close").click();
         $("#closeview").click();
       });
     }
   });
 
-  $(document).on('click','#rejectReasondashboard', function(){
-    $('#p5').text('');
-    $('#rejectReasondashboard').removeClass(".border border-danger");
+  $(document).on("click", "#rejectReasondashboard", function () {
+    $("#p5").text("");
+    $("#rejectReasondashboard").removeClass(".border border-danger");
   });
 
-  $(document).on('click', '#cancel-reject', function(){
-    $('#p5').text('');
-    $('#rejectReasondashboard').removeClass(".border border-danger");
+  $(document).on("click", "#cancel-reject", function () {
+    $("#p5").text("");
+    $("#rejectReasondashboard").removeClass(".border border-danger");
   });
 
-  $(document).on('click', '#cancel-reject1', function(){
-    $('#p5').text('');
-    $('#rejectReasondashboard').removeClass(".border border-danger");
+  $(document).on("click", "#cancel-reject1", function () {
+    $("#p5").text("");
+    $("#rejectReasondashboard").removeClass(".border border-danger");
   });
 
   $(document).on("click", "#c-pending", function () {
@@ -210,16 +204,15 @@ if (isloaded != "load") {
     getData();
   });
 
-  $(document).on('change', '#filterDate' , function(){
+  $(document).on("change", "#filterDate", function () {
     getData();
-    countDashboard()
-   
+    countDashboard();
   });
 
   $(document).on("click", "#view-attachment", function () {
     var getBody = $(this).parents()[2];
     id_attachment = $(getBody).attr("data-sid");
-    var ext='';
+    var ext = "";
     $.post(
       "ajax/viewAttachment.php",
       {
@@ -227,8 +220,8 @@ if (isloaded != "load") {
       },
       function (data) {
         // $("#loaded-attachment").attr("src", data);
-        ext=(data.trim()).split('.')[1];
-        switch(ext){
+        ext = data.trim().split(".")[1];
+        switch (ext) {
           case "pdf":
             window.open(data);
             break;
@@ -257,12 +250,12 @@ if (isloaded != "load") {
   //       sid: id_attachment,
   //     },
   //     function (data) {
-         
+
   //       samArr = ['Uploads/488/asim.png', 'Uploads/488/image_DA.png'];
   //       dlength = samArr.length;
-        
+
   //       for(var i=0; i<dlength; i++){
-  //         $("#btnPrv").prop('disabled', false); 
+  //         $("#btnPrv").prop('disabled', false);
   //         $("#btnNxt").prop('disabled', false);
   //         if(dlength > 1){
   //           $("#btnPrv").removeClass("d-none");
@@ -287,13 +280,13 @@ if (isloaded != "load") {
   //           $("#loaded-attachment").attr("src", samArr[next]);
   //           if(next = dlength){
   //             $("#btnNxt").prop('disabled', true);
-  //             $("#btnPrv").prop('disabled', false); 
+  //             $("#btnPrv").prop('disabled', false);
   //           }
   //           next++;
   //           prev = next-2;
 
   //         });
-  
+
   //         }
   //         if(dlength==1){
   //           $("#loaded-attachment").attr("src", samArr[0]);
@@ -305,7 +298,7 @@ if (isloaded != "load") {
   //   );
   // });
 
-  $(document).on('click', '#backToview', function () {
+  $(document).on("click", "#backToview", function () {
     $("#attachment").modal("hide");
     $("#viewModal").modal("show");
   });
@@ -314,11 +307,10 @@ if (isloaded != "load") {
   //   $(this).toggleClass("desc");
   //   getData();
   // });
-  $(document).on("click", '#orderByDateStart', function () {
+  $(document).on("click", "#orderByDateStart", function () {
     $(this).toggleClass("desc");
     getData();
-  })
-
+  });
 
   $(document).on("search", "#searchbar", function () {
     getData();
@@ -358,7 +350,7 @@ function getData() {
   var dateFilter = $("#filterDate").val();
   var eNum = empDetails["empNum"];
   var empRole = empDetails["empRole"];
-  if($('#orderByDateStart').hasClass("desc")) {
+  if ($("#orderByDateStart").hasClass("desc")) {
     sort1 = 0;
   } else {
     sort1 = 1;
@@ -382,6 +374,9 @@ function getData() {
   if (selectLeave == "ptb") {
     selectLeave = "ptbleave";
   }
+  if (selectLeave == "long") {
+    selectLeave = "lleave";
+  }
   $.post(
     "ajax/newDashboard.php",
     {
@@ -396,7 +391,6 @@ function getData() {
     function (data) {
       // console.log(data)
       $(".leaveApp-body").html(data);
-      
     }
   );
 }
@@ -407,7 +401,7 @@ function leaveToday() {
     "ajax/whosleave.php",
     {
       viewMode: 0,
-      empRole: empDetails['empRole'],
+      empRole: empDetails["empRole"],
       eNum: eNum,
     },
     function (data) {
@@ -427,7 +421,7 @@ function countPending() {
       top: top,
       empRole: empRole,
       eNum: eNum,
-      dateF: dateFilter
+      dateF: dateFilter,
     },
     function (data) {
       $(".card-title-pending").html(data);
@@ -446,7 +440,7 @@ function countAccepted() {
       top: top,
       empRole: empRole,
       eNum: eNum,
-      dateF: dateFilter
+      dateF: dateFilter,
     },
     function (data) {
       $(".card-title-accepted").html(data);
@@ -464,7 +458,7 @@ function countRejected() {
       top: top,
       empRole: empRole,
       eNum: eNum,
-      dateF: dateFilter
+      dateF: dateFilter,
     },
     function (data) {
       $(".card-title-rejected").html(data);
@@ -482,7 +476,7 @@ function countAll() {
       top: top,
       empRole: empRole,
       eNum: eNum,
-      dateF: dateFilter
+      dateF: dateFilter,
     },
     function (data) {
       $(".card-title-all").html(data);
@@ -509,4 +503,3 @@ function adminCheck() {
     }
   );
 }
-

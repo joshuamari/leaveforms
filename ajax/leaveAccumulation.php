@@ -30,6 +30,11 @@ if (date("Y-m-d", $currentDate) == "2023-04-01") {
     $newBalQ = "UPDATE leave_confirmation SET lc_vl=15 WHERE lc_eid=20002";
     $newBalStmt = $conn->query($newBalQ);
 }
+
+if (date("Y-m-d", $currentDate) == "2023-07-01") {
+    $newBalQ = "UPDATE leave_confirmation SET lc_vl=15 WHERE lc_eid=20001";
+    $newBalStmt = $conn->query($newBalQ);
+}
 //#endregion
 
 $hiredQuery = "SELECT fldEmployeeNum,fldDateHired,fldName,fldGender FROM emp_prof WHERE fldNick<>'' $ctrlList";
@@ -59,18 +64,17 @@ if ($hiredStmt->rowCount() > 0) {
             $sladd = 1.5; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
             $vladd = 1.25; //PAPALITAN TO GALING DB SOON TINATAMAD LANG AKO NGAYON
         }
-        if ($currentDate == $ninemonthsDate) {
+        if ($currentDate == $ninemonthsDate && !in_array($ename, $rehire)) {
             $sladd = 3.75;
             $vladd = 3.75;
         }
-        if ($eGender == "F" && checkMaternity($eNum)) {
+        if (checkNoEarn($eNum)) {
             $sladd = 0;
             $vladd = 0;
         }
         if (in_array($eNum, $noEarn)) {
             $vladd = 0;
         }
-
         $getQuery = "SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
         $getStmt = $conn->query($getQuery);
         if ($getStmt->rowCount() > 0) {

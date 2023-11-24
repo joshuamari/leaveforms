@@ -15,10 +15,6 @@ var empDetails = [];
 var userLogin = ""; //Initialize employee number login
 
 $(document).ready(function () {
-  //event upon loading of whole document
-
-  console.log("js connected");
-
   $("#fileUpload1").hide();
   $("#p6").hide();
 
@@ -31,14 +27,6 @@ $(document).ready(function () {
       if (empDetails.length < 1) {
         window.location.href = rootFolder + "/KDTPortalLogin"; //if result is 0, redirect to log in page
       } else {
-        console.log(empDetails);
-        console.log("logged in: employee#" + empDetails["empNum"]); //if result is not 0, store employee number in global variable
-        console.log(
-          "logged in : firstname" +
-            empDetails["empFName"] +
-            " " +
-            empDetails["empSName"]
-        );
         $("#selectSv").val(
           empDetails["empFName"] + " " + empDetails["empSName"]
         );
@@ -56,8 +44,6 @@ $(document).ready(function () {
     async: false,
   });
   getMember();
-
-  // takenLeave();
 });
 
 var isloadedMemberForm = isloadedMemberForm || "test";
@@ -89,7 +75,6 @@ if (isloadedMemberForm != "load") {
   </div> Please wait..`;
 
     $(this).attr("disabled", true);
-    // console.log("button clicked");
     var selectedEmp = $("#selectEmp").val();
     var eid = $("#enum").val();
     var selectedLeave = $("#selectLeave1").val();
@@ -243,9 +228,28 @@ if (isloadedMemberForm != "load") {
         errorCheck++;
       }
     }
-
-    // console.log(duration+"eto yon");
-
+    if (selectedLeave == "lleave") {
+      if (fPath == null) {
+        $("#pe").text("Please attach a file");
+        $("#fileUpload1").addClass(".border border-danger");
+        errorCheck++;
+      } else if (
+        extension === "jpg" ||
+        extension === "jpeg" ||
+        extension === "png" ||
+        extension === "psd" ||
+        extension === "gif" ||
+        extension === "tiff" ||
+        extension === "jfif" ||
+        extension === "pdf" ||
+        extension === "raw"
+      ) {
+      } else {
+        $("#pe").text("Please attach a valid file");
+        $("#fileUpload1").addClass(".border border-danger");
+        errorCheck++;
+      }
+    }
     var fd = new FormData();
     fd.append("fPath", fPath);
     fd.append("selectedEmp", selectedEmp);
@@ -259,7 +263,6 @@ if (isloadedMemberForm != "load") {
     fd.append("selSvId", selSvId);
     fd.append("shift", shiftSel); //bago to Leave Period lagay sa php
 
-    console.log(errorCheck);
     $.ajaxSetup({ async: false });
     var conflict = 0;
     $.post(
@@ -271,7 +274,6 @@ if (isloadedMemberForm != "load") {
       },
       function (data) {
         conflict = data.trim();
-        console.log(conflict);
       }
     );
     if (conflict != "0") {
@@ -294,23 +296,11 @@ if (isloadedMemberForm != "load") {
         processData: false,
       }).done((Response) => {
         $(this).text("Apply");
-        // console.log(Response);
         $("#appliedModal").modal("show");
         $("#btn-clear").click();
         $(this).attr("disabled", false);
         $("#hdSelection1").addClass("d-none");
       });
-
-      //   success: function (data) {
-      //     console.log(data);
-      //     $("#appliedModal").modal("show");
-      //     $("#btn-clear").click();
-      //     $(this).attr("disabled", false);
-      //   },
-      //   error: function () {
-      //     alert("Error occured please try again");
-      //   },
-      // });
     }
   });
   //Clear button
@@ -393,6 +383,10 @@ if (isloadedMemberForm != "load") {
       counter = 6;
       $("#fileUpload1").show();
     }
+    if (selectedLeave == "lleave") {
+      counter = 7;
+      $("#fileUpload1").show();
+    }
     remainingLeaves();
   });
 
@@ -437,7 +431,7 @@ if (isloadedMemberForm != "load") {
     $("#endDate1").removeClass(".border border-danger");
     $("#duration1").removeClass(".border border-danger");
     $("#p4,#p8").text("");
-    dateValidation(this); //BAGO RIN TO
+    dateValidation(); //BAGO RIN TO
   });
 
   $(document).on("change", "#startDate1", function () {
@@ -465,7 +459,7 @@ if (isloadedMemberForm != "load") {
     $("#duration1").removeClass(".border border-danger");
     $("#p3,#p4,#p8").text("");
 
-    dateValidation(this);
+    dateValidation();
   });
 
   $(document).on("keypress", "#reason1", function () {
@@ -494,7 +488,6 @@ function getBusinessDatesCount(startDate1, endDate1) {
       dtEnd: endDate1,
     },
     function (data) {
-      // console.log(data)
       $("#duration1").val(data);
     }
   );
@@ -553,7 +546,7 @@ function dateValidation() {
   }
 
   var minDate = year + "-" + month + "-" + day;
-  $("#startDate1").attr("min", minDate);
+  // $("#startDate1").attr("min", minDate);
 }
 // count business days only
 function BusinessDate() {

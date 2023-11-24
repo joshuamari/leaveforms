@@ -9,13 +9,13 @@ date_default_timezone_set('Asia/Manila');
 #endregion
 
 #region initialize variables
-$datefil= '';
-$dFilter="";
-if(!empty($_POST['datefil'])){
-    $datefil= $_POST['datefil'];
-    $dFilter=" AND l_sdate LIKE '%$datefil%'";
+$datefil = '';
+$dFilter = "";
+if (!empty($_POST['datefil'])) {
+    $datefil = $_POST['datefil'];
+    $dFilter = " AND l_sdate LIKE '%$datefil%'";
 }
-$sort= '';
+$sort = '';
 if (isset($_REQUEST['sort'])) {
     $sort = $_REQUEST['sort'];
 }
@@ -32,24 +32,24 @@ if (isset($_REQUEST['empRole'])) {
     $empRole = $_REQUEST['empRole'];
 }
 $leave = '';
-$leaveStmt='';
+$leaveStmt = '';
 if (isset($_REQUEST['leave'])) {
     $leave = $_REQUEST['leave'];
-    if ($leave != 'all'){
+    if ($leave != 'all') {
         $leaveStmt = "AND l_type='$leave'";
     }
 }
 $output = "";
 $sortdate = 'DESC';
-if($sort == 1){
+if ($sort == 1) {
     $sortdate = 'ASC';
 }
 #endregion
 
 #region main
 $insertQuery = "SELECT * FROM leave_info WHERE l_eid=:eid $leaveStmt $dFilter ORDER BY l_file $sortdate";
-$insertStmt=$conn->prepare($insertQuery);
-$insertStmt->execute([':eid'=>$eid]);
+$insertStmt = $conn->prepare($insertQuery);
+$insertStmt->execute([':eid' => $eid]);
 
 if ($insertStmt->rowCount() > 0) {
     while ($rowShow = $insertStmt->fetch()) {
@@ -59,44 +59,39 @@ if ($insertStmt->rowCount() > 0) {
         $l_edate = $rowShow['l_edate'];
         $l_dtype = $rowShow['l_dtype'];
         $l_duration = $rowShow['l_duration'];
-        $duration=$l_duration;
-        if($l_dtype!='0'){
-            $duration=$l_duration."($l_dtype)";
+        $duration = getDuration($l_sdate, $l_edate);
+        if ($l_dtype != '0') {
+            $duration = $l_duration . "($l_dtype)";
         }
         $l_reason = $rowShow['l_reason'];
         $todate = $rowShow['l_file'];
         $l_remarks = $rowShow['l_remarks'];
 
-        if($l_remarks==NULL){
+        if ($l_remarks == NULL) {
             $l_remarks = "Waiting for Confirmation";
-        }
-        else if($l_remarks==1){
+        } else if ($l_remarks == 1) {
             $l_remarks = "Confirmed";
+        } else {
+            $l_remarks = "Cancelled: " . $l_remarks;
         }
-        else{
-            $l_remarks = "Cancelled: ".$l_remarks;
-        }
-        $status ="";
+        $status = "";
 
 
 
-        if ($l_type == 'vleave'){
+        if ($l_type == 'vleave') {
             $l_type = 'Vacation Leave';
-        }
-        elseif ($l_type == 'sleave'){
+        } elseif ($l_type == 'sleave') {
             $l_type = 'Sick Leave';
-        }
-        elseif ($l_type == 'eleave'){
+        } elseif ($l_type == 'eleave') {
             $l_type = 'Emergency Leave';
-        }
-        elseif ($l_type == 'mleave'){
+        } elseif ($l_type == 'mleave') {
             $l_type = 'Maternity Leave';
-        }
-        elseif ($l_type == 'pleave'){
+        } elseif ($l_type == 'pleave') {
             $l_type = 'Paternity Leave';
-        }
-        elseif ($l_type == 'ptbleave'){
+        } elseif ($l_type == 'ptbleave') {
             $l_type = 'PTB Leave';
+        } elseif ($l_type == 'lleave') {
+            $l_type = 'Long Leave';
         }
         $status = "";
         checkStatus($l_id);
@@ -122,16 +117,16 @@ if ($insertStmt->rowCount() > 0) {
         // <td>".$status."</td><td>".$l_remarks."</td>
         // </tr>";
         // }
-        if(strpos($status,'Rejected')!==FALSE){
-            $l_remarks="Rejected by leaders";
+        if (strpos($status, 'Rejected') !== FALSE) {
+            $l_remarks = "Rejected by leaders";
         }
-        if(strpos($status,'Pending')!==FALSE){
-            $l_remarks="Waiting for confirmation";
+        if (strpos($status, 'Pending') !== FALSE) {
+            $l_remarks = "Waiting for confirmation";
         }
-        $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
-        <td>".$status."</td><td>".$l_remarks."</td>
+        $output .= "<tr><td>" . $l_type . "</td><td>" . $todate . "</td><td>" . $duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
+        <td>" . $status . "</td><td>" . $l_remarks . "</td>
         </tr>";
-        
+
         // $output .= "<tr><td>" . $l_type . "</td><td>". $todate ."</td><td>" . $l_duration . "</td><td>" . $l_sdate . "</td><td>" . $l_edate . "</td><td>" . $l_reason . "</td>
         // <td>".$status."</td><td>".$l_remarks."</td>
         // </tr>";
@@ -142,20 +137,21 @@ if ($insertStmt->rowCount() > 0) {
 #endregion
 
 #region function
-function checkStatus($lid){
-    GLOBAL $status;
-    GLOBAL $conn;
-    GLOBAL $eid;
+function checkStatus($lid)
+{
+    global $status;
+    global $conn;
+    global $eid;
     $status = "<span class='badge bg-warning' data-sid='$lid'>Pending</span>";
-    $accpt=0;
-    $deny=0;
-    $req=getRequired();
-    $accptQ="SELECT * FROM leave_accept WHERE fldLeaveID='$lid'";
-    $accptStmt=$conn->query($accptQ);
-    $arr=$accptStmt->fetchAll();
-    foreach($arr AS $linfo){
-        $stat=$linfo['fldAccept'];
-        switch($stat){
+    $accpt = 0;
+    $deny = 0;
+    $req = getRequired();
+    $accptQ = "SELECT * FROM leave_accept WHERE fldLeaveID='$lid'";
+    $accptStmt = $conn->query($accptQ);
+    $arr = $accptStmt->fetchAll();
+    foreach ($arr as $linfo) {
+        $stat = $linfo['fldAccept'];
+        switch ($stat) {
             case "0":
                 $deny++;
                 break;
@@ -164,40 +160,40 @@ function checkStatus($lid){
                 break;
         }
     }
-    if($deny>=$req){
+    if ($deny >= $req) {
         $status = "<span class='badge bg-danger' data-sid='$lid'>Rejected</span>";
-    } 
-    if($accpt>=$req){
-        $status ="<span class='badge bg-success' data-sid='$lid'>Accepted</span>";
-    }   
-    $confQ="SELECT l_remarks FROM leave_info WHERE l_id='$lid'";
-    $confStmt=$conn->query($confQ);
-    $conf=$confStmt->fetchColumn();
-    if($conf==1){
-        $status="<span class='badge bg-success' data-sid='$lid'>Accepted</span>";
+    }
+    if ($accpt >= $req) {
+        $status = "<span class='badge bg-success' data-sid='$lid'>Accepted</span>";
+    }
+    $confQ = "SELECT l_remarks FROM leave_info WHERE l_id='$lid'";
+    $confStmt = $conn->query($confQ);
+    $conf = $confStmt->fetchColumn();
+    if ($conf == 1) {
+        $status = "<span class='badge bg-success' data-sid='$lid'>Accepted</span>";
     }
 }
-function getRequired(){
-    GLOBAL $empRole;
-    GLOBAL $empGroup;
+function getRequired()
+{
+    global $empRole;
+    global $empGroup;
     #region temporary condition
     #region old array
     // $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
     // $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
     #endregion
     #region dm sir brix
-    $nonP3=[];
-    $nonP2=['ACT','ADM','CIV','CRY','CHE','EE','PIP'];
+    $nonP3 = [];
+    $nonP2 = ['ACT', 'ADM', 'CIV', 'CRY', 'CHE', 'EE', 'PIP'];
     #endregion
-    if(in_array($empGroup,$nonP3) || in_array($empGroup,$nonP2)){
-        $mgaOne=["1","2","3","4"];
+    if (in_array($empGroup, $nonP3) || in_array($empGroup, $nonP2)) {
+        $mgaOne = ["1", "2", "3", "4"];
+    } else {
+        $mgaOne = ["2", "3", "4"];
     }
-    else{
-        $mgaOne=["2","3","4"];
-    }
-    $required=2;
-    if(in_array($empRole,$mgaOne)){
-        $required=1;
+    $required = 2;
+    if (in_array($empRole, $mgaOne)) {
+        $required = 1;
     }
     #endregion
     #region revert original
@@ -209,7 +205,39 @@ function getRequired(){
     #endregion
     return $required;
 }
+function isWorkDay($selDate)
+{
+    global $connkdt;
+    $isWorkday = TRUE;
+    if (date('N', strtotime($selDate)) >= 6) {
+        $isWorkday = FALSE;
+    }
+    $workDayQ = "SELECT fldHolidayType FROM kdtholiday WHERE fldDate=:selDate AND fldLocation='KDT'";
+    $workDayStmt = $connkdt->prepare($workDayQ);
+    $workDayStmt->execute([":selDate" => $selDate]);
+    $workDayType = $workDayStmt->fetchColumn();
+    if ($workDayStmt->rowCount() > 0) {
+        if ($workDayType != "2") {
+            $isWorkday = FALSE;
+        } else {
+            $isWorkday = TRUE;
+        }
+    }
+    return $isWorkday;
+}
+function getDuration($sdate, $edate)
+{
+    $countDur = 0;
+    if (!empty($sdate)) {
+        while ($sdate <= $edate) {
+            if (isWorkDay($sdate)) {
+                $countDur++;
+            }
+            $sdate = date("Y-m-d", strtotime($sdate . "+1 day"));
+        }
+    }
+    return $countDur;
+}
 #endregion
 
 echo $output;
-?>

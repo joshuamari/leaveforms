@@ -2,7 +2,7 @@
 require_once '../Includes/formsdb.php';
 $l_eid =  $_REQUEST['l_eid'];
 $counter = $_REQUEST['counter'];
-switch($counter){
+switch ($counter) {
     case 1:
         $newcounter = 'lc_sl';
         break;
@@ -21,7 +21,11 @@ switch($counter){
     case 6:
         $newcounter = 'lc_ptbl';
         break;
-    }
+
+    case 7:
+        die("N/A");
+        break;
+}
 
 
 
@@ -49,8 +53,7 @@ $insertQuery = "SELECT `$newcounter` FROM leave_confirmation WHERE lc_eid=:l_eid
 
 
 
-$insertStmt=$conn->prepare($insertQuery);
-$insertStmt->execute([':l_eid'=>$l_eid]);
+$insertStmt = $conn->prepare($insertQuery);
+$insertStmt->execute([':l_eid' => $l_eid]);
 $output = $insertStmt->fetchColumn();
-    echo $output;
-?>
+echo $output;

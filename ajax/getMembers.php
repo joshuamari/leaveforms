@@ -26,7 +26,7 @@ $output = '';
 #endregion
 
 #region Main
-$memQ = "SELECT * FROM emp_prof WHERE $grpStmt fldNick<>'' AND (fldResignDate IS NULL OR fldResignDate>('$datesel'))";
+$memQ = "SELECT * FROM emp_prof WHERE $grpStmt fldNick<>'' AND (fldResignDate IS NULL OR fldResignDate='0000-00-00' OR fldResignDate>('$datesel'))";
 $memStmt = $connkdt->query($memQ);
 $memArr = $memStmt->fetchAll();
 foreach ($memArr as $mem) {

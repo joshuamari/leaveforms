@@ -30,7 +30,7 @@ foreach ($durArr as $lDetails) {
     $lwop = $lDetails['l_lwop'];
     $l_file = $lDetails['l_file'];
     if ($l_type != "mleave") {
-        checkForHoliday();
+        checkForHoliday($lstart, $lend);
     }
 }
 
@@ -54,6 +54,9 @@ switch ($l_type) {
         break;
     case "ptbleave":
         $clmn = "lc_ptbl";
+        break;
+    case "lleave":
+        goto dito_kana;
         break;
 }
 $leave_remainQ = "SELECT $clmn FROM leave_confirmation WHERE lc_eid=:l_eid";
@@ -101,31 +104,50 @@ if ($remarks == 1) {
 #endregion
 
 #region main
+dito_kana:
 $confirmQ = "UPDATE leave_info SET l_remarks=:remarks WHERE l_id=:leaveID";
 $confirmStmt = $conn->prepare($confirmQ);
 $confirmStmt->execute([":remarks" => $remarks, ":leaveID" => $leaveID]);
 if ($remarks != 1) {
-    include "rejectNotif.php";
+    // include "rejectNotif.php";
 }
-echo "test";
 #endregion
 
 #region function
-function checkForHoliday()
+function checkForHoliday($dStart, $dEnd)
+{
+    global $conn;
+    global $leaveID;
+    $countDur = 0;
+    if (!empty($dStart)) {
+        while ($dStart <= $dEnd) {
+            if (isWorkDay($dStart)) {
+                $countDur++;
+            }
+            $dStart = date("Y-m-d", strtotime($dStart . "+1 day"));
+        }
+    }
+    $udQ = "UPDATE leave_info SET l_duration='$countDur' WHERE l_id='$leaveID'";
+    $conn->query($udQ);
+}
+function isWorkDay($selDate)
 {
     global $connkdt;
-    global $conn;
-    global $lstart;
-    global $lend;
-    global $duration;
-    global $leaveID;
-    $holCountQ = "SELECT COUNT(*) FROM kdtholiday WHERE (fldDate >= '$lstart' AND fldDate<='$lend')";
-    $holCountStmt = $connkdt->query($holCountQ);
-    if ($holCountStmt->rowCount() > 0) {
-        $holCount = $holCountStmt->fetchColumn();
-        $duration -= $holCount;
-        $udQ = "UPDATE leave_info SET l_duration='$duration' WHERE l_id='$leaveID'";
-        $udStmt = $conn->query($udQ);
+    $isWorkday = TRUE;
+    if (date('N', strtotime($selDate)) >= 6) {
+        $isWorkday = FALSE;
     }
+    $workDayQ = "SELECT fldHolidayType FROM kdtholiday WHERE fldDate=:selDate AND fldLocation='KDT'";
+    $workDayStmt = $connkdt->prepare($workDayQ);
+    $workDayStmt->execute([":selDate" => $selDate]);
+    $workDayType = $workDayStmt->fetchColumn();
+    if ($workDayStmt->rowCount() > 0) {
+        if ($workDayType != "2") {
+            $isWorkday = FALSE;
+        } else {
+            $isWorkday = TRUE;
+        }
+    }
+    return $isWorkday;
 }
 #endregion

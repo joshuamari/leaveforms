@@ -141,6 +141,8 @@ $counts="0";
                     $l_type = 'Sick Leave';
                 }if($l_type == 'ptbleave') {
                     $l_type = 'PTB Leave';
+                }if($l_type == 'lleave') {
+                    $l_type = 'Long Leave';
                 }
 
                 $output .= "<tr><td>" . $l_ename . "</td><td>" . $l_type . "</td><td>" . $l_file . "</td>
@@ -232,4 +234,3 @@ function getRequired($empid){
     #endregion
 }
 #endregion
-?>

@@ -8,7 +8,7 @@ require_once '../Includes/dbconnectkdtph.php';
 date_default_timezone_set('Asia/Manila');
 #endregion
 
-#region initialize variables
+#region initialize variables`
 
 #endregion
 
@@ -139,7 +139,7 @@ $revertQ = "INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl
 (117, 406, 4.25, 30, 5, 0),
 (118, 407, 10, 30, 5, 0),
 (119, 409, 2.75, 30, 5, 0),
-(120, 410, 5.25, 30, 5, 0),
+(120, 410, 5.25, 30, 5, 7),
 (121, 411, 2.75, 30, 5, 0),
 (122, 412, 5, 30, 5, 0),
 (123, 413, 2.25, 30, 5, 0),
@@ -233,7 +233,8 @@ $revertQ = "INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl
 (211, 509, 0, 0, 0, 0),
 (212, 510, 0, 0, 0, 0),
 (213, 511, 0, 0, 0, 0),
-(214, 513, 0, 0, 0, 0)
+(214, 513, 0, 0, 0, 0),
+(215, 514, 0, 0, 0, 0)
 ";
 $revertStmt = $conn->query($revertQ);
 //
@@ -258,6 +259,8 @@ foreach ($yrs as $yr) {
             $l_type = $entries['l_type'];
             $l_sdate = $entries['l_sdate'];
             $l_edate = $entries['l_edate'];
+            $smonth = date('m', strtotime($l_sdate));
+            $emonth = date('m', strtotime($l_edate));
             $l_dtype = $entries['l_dtype'];
             $l_duration = 0.5;
             if ($l_dtype == 0) {
@@ -289,10 +292,12 @@ foreach ($yrs as $yr) {
             $el = getLeave($clmn, $leid);
             $pml = getLeave($clmn, $leid);
             $ptbl = getLeave($clmn, $leid);
+            $addTo = 0;
             switch ($clmn) {
                 case "lc_vl":
-                    if (($smonth != $emonth)) {
+                    if (($smonth != $emonth) && !checkNewHire($leid, $yr)) {
                         $leave_remain = $vl + 1.25;
+                        $addTo = 0.25;
                         array_push($noEarn, $leid);
                     } else {
                         $leave_remain = $vl;
@@ -314,10 +319,11 @@ foreach ($yrs as $yr) {
             $leaveCount = $leave_remain - $l_duration;
             $x = 0;
             if ($leaveCount < 0) {
+                $leaveCount -= $addTo;
                 $x = abs($leaveCount);
-                $updatelcQ = "UPDATE leave_confirmation SET $clmn=0 WHERE lc_eid=:l_eid";
+                $updatelcQ = "UPDATE leave_confirmation SET $clmn=:addTo WHERE lc_eid=:l_eid";
                 $updatelcStmt = $conn->prepare($updatelcQ);
-                $updatelcStmt->execute([":l_eid" => $leid]);
+                $updatelcStmt->execute([":l_eid" => $leid, ":addTo" => $addTo]);
                 $updateliQ = "UPDATE leave_info SET l_lwop=:x WHERE l_id=:leaveID";
                 $updateliStmt = $conn->prepare($updateliQ);
                 $updateliStmt->execute([":x" => $x, ":leaveID" => $l_id]);
@@ -387,18 +393,49 @@ function isWorkDay($selDate)
     }
     return $isWorkday;
 }
-function checkMaternity($empNum)
+function checkNoEarn($empNum)
 {
     global $conn;
     global $currentDate;
     $curDateMonth = date("Y-m-d", $currentDate);
     $vool = FALSE;
-    $mlQ = "SELECT * FROM leave_info WHERE l_eid=:empNum AND l_type='mleave' AND (:curDateMonth BETWEEN leave_info.l_sdate AND leave_info.l_edate) AND l_remarks=1";
+    $mlQ = "SELECT * FROM leave_info WHERE l_eid=:empNum AND l_type IN ('lleave','mleave') AND (:curDateMonth BETWEEN leave_info.l_sdate AND leave_info.l_edate) AND l_remarks=1";
     $mlStmt = $conn->prepare($mlQ);
-    $mlStmt->execute(["empNum" => $empNum, ":curDateMonth" => $curDateMonth]);
+    $mlStmt->execute([":empNum" => $empNum, ":curDateMonth" => $curDateMonth]);
     if ($mlStmt->rowCount() > 0) {
         $vool = TRUE;
     }
+    return $vool;
+}
+function checkNewHire($empnum, $yr)
+{
+    global $connkdt;
+    global $kdtPresident;
+    $vool = FALSE;
+    $currentDate = strtotime(date("$yr-01") . "+1 month");
+    $ctrlList = "AND fldEmployeeNum NOT IN (";
+    $ctrlQuery = "SELECT ep.fldEmployeeNum FROM emp_prof AS ep JOIN kdtpositions AS kp ON ep.fldDesig=kp.fldAcro WHERE kp.fldFull LIKE '%Contractual%'";
+    $ctrlStmt = $connkdt->query($ctrlQuery);
+    if ($ctrlStmt->rowCount() > 0) {
+        $ctrlArr = $ctrlStmt->fetchAll();
+        foreach ($ctrlArr as $ctrls) {
+            $empNum = $ctrls['fldEmployeeNum'];
+            $ctrlList .= "'$empNum',";
+        }
+    }
+    $ctrlList .= "'$kdtPresident')";
+    $hiredQuery = "SELECT fldDateHired FROM emp_prof WHERE fldNick<>'' $ctrlList AND fldEmployeeNum = '$empnum'";
+    $hiredStmt = $connkdt->query($hiredQuery);
+    if ($hiredStmt->rowCount() > 0) {
+        $dateHired = $hiredStmt->fetchColumn();
+        $ninemonthsDate = strtotime(date("Y-m-01", strtotime($dateHired . "+ 9 months")));
+        if ($currentDate < $ninemonthsDate) {
+            $vool = TRUE;
+        } else {
+            $vool = FALSE;
+        }
+    }
+
     return $vool;
 }
 #endregion
