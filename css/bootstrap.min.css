@@ -355,7 +355,9 @@ select {
 select:disabled {
   opacity: 1;
 }
-[list]:not([type="date"]):not([type="datetime-local"]):not([type="month"]):not([type="week"]):not([type="time"])::-webkit-calendar-picker-indicator {
+[list]:not([type="date"]):not([type="datetime-local"]):not([type="month"]):not(
+    [type="week"]
+  ):not([type="time"])::-webkit-calendar-picker-indicator {
   display: none !important;
 }
 [type="button"],
@@ -2483,7 +2485,9 @@ textarea.form-control-lg {
   > .form-floating:not(:last-child)
   > .form-select,
 .input-group:not(.has-validation)
-  > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+  > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(
+    .form-floating
+  ) {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
@@ -2495,13 +2499,16 @@ textarea.form-control-lg {
   > .form-floating:nth-last-child(n + 3)
   > .form-select,
 .input-group.has-validation
-  > :nth-last-child(n
-    + 3):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+  > :nth-last-child(n + 3):not(.dropdown-toggle):not(.dropdown-menu):not(
+    .form-floating
+  ) {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
 .input-group
-  > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+  > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(
+    .valid-feedback
+  ):not(.invalid-tooltip):not(.invalid-feedback) {
   margin-left: -1px;
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
@@ -3050,7 +3057,7 @@ fieldset:disabled .btn {
   --bs-btn-disabled-border-color: #009680;
   --bs-gradient: none;
 }
-.btn-outline-dark{
+.btn-outline-dark {
   --bs-btn-color: #212529;
   --bs-btn-border-color: #212529;
   --bs-btn-hover-color: #fff;
@@ -5851,7 +5858,7 @@ fieldset:disabled .btn {
   margin-left: 3px;
   text-indent: -999px;
   cursor: pointer;
-  background-color: #fff;
+  background-color: #006b61;
   background-clip: padding-box;
   border: 0;
   border-top: 10px solid transparent;
@@ -10455,8 +10462,6 @@ fieldset:disabled .btn {
   }
 }
 
-
-
 .btn-kdtteal {
   --bs-btn-color: #fff;
   --bs-btn-bg: #009680;
@@ -10476,42 +10481,42 @@ fieldset:disabled .btn {
 
 /*custooooooooooooooooooom*/
 
-.text-bg-kdtteal{
+.text-bg-kdtteal {
   border-color: #000;
 }
-.text-teal{
+.text-teal {
   color: RGBA(0, 150, 128, var(--bs-bg-opacity, 1)) !important;
 }
-.bg-kdtteal{
+.bg-kdtteal {
   color: #fff !important;
   background-color: RGBA(0, 150, 128, var(--bs-bg-opacity, 1)) !important;
 }
-.bg-gray{
+.bg-gray {
   background-color: #efefef;
 }
-.bg-vl{
+.bg-vl {
   color: #fff !important;
   background-color: RGBA(75, 192, 192, var(--bs-bg-opacity, 1)) !important;
 }
-.bg-sl{
+.bg-sl {
   color: #fff !important;
   background-color: RGBA(255, 159, 64, var(--bs-bg-opacity, 1)) !important;
 }
-.bg-el{
+.bg-el {
   color: #fff !important;
   background-color: RGBA(255, 205, 85, var(--bs-bg-opacity, 1)) !important;
 }
-.bg-ml{
+.bg-ml {
   color: #fff !important;
   background-color: RGBA(255, 99, 132, var(--bs-bg-opacity, 1)) !important;
 }
-.bg-pl{
+.bg-pl {
   color: #fff !important;
   background-color: RGBA(54, 162, 235, var(--bs-bg-opacity, 1)) !important;
 }
-.bg-others{
+.bg-others {
   color: #fff !important;
-  background-color: RGBA(	220, 53, 69, var(--bs-bg-opacity, 1)) !important;
+  background-color: RGBA(220, 53, 69, var(--bs-bg-opacity, 1)) !important;
 }
 .bg-warning-vl {
   color: #000 !important;
@@ -10526,7 +10531,7 @@ fieldset:disabled .btn {
   background-color: RGBA(255, 193, 7, var(--bs-bg-opacity, 1)) !important;
 }
 
-.text-bg-kdtteal{
+.text-bg-kdtteal {
   color: #fff !important;
   background-color: RGBA(0, 150, 128, var(--bs-bg-opacity, 1)) !important;
 }
