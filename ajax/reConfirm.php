@@ -132,7 +132,7 @@ $revertQ = "INSERT INTO `leave_confirmation` (`lc_id`, `lc_eid`, `lc_vl`, `lc_sl
 (110, 390, 4.5, 30, 5, 0),
 (111, 391, 1.25, 30, 5, 0),
 (112, 396, 10, 30, 5, 0),
-(113, 398, 10, 30, 5, 0),
+(113, 398, 10, 30, 5, 7),
 (114, 401, 10, 30, 5, 0),
 (115, 402, 6.25, 28, 5, 0),
 (116, 404, 10, 30, 5, 0),
@@ -346,7 +346,7 @@ foreach ($yrs as $yr) {
 }
 
 #endregion
-
+require_once "reconfirm2.php";
 #region function
 
 function getLeave($typ, $eid)

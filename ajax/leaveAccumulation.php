@@ -35,6 +35,8 @@ if (date("Y-m-d", $currentDate) == "2023-07-01") {
     $newBalQ = "UPDATE leave_confirmation SET lc_vl=15 WHERE lc_eid=20001";
     $newBalStmt = $conn->query($newBalQ);
 }
+$sirSeseNoEarn = ['2023-06-01', '2023-07-01', '2023-08-01', '2023-09-01', '2023-10-01'];
+$sirSeseHalfEarn = '2023-11-01';
 //#endregion
 
 $hiredQuery = "SELECT fldEmployeeNum,fldDateHired,fldName,fldGender FROM emp_prof WHERE fldNick<>'' $ctrlList";
@@ -74,6 +76,14 @@ if ($hiredStmt->rowCount() > 0) {
         }
         if (in_array($eNum, $noEarn)) {
             $vladd = 0;
+        }
+        if ($eNum == 238 && in_array($currentDate, $sirSeseNoEarn)) {
+            $sladd = 0;
+            $vladd = 0;
+        }
+        if ($eNum == 238 && $currentDate == $sirSeseHalfEarn) {
+            $sladd = 0.75;
+            $vladd = 0.625;
         }
         $getQuery = "SELECT lc_vl,lc_sl FROM leave_confirmation WHERE lc_eid = $eNum";
         $getStmt = $conn->query($getQuery);

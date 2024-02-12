@@ -246,7 +246,7 @@ function adminCheck() {
       adGroup = $.parseJSON(data);
       if (adGroup.length < 1) {
         $("#dashboard").hide();
-        $("#howto").hide();
+        // $("#howto").hide();
       } else {
         checkNotif();
         $("#leavereport").show();
@@ -278,7 +278,7 @@ function countAccess() {
       var access = $.parseJSON(data);
       if (access) {
         $("#leavecount").show();
-        $("#howto").show();
+        // $("#howto").show();
       }
     }
   );
