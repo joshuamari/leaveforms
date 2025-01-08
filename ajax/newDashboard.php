@@ -258,8 +258,12 @@ function checkTier($grp)
     // $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
     #endregion
     #region dm sir brix
+    // $nonP3 = [];
+    // $nonP2 = ['ACT', 'ADM', 'CIV', 'CRY', 'CHE', 'EE', 'PIP'];
+    #endregion
+    #region may 2024 new org
     $nonP3 = [];
-    $nonP2 = ['ACT', 'ADM', 'CIV', 'CRY', 'CHE', 'EE', 'PIP'];
+    $nonP2 = ['ACT', 'ADM', 'CIV', 'CRY', 'CHE', 'EE', 'PIP', 'CEM', 'DXT', 'ETCL', 'MPM', 'MIL'];
     #endregion
     if (in_array($grp, $nonP3) || in_array($grp, $nonP2)) {
         $roleStatement = " AND fldRole='1'";

@@ -61,7 +61,7 @@ if ($insertStmt->rowCount() > 0) {
         $l_duration = $rowShow['l_duration'];
         $duration = getDuration($l_sdate, $l_edate);
         if ($l_dtype != '0') {
-            $duration = $l_duration . "($l_dtype)";
+            $duration = "0.5($l_dtype)";
         }
         $l_reason = $rowShow['l_reason'];
         $todate = $rowShow['l_file'];
@@ -183,8 +183,12 @@ function getRequired()
     // $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];
     #endregion
     #region dm sir brix
+    // $nonP3 = [];
+    // $nonP2 = ['ACT', 'ADM', 'CIV', 'CRY', 'CHE', 'EE', 'PIP'];
+    #endregion
+    #region may 2024 new org
     $nonP3 = [];
-    $nonP2 = ['ACT', 'ADM', 'CIV', 'CRY', 'CHE', 'EE', 'PIP'];
+    $nonP2 = ['ACT', 'ADM', 'CIV', 'CRY', 'CHE', 'EE', 'PIP', 'CEM', 'DXT', 'ETCL', 'MPM', 'MIL'];
     #endregion
     if (in_array($empGroup, $nonP3) || in_array($empGroup, $nonP2)) {
         $mgaOne = ["1", "2", "3", "4"];
