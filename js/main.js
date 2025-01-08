@@ -14,6 +14,20 @@ switch (
 var empDetails = [];
 var approvers = "";
 var homeCard;
+var monthNames = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
 $(document).ready(function () {
   //////////izzaprank button///////////////
 
@@ -299,7 +313,7 @@ function ConfirmCheck() {
 }
 
 function ifSmallScreen() {
-  if ($(window).width() < 426) {
+  if ($(window).width() < 851) {
     if ($(".sidebar").hasClass(".close")) {
       $(".menu-two").hide();
     } else {

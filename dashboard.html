@@ -12,6 +12,7 @@
     <!--COMMON-->
     <link rel="stylesheet" href="css/neoBootstrap.css" />
     <link rel="stylesheet" href="css/boxicons.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
     <!--COMMON-->
     <link rel="stylesheet" href="css/index.css" />
     <link
@@ -88,7 +89,8 @@
           <div class="modal-footer">
             <div
               class="d-flex flex-row me-auto position-relative my-3 mx-2 overflow-hidden"
-              style="vertical-align: bottom;">
+              style="vertical-align: bottom"
+            >
               <i
                 class="bx bxs-info-circle text-secondary"
                 style="font-size: 21px"
@@ -246,7 +248,7 @@
     <!-----end modal-->
 
     <div class="home-content-dashboard position-relative" id="home-content">
-      <div class="breadcrumbar text-start p-2">
+      <div class="breadcrumbar text-start">
         <h5 class="page-title pt-3">Leave Dashboard</h5>
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
@@ -265,11 +267,11 @@
           <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
         </ol>
       </div>
-      <div class="top col-12 p-0 position-relative">
-        <div class="cards text-center px-3">
-          <div class="row position-relative card-wrapper g-0 g-lg-2">
-            <div class="col-12 col-md-6 col-lg-3 pending px-2 py-md-4 py-2">
-              <div class="card h-100 mx-xxl-4 mx-xl-4">
+      <div class="top col-12 mb-3 p-0 position-relative">
+        <div class="cards text-center">
+          <div class="position-relative card-wrapper gap-3">
+            <div class="g-col-3 pending">
+              <div class="card h-100">
                 <div class="row g-0" id="c-pending">
                   <div class="col-4 i-pending">
                     <i class="fa fa-exclamation"></i>
@@ -283,8 +285,8 @@
                 </div>
               </div>
             </div>
-            <div class="col-12 col-md-6 col-lg-3 accepted px-2 py-md-4 py-2">
-              <div class="card h-100 mx-xxl-4 mx-xl-4">
+            <div class="g-col-3 accepted">
+              <div class="card h-100">
                 <div class="row g-0" id="c-accepted">
                   <div class="col-4 i-accepted">
                     <i class="fa fa-check"></i>
@@ -298,8 +300,8 @@
                 </div>
               </div>
             </div>
-            <div class="col-12 col-md-6 col-lg-3 rejected px-2 py-md-4 py-2">
-              <div class="card h-100 mx-xxl-4 mx-xl-4">
+            <div class="g-col-3 rejected">
+              <div class="card h-100">
                 <div class="row g-0" id="c-rejected">
                   <div class="col-4 i-rejected">
                     <i class="fa fa-ban"></i>
@@ -314,8 +316,8 @@
               </div>
             </div>
 
-            <div class="col-12 col-md-6 col-lg-3 all px-2 py-md-4 py-2">
-              <div class="card h-100 mx-xxl-4 mx-xl-4">
+            <div class="g-col-3 all">
+              <div class="card h-100">
                 <div class="row g-0" id="c-all">
                   <div class="col-4 i-all">
                     <i class="bx bxs-user"></i>
@@ -349,49 +351,59 @@
             </div>
         </div> -->
 
-      <div class="bot row py-4 mx-0 px-3 align-center justify-content-center">
-        <div class="left col-12 col-xl-9 p-0">
-          <div class="table-wrapper position-relative mx-lg-3 mx-0 px-3">
+      <div class="bot gap-3">
+        <div class="left">
+          <div class="table-wrapper position-relative px-3">
             <div class="left-title">
-              <div class="col-sm-12 col-lg-6 my-3 d-flex justify-content-start">
+              <div class="my-3 d-flex justify-content-start">
                 <h2 class="m-0">Leave Applications</h2>
               </div>
             </div>
-            <div class="left-addfilter mb-3 row">
-              <div class="col-12 col-lg-8 d-flex align-items-end mb-3">
-                <div
-                class="search position-relative " style="width: 100%;"
+            <div class="left-addfilter row">
+              <div
+                class="search position-relative d-flex align-items-center rounded mb-3 col-12 col-md-4"
               >
-         
-                <i class="bx bx-search" style="position: absolute;font-size: 20px;
-                color: #555;
-                padding: 8px 8px;" ></i>
+                <label class="position-relative">
                   <input
                     type="search"
                     class="form-control"
                     id="searchbar"
-                    placeholder="Search Employee"
-                    style="padding-left: 40px;"  
-                  />
-                  
-            
+                    placeholder="Search Employee" />
+                  <i class="bx bx-search"></i
+                ></label>
               </div>
+
+              <div
+                class="d-flex col-12 col-md-8 d-flex align-items-center justify-content-end"
+              >
+                <div class="d-flex gap-2">
+                  <div class="datefilter d-flex rounded mb-3 position-relative">
+                    <input
+                      type="month"
+                      class="position-absolute opacity-0"
+                      id="filterDate"
+                      required
+                    />
+                    <div
+                      class="mobtn rounded-2 d-flex gap-1 ps-2 pe-1 align-items-center justify-content-center"
+                      role="button"
+                      style="border: 1px solid #ced4da"
+                    >
+                      <i class="bx bx-calendar" style="color: #85888b"></i>
+                      <span
+                        class=""
+                        id="monthLabel"
+                        style="white-space: nowrap; color: #85888b"
+                        >Requested Month</span
+                      >
+                      <i
+                        class="bx bx-chevron-down text-[18px] ms-2"
+                        style="color: #85888b"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
               </div>
-              
-              <div class="col-12 col-lg-4 mb-3">
-                <div class="datefilter form-group d-inline my-3">
-                <label
-                  class="form-label m-0">Start Date
-                </label>
-                <input
-                  type="month"
-                  class="form-control"
-                  id="filterDate"
-                  required
-                />
-              </div>
-              </div>
-              
             </div>
 
             <div class="tbl-cont col-12 mb-3 rounded-0">
@@ -441,45 +453,42 @@
           </div>
         </div>
 
-        <div class="right col-12 col-xl-3 p-0">
+        <div class="right d-flex flex-column gap-3">
           <div
-            class="position-relative tr-wrapper d-flex mx-lg-3 p-4 mt-3 mt-xl-0 bg-body"
+            class="position-relative tr-wrapper d-flex justify-content-between align-items-center flex-col p-3 bg-body gap-3"
             id="member-leave"
           >
-            <div class="col-10 d-flex align-items-center">
-              <h3 class="m-0 px-lg-3 member-leave">
-                Apply a leave for your Member
-              </h3>
-            </div>
-            <div class="col-2 d-flex align-items-center justify-content-end">
-              <i class="bx bx-right-arrow-circle px-lg-5 px-xl-3"></i>
-            </div>
+            <h3
+              class="d-flex align-items-center justify-content-start member-leave"
+            >
+              Apply a leave for your Member
+            </h3>
+
+            <i class="bx bx-right-arrow-circle"></i>
           </div>
-          <div class="position-relative br-wrapper mx-lg-3 p-2 my-3 bg-body">
+          <div class="position-relative br-wrapper px-3 bg-body">
             <div class="right-title">
-              <div class="col-sm-12 my-3 mx-2 flex justify-content-start">
-                <h3 class="m-0 pb-2">Who's on Leave Today</h3>
+              <div class="my-3 flex justify-content-start align-items-center">
+                <h3 class="m-0">Who's on Leave Today</h3>
                 <div
                   class="d-flex flex-row me-auto position-relative"
-                  style="vertical-align: bottom;">
+                  style="vertical-align: bottom"
+                >
                   <i
                     class="bx bxs-info-circle text-secondary"
-                    style="font-size: 21px"
+                    style="font-size: 0.875rem"
                   ></i>
                   <small class="m-0 text-secondary"
                     >Hover each entry to see reason</small
                   >
                 </div>
               </div>
-              
             </div>
             <div class="right-content overflow-auto mb-4">
               <table class="table table-hover text-center table-condensed">
                 <tbody class="leavetoday"></tbody>
               </table>
-              
             </div>
-            
           </div>
         </div>
       </div>

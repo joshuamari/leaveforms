@@ -210,10 +210,6 @@ if (isloadedLeaveConfirm != "load") {
     getData();
   });
 
-  $(document).on("change", "#filterDatelc", function () {
-    getData();
-  });
-
   $(document).on("click", "#orderByDateLC", function () {
     $(this).toggleClass("desc");
     getData();
@@ -250,12 +246,150 @@ if (isloadedLeaveConfirm != "load") {
       }
     }
   });
+  //for month filter
+  $(document).on("change", "#filterDatelc", function () {
+    var val = $(this).val();
+    $(".mobtn").html(`
+       <i class="bx bx-calendar" style="color: #009688"></i>
+       <span class="fw-semibold" id="monthLabel" style="white-space: nowrap;">${changeToMonthName(
+         val
+       )}</span>
+       <i class="bx bx-x text-[18px] ms-2 removeMonthBtn" role="button" title="remove"  style="color: #85888b; z-index:100;"></i>
+      `);
+    $(".mobtn").css("background-color", "#f3f2f2 ");
+    getData();
+  });
+  $(document).on("click", ".removeMonthBtn", function () {
+    $(".mobtn").html(`
+      <i class="bx bx-calendar" style="color: #85888b"></i>
+      <span
+        class=""
+        id="monthLabel"
+        style="white-space: nowrap; color: #85888b"
+        >Requested Month</span
+      >
+      <i
+        class="bx bx-chevron-down text-[18px] ms-2"
+        style="color: #85888b"
+      ></i>
+     `);
+    $(".mobtn").css("background-color", "transparent ");
+    $("#filterDatelc ").val(0);
+    getData();
+  });
+  // FOR CUT-OFF FILTER
   $(document).on("change", "#cutofffilter", function () {
+    var val = $("#cutofffilter option:selected").text();
+    $(".grpCont").html(`
+      <i class="bx bx-group" style="color: #009688"></i>
+      <span class="fw-semibold" id="monthLabel" style="white-space: nowrap;">${val}</span>
+      <i class="bx bx-x text-[18px] ms-2 removeCutoffBtn" role="button" title="remove"  style="color: #85888b; z-index:100;"></i>
+      `);
+    $(".grpCont").css("background-color", "#f3f2f2 ");
+    getData();
+  });
+  $(document).on("click", ".removeCutoffBtn", function () {
+    $(".grpCont").html(`
+      <i class="bx bx-group" style="color: #85888b"></i>
+      <span id="lblGrp" style="white-space: nowrap; color: #85888b">Cut-off</span>
+      <i
+        class="bx bx-chevron-down text-[18px] ms-2"
+        style="color: #85888b"
+      ></i>
+     `);
+    $(".grpCont").css("background-color", "transparent ");
+    $("#cutofffilter").val("");
+    getData();
+  });
+  // FOR DEPARTMENT FILTER
+  $(document).on("click", ".department", function (e) {
+    e.stopPropagation();
+  });
+  $(document).on("click", ".deptCont", function () {
+    $(".depList").toggleClass("active");
+    $("#searchGroup").focus();
+  });
+  $(document).on("click", function () {
+    $(".depList").removeClass("active");
+  });
+  $(document).on("click", ".dep-item.collapsy", function () {
+    $(this).toggleClass("open");
+  });
+
+  $(document).on("click", ".dep-item .dep-header", function () {
+    var box = $(this).find(".dep-item-title .dep-item-box");
+    if (box.prop("checked")) {
+      if ($(this).closest(".dep-item").hasClass("collapsy")) {
+        $(this)
+          .siblings(".sub-items")
+          .find(".grp-item-title .dep-item-box")
+          .prop("checked", true);
+      }
+    } else {
+      $(this);
+      $(this)
+        .siblings(".sub-items")
+        .find(".grp-item-title .dep-item-box")
+        .prop("checked", false); // Uncheck all sub-item checkboxes
+    }
+  });
+  $(document).on("click", ".sub-items .dep-item-box", function () {
+    var subItemsContainer = $(this).closest(".sub-items");
+    var allSubItems = subItemsContainer.find(".dep-item-box");
+    var allChecked =
+      allSubItems.length ===
+      subItemsContainer.find(".dep-item-box:checked").length;
+
+    // Update the parent checkbox based on the state of all sub-items
+    subItemsContainer
+      .closest(".dep-item")
+      .find(".dep-item-title .dep-item-box")
+      .prop("checked", allChecked);
+  });
+  $(document).on("change", ".dep-item-box", function () {
+    if ($(this).is(":checked")) {
+      $(this).closest(".dep-item.collapsy").addClass("open");
+    }
+    if (".dep-item".hasClass(".collapsy")) {
+      var count = $(".sub-items .dep-item-box:checked").length;
+    } else {
+      var countSolo = $(".dep-item-box:checked").length;
+    }
+
+    console.log(count);
+    $(".deptCont").html(`
+       <i class="bx bx-group" style="color: #009688"></i>
+       <span class="fw-semibold" id="deptLabel" style="white-space: nowrap;">Groups(${
+         count + countSolo
+       })</span>
+      <i class="bx bx-x text-[18px] ms-2 removeDepBtn" role="button" title="remove"  style="color: #85888b; z-index:100;"></i>
+      `);
+    $(".deptCont").css("background-color", "#f3f2f2 ");
+  });
+  $(document).on("click", ".removeDepBtn", function () {
+    $(".deptCont").html(`
+      <i class="bx bx-group" style="color: #85888b"></i>
+      <span id="lblGrp" style="
+          white-space: nowrap;
+          color: #85888b;
+          pointer-events: none;
+        ">Department</span>
+      <i class="bx bx-chevron-down text-[18px] ml-3" style="color: #85888b"></i>
+     `);
+    $(".deptCont").css("background-color", "transparent ");
+    $(".dep-item-box").attr("checked", false);
+    $(".dep-item.collapsy").removeClass("open");
     getData();
   });
 }
 isloadedLeaveConfirm = "load";
-
+function changeToMonthName(val) {
+  console.log(val);
+  var given = val.split("-");
+  var month = parseInt(given[1], 10) - 1;
+  var year = given[0];
+  return monthNames[month] + " " + year;
+}
 function getData() {
   var search = $("#searchbarlc").val();
   var selectLeave = $("#leave_select").val();

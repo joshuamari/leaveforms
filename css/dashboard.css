@@ -1,0 +1,12 @@
+::-webkit-calendar-picker-indicator {
+    /* background-color: aqua; */
+    width: 100%;
+    cursor: pointer;
+    padding: 50px;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    width: 0;
+  }
+   .mobtn{
+    height: 35px;
+   }

@@ -1,0 +1,126 @@
+::-webkit-calendar-picker-indicator {
+    /* background-color: aqua; */
+    width: 100%;
+    cursor: pointer;
+    padding: 50px;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    width: 0;
+  }
+   
+
+  #filterDatelc:hover ~ .mobtn, #cutofffilter:hover ~  .grpbtn ,  .deptCont:hover{
+    background-color:#f3f2f2 ;
+  }
+  #cutofffilter, #deptfilter{
+    cursor: pointer;
+  }
+  #deptfilter{
+    height: 35px;
+  }
+  .depList{
+    display: none;
+    top: 40px;
+    right: 0;
+    background-color: #fff;
+    box-shadow: 0 7px 25px rgb(0 0 0 / 15%);
+    /* padding: 1rem; */
+    width: 100%;
+    border-radius: 0.25rem;
+    border: 1px solid #ced4da;
+    z-index: 10000;
+    width: 320px;
+    
+  }
+  .depList.active {
+    display: block;
+  }
+
+  .dep-item:not(:last-of-type){
+        border-bottom: 2px solid #eff2f5;
+  }
+  
+  .dep-collection{
+    padding: 0 1rem 0.5rem 1rem;
+  }
+  .dep-item.collapsy{
+     cursor: pointer;
+  }
+ 
+  .dep-item.collapsy.open{
+    border-bottom: 0;
+  }
+  .dep-item.collapsy  .sub-items{
+    display: none;
+    padding: 0 1.5rem;
+    background-color: #eff2f5;
+   
+  }
+  .dep-item.collapsy.open  .sub-items{
+    display: flex;
+    flex-direction: column;
+    
+  }
+  .dep-item.collapsy .bx-chevron-down{
+     transition: transform 0.5s ease;
+     font-size: 20px;
+  }
+  .dep-item.collapsy.open .bx-chevron-down{
+    transform: rotate(180deg);
+  }
+  #searchGroup{
+    border-radius: 0.25rem;
+    border: 1px solid #ced4da;
+    padding: 3px 8px 3px 25px;
+    width: 100%;
+  }
+  #searchGroup:focus-visible{
+    outline: 5px solid #0096875a;
+    border: 1px solid #009688;
+  }
+  .dep-item-title{
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  .grp-item-title{
+    display: flex;
+    gap: 0.5rem;
+    padding:  0.5rem;
+  }
+  .dep-item-box{
+    appearance: none;
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border: 1px solid #ced4da;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    background-color: transparent;
+    vertical-align: middle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .dep-item-box::after{
+    
+    content: '✔';
+    color: white;
+    display: none;
+  }
+  .dep-item-box:focus-visible{
+    border: 1px solid #ced4da;
+    outline: none;
+  }
+  .dep-item-box:checked{
+    background-color: #009688 !important;
+    border-color: #018a7c;
+  }
+  .dep-item-box:checked::after{
+    display: block;
+  }
