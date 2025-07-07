@@ -1,16 +1,4 @@
-switch (
-  document.location.hostname //get Root Folder
-) {
-  case "kdt-ph":
-    rootFolder = "//kdt-ph/";
-    break;
-  case "localhost":
-    rootFolder = "//localhost/";
-    break;
-  default:
-    rootFolder = "//kdt-ph/";
-    break;
-}
+const rootFolder = `//${document.location.hostname}`;
 var empDetails = [];
 var approvers = "";
 var homeCard;
@@ -104,7 +92,9 @@ if (isloadedKdtForm != "load") {
   sidebarBtn2.addEventListener("click", () => {
     $(".sidebar").addClass("close");
   });
-
+  $(document).on("click", "#portalBtn", function () {
+    window.location.href = `${rootFolder}`;
+  });
   $(document).on("click", "#leaveform", function () {
     $("#home-content").load("leaveForm.html");
   });

@@ -2,6 +2,36 @@ var card1;
 var idGlobal;
 var stat;
 var id_attachment;
+let deptGroups = [
+  {
+    dept_name: "Solutions",
+    dept_id: 1,
+    groups: [
+      {
+        grpid: 1,
+        gprname: "Analysis",
+      },
+      {
+        grpid: 2,
+        gprname: "I.T",
+      },
+      {
+        grpid: 3,
+        gprname: "Systems",
+      },
+    ],
+  },
+  {
+    dept_name: "Electrical",
+    dept_id: 2,
+    groups: [
+      {
+        grpid: 4,
+        gprname: "Electrical",
+      },
+    ],
+  },
+];
 
 $(document).ready(function () {
   $.ajax({
@@ -350,21 +380,21 @@ if (isloadedLeaveConfirm != "load") {
     if ($(this).is(":checked")) {
       $(this).closest(".dep-item.collapsy").addClass("open");
     }
-    if (".dep-item".hasClass(".collapsy")) {
-      var count = $(".sub-items .dep-item-box:checked").length;
-    } else {
-      var countSolo = $(".dep-item-box:checked").length;
-    }
+    // if (".dep-item".hasClass(".collapsy")) {
+    //   var count = $(".sub-items .dep-item-box:checked").length;
+    // } else {
+    //   var countSolo = $(".dep-item-box:checked").length;
+    // }
 
-    console.log(count);
-    $(".deptCont").html(`
-       <i class="bx bx-group" style="color: #009688"></i>
-       <span class="fw-semibold" id="deptLabel" style="white-space: nowrap;">Groups(${
-         count + countSolo
-       })</span>
-      <i class="bx bx-x text-[18px] ms-2 removeDepBtn" role="button" title="remove"  style="color: #85888b; z-index:100;"></i>
-      `);
-    $(".deptCont").css("background-color", "#f3f2f2 ");
+    // console.log(count);
+    // $(".deptCont").html(`
+    //    <i class="bx bx-group" style="color: #009688"></i>
+    //    <span class="fw-semibold" id="deptLabel" style="white-space: nowrap;">Groups(${
+    //      count + countSolo
+    //    })</span>
+    //   <i class="bx bx-x text-[18px] ms-2 removeDepBtn" role="button" title="remove"  style="color: #85888b; z-index:100;"></i>
+    //   `);
+    // $(".deptCont").css("background-color", "#f3f2f2 ");
   });
   $(document).on("click", ".removeDepBtn", function () {
     $(".deptCont").html(`
@@ -381,7 +411,12 @@ if (isloadedLeaveConfirm != "load") {
     $(".dep-item.collapsy").removeClass("open");
     getData();
   });
+  $(document).on("input", "#searchGroup", function () {
+    const searchWord = $(this).val();
+    filterDepartmentsAndGroups(searchWord);
+  });
 }
+
 isloadedLeaveConfirm = "load";
 function changeToMonthName(val) {
   console.log(val);
@@ -524,4 +559,188 @@ function leaveToday() {
       $(".leavetodayConfirmation").html(data);
     }
   );
+}
+function getDepartmentGroups() {
+  return new Promise((resolve, reject) => {
+    $.ajax({
+      type: "GET",
+      url: "ajax/get_department_groups.php",
+      dataType: "json",
+      success: function (response) {
+        const res = response;
+        resolve(res);
+      },
+      error: function (xhr, status, error) {
+        if (xhr.status === 404) {
+          reject("Not Found Error: The requested resource was not found.");
+        } else if (xhr.status === 500) {
+          reject("Internal Server Error: There was a server error.");
+        } else {
+          reject("An unspecified error occurred while fetching departments.");
+        }
+      },
+    });
+  });
+}
+function displayDeptGroups() {
+  $(".dep-collection").empty();
+  const elements = [];
+
+  deptGroups.forEach((dept) => {
+    let $depItem;
+
+    if (dept.groups.length > 1) {
+      $depItem = $("<div>", {
+        class: "dep-item collapsy",
+        "data-dept-name": dept.dept_name.toLowerCase(),
+      });
+      const $header = $("<div>", {
+        class: "d-flex justify-content-between align-items-center dep-header",
+      });
+      const depTitle = `${
+        dept.dept_name.charAt(0).toUpperCase() + dept.dept_name.slice(1)
+      }(${dept.groups.length})`;
+
+      const $label = $("<label>", {
+        for: `dep${dept.dept_id}`,
+        class: "dep-item-title",
+      }).append(
+        $("<input>", {
+          type: "checkbox",
+          class: "dep-item-box",
+          id: `dep${dept.dept_id}`,
+        }),
+        depTitle
+      );
+
+      const $icon = $("<i>", {
+        class: "bx bx-chevron-down ml-3",
+        style: "color: #85888b",
+      });
+
+      $header.append($label, $icon);
+      $depItem.append($header);
+
+      const $subItems = $("<div>", { class: "sub-items" });
+
+      dept.groups.forEach((group) => {
+        const groupName =
+          group.gprname.charAt(0).toUpperCase() + group.gprname.slice(1);
+        const $groupLabel = $("<label>", {
+          for: `grp${group.grpid}`,
+          class: "grp-item-title",
+          "data-group-name": group.gprname.toLowerCase(),
+        }).append(
+          $("<input>", {
+            type: "checkbox",
+            class: "dep-item-box",
+            id: `grp${group.grpid}`,
+          }),
+          groupName
+        );
+        $subItems.append($groupLabel);
+      });
+      console.log($depItem);
+      $depItem.append($subItems);
+    } else if (dept.groups.length === 1) {
+      $depItem = $("<div>", {
+        class: "dep-item",
+        "data-dept-name": dept.dept_name.toLowerCase(),
+      });
+      const group = dept.groups[0];
+      const groupName =
+        dept.dept_name.charAt(0).toUpperCase() + dept.dept_name.slice(1);
+
+      const $header = $("<div>", {
+        class: "d-flex justify-content-between align-items-center dep-header",
+      });
+      console.log(dept.dept_name);
+      const $label = $("<label>", {
+        for: `grp${group.grpid}`,
+        class: "dep-item-title",
+      }).append(
+        $("<input>", {
+          type: "checkbox",
+          class: "dep-item-box",
+          id: `grp${group.grpid}`,
+        }),
+        groupName
+      );
+
+      $header.append($label);
+      $depItem.append($header);
+    }
+
+    elements.push($depItem);
+  });
+  $(".dep-collection").append(elements);
+}
+function getSelectedDeptGroups() {
+  const checkedGrpIDs = [];
+  $(".dep-collection .dep-item-box:checked").each(function () {
+    const checkboxID = $(this).attr("id");
+    if (checkboxID.startsWith("grp")) {
+      const grpID = checkboxID.replace("grp", ""); // Extract the numeric part
+      checkedGrpIDs.push(parseInt(grpID));
+    }
+  });
+  return checkedGrpIDs;
+}
+function displayGroupCount() {
+  const grpArr = [];
+  const grpCount = grpArr.length;
+}
+// function filterGroups() {
+//   const keyword = $("#searchGroup").val();
+//   const lowerSearchTerm = keyword.toLowerCase();
+
+//   return deptGroups
+//     .map((dept) => {
+//       const matchingGroups = dept.groups.filter((group) =>
+//         group.gprname.toLowerCase().includes(lowerSearchTerm)
+//       );
+
+//       const deptMatches = de000pt.dept_name
+//         .toLowerCase()
+//         .includes(lowerSearchTerm);
+
+//       if (deptMatches || matchingGroups.length > 0) {
+//         return {
+//           ...dept,
+//           groups: matchingGroups.length > 0 ? matchingGroups : dept.groups,
+//         };
+//       }
+
+//       return null;
+//     })
+//     .filter((dept) => dept !== null);
+// }
+function filterDepartmentsAndGroups(searchTerm) {
+  // Loop through each department
+  $(".dep-item").each(function () {
+    const $department = $(this);
+    const departmentName = $department.data("dept-name").toLowerCase();
+
+    let groupMatch = false;
+
+    // Loop through each group within the department
+    $department.find(".grp-item-title").each(function () {
+      const $group = $(this);
+      const groupName = $group.data("group-name").toLowerCase();
+
+      if (groupName.includes(searchTerm)) {
+        $group.show(); // Show matching group
+        groupMatch = true;
+      } else {
+        $group.hide(); // Hide non-matching group
+      }
+    });
+
+    // Show department if it matches the search or has matching groups
+    if (departmentName.includes(searchTerm) || groupMatch) {
+      $department.show();
+    } else {
+      $department.hide();
+    }
+  });
 }

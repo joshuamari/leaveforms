@@ -1,5 +1,5 @@
 var clickDetails = [];
-var allAccess = ["121", "464", "465", "487"];
+var allAccess = ["121", "464", "487"];
 $(document).ready(function () {
   $.ajax({
     url: "Includes/checkLogin.php",

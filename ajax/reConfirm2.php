@@ -10,6 +10,7 @@ date_default_timezone_set('Asia/Manila');
 
 #region initialize variables`
 
+$marchers = array(490, 491, 492, 493, 494, 495, 496);
 #endregion
 $start2024 = "2023-12-01";
 $ngayon = date("Y-m-d");
@@ -35,7 +36,7 @@ $slStmt = $conn->query($slQ);
 
 #region main
 //
-$startMonth = "2023-12-01";
+$startMonth = "2024-01-01";
 $currentMonth = date("Y-m-01");
 $yrs = array();
 while ($startMonth <= $currentMonth) {
@@ -89,10 +90,18 @@ foreach ($yrs as $yr) {
             $el = getLeave($clmn, $leid);
             $pml = getLeave($clmn, $leid);
             $ptbl = getLeave($clmn, $leid);
+            if ($l_id == 2991) {
+                echo "eto VL ni $leid sa month ng $yr: " . $vl;
+            }
             $addTo = 0;
             switch ($clmn) {
                 case "lc_vl":
                     if (($smonth != $emonth) && !checkNewHire($leid, $yr)) {
+                        // if (checkFirstEarn($leid, $yr)) {
+                        //     $leave_remain = 3.75;
+                        // } else {
+                        //     $leave_remain = $vl + 1.25;
+                        // }
                         $leave_remain = $vl + 1.25;
                         $addTo = 0.25;
                         array_push($noEarn, $leid);
@@ -114,6 +123,10 @@ foreach ($yrs as $yr) {
                     break;
             }
             $leaveCount = $leave_remain - $l_duration;
+            if ($l_id == 2991) {
+                echo "LC: $leaveCount , LR: $leave_remain , LD: $l_duration";
+            }
+
             $x = 0;
             if ($leaveCount < 0) {
                 $leaveCount -= $addTo;
@@ -143,6 +156,7 @@ foreach ($yrs as $yr) {
 }
 
 #endregion
+
 echo '<script>window.close();</script>';
 #region function
 

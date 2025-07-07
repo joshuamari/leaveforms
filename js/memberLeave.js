@@ -1,16 +1,4 @@
-switch (
-  document.location.hostname //get Root Folder
-) {
-  case "kdt-ph":
-    rootFolder = "//kdt-ph/update_test/";
-    break;
-  case "localhost":
-    rootFolder = "//localhost/";
-    break;
-  default:
-    rootFolder = "//kdt-ph/update_test/";
-    break;
-}
+const rootFolder = `//${document.location.hostname}`;
 var empDetails = [];
 var userLogin = ""; //Initialize employee number login
 

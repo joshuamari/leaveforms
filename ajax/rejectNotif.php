@@ -9,8 +9,8 @@ foreach ($deetsArr as $deets) {
     $userSN = $deets['fldSurname'];
     $userOL = $deets['fldOutlook'];
 }
-// $to=$userOL;//pag prod
-$to = "coquia-kdt@corp.khi.co.jp"; //pag testing
+$to = $userOL; //pag prod
+// $to = "coquia-kdt@corp.khi.co.jp"; //pag testing
 //email code start
 
 $headers = "MIME-Version: 1.0" . "\r\n";

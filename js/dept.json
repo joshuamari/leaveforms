@@ -1,0 +1,30 @@
+[
+    {
+        "dept_name" : "Solutions",
+        "dept_id" : 1,
+        "groups" : [
+            {
+                "grpid": 1,
+                "gprname": "Analysis"
+            },
+            {
+                "grpid": 2,
+                "gprname": "I.T"
+            },
+            {
+                "grpid": 3,
+                "gprname": "Systems"
+            }
+        ]
+    },
+    {
+        "dept_name" : "Electrical",
+        "dept_id" : 2,
+        "groups" : [
+            {
+                "grpid": 4,
+                "gprname": "Electrical"
+            }
+        ]
+    }
+]

@@ -205,35 +205,8 @@ if (isloaded != "load") {
   });
 
   $(document).on("change", "#filterDate", function () {
-    var val = $(this).val();
-    $(".mobtn").html(`
-       <i class="bx bx-calendar" style="color: #009688"></i>
-       <span class="fw-semibold" id="monthLabel" style="white-space: nowrap;">${changeToMonthName(
-         val
-       )}</span>
-       <i class="bx bx-x text-[18px] ms-2 removeMonthBtn" role="button" title="remove"  style="color: #85888b; z-index:100;"></i>
-      `);
-    $(".mobtn").css("background-color", "#f3f2f2 ");
     getData();
     countDashboard();
-  });
-  $(document).on("click", ".removeMonthBtn", function () {
-    $(".mobtn").html(`
-      <i class="bx bx-calendar" style="color: #85888b"></i>
-      <span
-        class=""
-        id="monthLabel"
-        style="white-space: nowrap; color: #85888b"
-        >Requested Month</span
-      >
-      <i
-        class="bx bx-chevron-down text-[18px] ms-2"
-        style="color: #85888b"
-      ></i>
-     `);
-    $(".mobtn").css("background-color", "transparent ");
-    $("#filterDate").val(0);
-    getData();
   });
 
   $(document).on("click", "#view-attachment", function () {
@@ -370,13 +343,7 @@ if (isloaded != "load") {
   });
 }
 isloaded = "load";
-function changeToMonthName(val) {
-  console.log(val);
-  var given = val.split("-");
-  var month = parseInt(given[1], 10) - 1;
-  var year = given[0];
-  return monthNames[month] + " " + year;
-}
+
 function getData() {
   var search = $("#searchbar").val();
   var selectLeave = $("#leave_select").val();

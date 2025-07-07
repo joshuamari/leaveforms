@@ -145,7 +145,7 @@ if ($leaves == 0) {
     $output = "<tr>
             <td class='justify-content-center text-center'>
             <i class='bx bx-happy' style='font-size:50px;  '></i>
-            <p class='fw-700'>No one's on leave today</p>
+            <p class='fw-700'>No one's on leave today.</p>
                                 </td>
         </tr>";
 }

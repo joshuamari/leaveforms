@@ -109,7 +109,7 @@ $confirmQ = "UPDATE leave_info SET l_remarks=:remarks WHERE l_id=:leaveID";
 $confirmStmt = $conn->prepare($confirmQ);
 $confirmStmt->execute([":remarks" => $remarks, ":leaveID" => $leaveID]);
 if ($remarks != 1) {
-    // include "rejectNotif.php";
+    include "rejectNotif.php"; //uncomment pag prod
 }
 #endregion
 

@@ -296,6 +296,13 @@ foreach ($yrs as $yr) {
             switch ($clmn) {
                 case "lc_vl":
                     if (($smonth != $emonth) && !checkNewHire($leid, $yr)) {
+                        // if (checkFirstEarn($leid, $yr)) {
+                        //     $leave_remain = 3.75;
+                        //     // $addTo = 1;
+                        // } else {
+                        //     $leave_remain = $vl + 1.25;
+                        //     $addTo = 0.25;
+                        // }
                         $leave_remain = $vl + 1.25;
                         $addTo = 0.25;
                         array_push($noEarn, $leid);
@@ -321,6 +328,9 @@ foreach ($yrs as $yr) {
             if ($leaveCount < 0) {
                 $leaveCount -= $addTo;
                 $x = abs($leaveCount);
+                if ($l_id == 2963) {
+                    $addTo = 2.75;
+                }
                 $updatelcQ = "UPDATE leave_confirmation SET $clmn=:addTo WHERE lc_eid=:l_eid";
                 $updatelcStmt = $conn->prepare($updatelcQ);
                 $updatelcStmt->execute([":l_eid" => $leid, ":addTo" => $addTo]);
@@ -430,6 +440,37 @@ function checkNewHire($empnum, $yr)
         $dateHired = $hiredStmt->fetchColumn();
         $ninemonthsDate = strtotime(date("Y-m-01", strtotime($dateHired . "+ 9 months")));
         if ($currentDate < $ninemonthsDate) {
+            $vool = TRUE;
+        } else {
+            $vool = FALSE;
+        }
+    }
+
+    return $vool;
+}
+function checkFirstEarn($empnum, $yr)
+{
+    global $connkdt;
+    global $kdtPresident;
+    $vool = FALSE;
+    $currentDate = strtotime(date("$yr-01") . "+1 month");
+    $ctrlList = "AND fldEmployeeNum NOT IN (";
+    $ctrlQuery = "SELECT ep.fldEmployeeNum FROM emp_prof AS ep JOIN kdtpositions AS kp ON ep.fldDesig=kp.fldAcro WHERE kp.fldFull LIKE '%Contractual%'";
+    $ctrlStmt = $connkdt->query($ctrlQuery);
+    if ($ctrlStmt->rowCount() > 0) {
+        $ctrlArr = $ctrlStmt->fetchAll();
+        foreach ($ctrlArr as $ctrls) {
+            $empNum = $ctrls['fldEmployeeNum'];
+            $ctrlList .= "'$empNum',";
+        }
+    }
+    $ctrlList .= "'$kdtPresident')";
+    $hiredQuery = "SELECT fldDateHired FROM emp_prof WHERE fldNick<>'' $ctrlList AND fldEmployeeNum = '$empnum'";
+    $hiredStmt = $connkdt->query($hiredQuery);
+    if ($hiredStmt->rowCount() > 0) {
+        $dateHired = $hiredStmt->fetchColumn();
+        $ninemonthsDate = strtotime(date("Y-m-01", strtotime($dateHired . "+ 9 months")));
+        if ($currentDate == $ninemonthsDate) {
             $vool = TRUE;
         } else {
             $vool = FALSE;

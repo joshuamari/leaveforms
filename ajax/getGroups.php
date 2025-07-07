@@ -34,7 +34,7 @@ if ($empNum != $kdtAdmin) {
 
 #region main
 
-$groupsQuery = "SELECT * FROM kdtbu WHERE fldDepartment<>'' AND fldBU NOT IN ('SHI','DXT','INT') ORDER BY fldBU";
+$groupsQuery = "SELECT * FROM kdtbu WHERE fldDepartment<>'' AND fldBU NOT IN ('SHI','INT') ORDER BY fldBU";
 $groupsStmt = $connkdt->query($groupsQuery);
 while ($rowgrp = $groupsStmt->fetch()) {
     $grp = $rowgrp['fldBU'];

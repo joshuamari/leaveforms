@@ -37,11 +37,11 @@ if (count($arrApprover) > 0) {
         $deetsArr = $deetsStmt->fetchAll();
         foreach ($deetsArr as $deets) {
             $userSN = $deets['fldSurname'];
-            // $userOL=$deets['fldOutlook'];//pag prod
+            $userOL = $deets['fldOutlook']; //pag prod
             // $userFN="Collene Keith";
             // $userOL="medrano_c-kdt@corp.khi.co.jp";
             // $userSN="Joshua Mari";
-            $userOL = "coquia-kdt@corp.khi.co.jp"; //pag testing
+            // $userOL = "coquia-kdt@corp.khi.co.jp"; //pag testing
         }
         sendPending($userOL, $userSN, $member, $todate, $sDate, $reason);
         // foreach($memArr AS $mem){
@@ -55,7 +55,7 @@ if (count($arrApprover) > 0) {
         //     }
         //     $to=$userOL;
         // }
-        break; //comment pag prod
+        // break; //comment pag prod
     }
 } else {
     $deetsQ = "SELECT ep.fldSurname,kl.fldOutlook FROM emp_prof AS ep JOIN kdtlogin AS kl ON ep.fldEmployeeNum=kl.fldEmployeeNum WHERE ep.fldEmployeeNum='$kdtPresident' ORDER BY ep.fldID DESC";
@@ -73,6 +73,9 @@ if (count($arrApprover) > 0) {
 //email code start
 function sendPending($toEmail, $toName, $fromName, $fileDate, $startDate, $reasonLeave)
 {
+    $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? "https" : "http";
+    $host = $_SERVER['HTTP_HOST'];
+    $link = $protocol . "://" . $host;
     $headers = "MIME-Version: 1.0" . "\r\n";
     $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
     $headers .= "From: KDT Dev<sh.kdt_sys_helpdesk@global.kawasaki.com>";
@@ -84,7 +87,7 @@ function sendPending($toEmail, $toName, $fromName, $fileDate, $startDate, $reaso
     </head>
     <body>
     Dear $toName-san,<br><br>Good day!<br><br>Your member $fromName filed a leave on $fileDate starting from $startDate due to:<br><br><b>$reasonLeave</b><br><br>
-    Please access http://kdt-ph/forms to take action.<br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
+    Please access $link/forms to take action.<br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
     </body>
     </html>
     ";
