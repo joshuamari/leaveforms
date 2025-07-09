@@ -1,16 +1,30 @@
 <?php
-$config = [
-    'host' => 'kdt-ph',
-    'dbname' => 'kdtphdb_new',
-    'charset' => 'utf8mb4',
-];
-$username = 'kdt';
-$password = 'none';
-$dsn = 'mysql:' . http_build_query($config, '', ';');
+$envPath = dirname(__DIR__) . '/.env';
+
+if (file_exists($envPath)) {
+    $lines = file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#')) continue;
+
+        [$name, $value] = explode('=', $line, 2);
+        $_ENV[trim($name)] = trim($value);
+    }
+} else {
+    die("Missing .env file at: $envPath");
+}
+
+$host = $_ENV['DB2_HOST'] ?? '';
+$dbname = $_ENV['DB2_NAME'] ?? '';
+$charset = $_ENV['DB2_CHARSET'] ?? '';
+$username = $_ENV['DB2_USER'] ?? '';
+$password = $_ENV['DB2_PASS'] ?? '';
+
+$dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";
+
 try {
     $connew = new PDO($dsn, $username, $password, [
-        PDO::ATTR_EMULATE_PREPARES,
-        false,
+        PDO::ATTR_EMULATE_PREPARES => false,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
     ]);
 } catch (PDOException $e) {
