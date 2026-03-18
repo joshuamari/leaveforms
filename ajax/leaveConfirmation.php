@@ -86,8 +86,11 @@ $insertQuery = "SELECT * FROM leave_info WHERE DATE(l_sdate)<=DATE(NOW()) AND l_
 $insertStmt = $conn->prepare($insertQuery);
 $insertStmt->execute([':search' => '%' . $search . '%']);
 $arr = $insertStmt->fetchAll();
+// echo $insertQuery;
+// die();
+// echo $insertStmt->rowCount();
 if ($insertStmt->rowCount() > 0) {
-
+$countmoto=0;
     foreach ($arr as $entries) {
         $l_id = $entries['l_id'];
         $leid = $entries['l_eid'];
@@ -102,6 +105,8 @@ if ($insertStmt->rowCount() > 0) {
         $groupNiyaStmt = $connkdt->query($groupNiyaQ);
         $groupNiya = $groupNiyaStmt->fetchColumn();
         if (!checkApprove($l_id, $leid)) {
+            // $countmoto++;
+            echo "$l_id, ";
             continue;
         }
 
@@ -169,6 +174,8 @@ if ($insertStmt->rowCount() > 0) {
 if ($counts < 1) {
     $output = "<tr class='.text-uppercase'><td colspan='12' class='p-5'><h4>No data found</h4></td></tr>";
 }
+// echo $countmoto;
+die();
 echo $output;
 #endregion
 #region function

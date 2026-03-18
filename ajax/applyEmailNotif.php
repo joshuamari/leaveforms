@@ -87,6 +87,7 @@ function sendPending($toEmail, $toName, $fromName, $fileDate, $startDate, $reaso
     </head>
     <body>
     Dear $toName-san,<br><br>Good day!<br><br>Your member $fromName filed a leave on $fileDate starting from $startDate due to:<br><br><b>$reasonLeave</b><br><br>
+    <p style='color: red; font-weight: bold;'>Note: Please check your members' schedule in the OnTime Calendar before approving.</p><br>
     Please access $link/forms to take action.<br><br>Thank you and have a good day!<br><br>Best Regards,<br>Systems Group
     </body>
     </html>
