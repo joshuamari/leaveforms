@@ -178,6 +178,10 @@ function getRequired($empid)
     if ($roleStmt->rowCount() > 0) {
         $role = $roleStmt->fetchColumn();
     }
+    // Special rule: KRM only requires P3 approval
+    if ($grp == 'KRM') {
+        return 1;
+    }
     #region old array
     // $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
     // $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];

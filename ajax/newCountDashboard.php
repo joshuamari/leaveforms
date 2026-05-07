@@ -159,6 +159,11 @@ function checkTier($grp)
     global $empRole;
     global $roleStatement;
     global $kdtPresident;
+    // Special rule: KRM only requires P3 approval
+    if ($grp == 'KRM') {
+        $roleStatement = " AND fldRole='3'";
+        return;
+    }
     #region revert original
     // $roleStatement= " AND fldRole IN ('1','2')";
     //     if($eNum!=$kdtPresident){

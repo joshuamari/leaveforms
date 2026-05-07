@@ -83,6 +83,10 @@ function getRequired()
     $grpQ = "SELECT fldGroup FROM emp_prof WHERE fldEmployeeNum='$empNum'";
     $grpStmt = $connkdt->query($grpQ);
     $grp = $grpStmt->fetchColumn();
+    // Special rule: KRM only requires P3 approval
+    if ($grp == 'KRM') {
+        return 1;
+    }
     #region old array
     // $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
     // $nonP2=['ACT','ADM','CIV','CRY','PIP','TEG'];

@@ -21,7 +21,7 @@ $output = 0;
 
 #endregion
 #region Query Count
-$countQuery = "SELECT * FROM leave_info WHERE DATE(l_sdate)<=DATE(NOW()) $statusStatement";
+$countQuery = "SELECT * FROM leave_info WHERE DATE(l_sdate)<=DATE(NOW()) $statusStatement ORDER BY l_id";
 $countStmt = $conn->query($countQuery);
 $countArr = $countStmt->fetchAll();
 foreach ($countArr as $cnts) {
@@ -37,6 +37,7 @@ foreach ($countArr as $cnts) {
     if (!checkApprove($l_id, $leid)) {
         continue;
     }
+    // echo "$l_id,";
     $output++;
 }
 #endregion
@@ -74,6 +75,10 @@ function getRequired($empid)
     $roleStmt = $connkdt->query($roleQ);
     if ($roleStmt->rowCount() > 0) {
         $role = $roleStmt->fetchColumn();
+    }
+    // Special rule: KRM only requires P3 approval
+    if ($grp == 'KRM') {
+        return 1;
     }
     #region old array
     // $nonP3=['ENV','CEM','ETCL','MIL','MPM'];

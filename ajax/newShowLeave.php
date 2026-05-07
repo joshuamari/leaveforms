@@ -177,6 +177,10 @@ function getRequired()
 {
     global $empRole;
     global $empGroup;
+    // Special rule: KRM only requires P3 approval
+    if ($empGroup == 'KRM') {
+        return 1;
+    }
     #region temporary condition
     #region old array
     // $nonP3=['ENV','CEM','ETCL','MIL','MPM'];
